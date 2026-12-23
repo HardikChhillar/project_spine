@@ -1,0 +1,30 @@
+description,measure_as,element_type,expected_activity_id
+digging trench for footing in ordinary soil,cum,,ACT-001
+earth work excavation foundation,cum,foundation,ACT-001
+PCC 1:4:8 below footing,cum,,ACT-002
+plain cement concrete 1:4:8 bed,cum,foundation,ACT-002
+RCC M25 isolated footing,cum,,ACT-003
+RCC M25 columns,cum,,ACT-004
+RCC M25 plinth beam,cum,beam,ACT-005
+RCC M25 beams,cum,,ACT-005
+RCC M25 slab,cum,,ACT-006
+TMT bars Fe500 12mm dia reinforcement,kg,,ACT-007
+steel reinforcement Fe500,kg,reinforcement,ACT-007
+centering and shuttering for beams,sqm,,ACT-008
+9 inch brick wall in cement mortar 1:6,cum,,ACT-009
+brickwork 230mm 1:6,cum,wall,ACT-009
+4.5 inch brick partition 1:4,sqm,,ACT-010
+half brick wall 115 mm cm 1:4,sqm,wall,ACT-010
+12mm cement plaster 1:6,sqm,,ACT-011
+plastering both sides 12 mm 1:6,sqm,wall,ACT-011
+vitrified tiles 600x600 flooring,sqm,,ACT-012
+floor tiling vitrified,sqm,floor,ACT-012
+skirting 100 mm vitrified,m,,ACT-013
+terrace waterproofing,sqm,,ACT-014
+acrylic emulsion paint 2 coats,sqm,,ACT-015
+flush door 35mm,sqm,,ACT-016
+aluminium window sliding,sqm,,ACT-017
+EWC with cistern,nos,,ACT-018
+WC western commode,nos,fixture,ACT-018
+CPVC 20mm pipe,m,,ACT-019
+light point wiring,nos,,ACT-020

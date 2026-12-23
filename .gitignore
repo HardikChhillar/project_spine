@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+data/app.db*
+data/uploads/
+_legacy/
+.claude/
+.qodo/
+*.db

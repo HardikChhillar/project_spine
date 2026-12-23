@@ -1,0 +1,268 @@
+rate_id,activity_id,unit,rate,rate_source,rate_year,is_default,is_sample
+RT-001,ACT-001,cum,350,SAMPLE-replace-with-DSR,2023,true,true
+RT-002,ACT-002,cum,6500,SAMPLE-replace-with-DSR,2023,true,true
+RT-003,ACT-003,cum,8200,SAMPLE-replace-with-DSR,2023,true,true
+RT-004,ACT-004,cum,9800,SAMPLE-replace-with-DSR,2023,true,true
+RT-005,ACT-005,cum,9500,SAMPLE-replace-with-DSR,2023,true,true
+RT-006,ACT-006,cum,9000,SAMPLE-replace-with-DSR,2023,true,true
+RT-007,ACT-007,kg,85,SAMPLE-replace-with-DSR,2023,true,true
+RT-008,ACT-008,sqm,650,SAMPLE-replace-with-DSR,2023,true,true
+RT-009,ACT-009,cum,7200,SAMPLE-replace-with-DSR,2023,true,true
+RT-010,ACT-010,sqm,1100,SAMPLE-replace-with-DSR,2023,true,true
+RT-011,ACT-011,sqm,380,SAMPLE-replace-with-DSR,2023,true,true
+RT-012,ACT-012,sqm,1500,SAMPLE-replace-with-DSR,2023,true,true
+RT-012B,ACT-012,sqm,1850,SAMPLE-alternate-premium-tile,2023,false,true
+RT-013,ACT-013,m,210,SAMPLE-replace-with-DSR,2023,true,true
+RT-014,ACT-014,sqm,620,SAMPLE-replace-with-DSR,2023,true,true
+RT-015,ACT-015,sqm,95,SAMPLE-replace-with-DSR,2023,true,true
+RT-016,ACT-016,sqm,4200,SAMPLE-replace-with-DSR,2023,true,true
+RT-017,ACT-017,sqm,5200,SAMPLE-replace-with-DSR,2023,true,true
+RT-018,ACT-018,nos,7500,SAMPLE-replace-with-DSR,2023,true,true
+RT-019,ACT-019,m,210,SAMPLE-replace-with-DSR,2023,true,true
+RT-020,ACT-020,nos,1100,SAMPLE-replace-with-DSR,2023,true,true
+RT-021,ACT-021,cum,1800,SAMPLE-replace-with-DSR,2023,true,true
+RT-022,ACT-022,cum,180,SAMPLE-replace-with-DSR,2023,true,true
+RT-023,ACT-023,cum,1100,SAMPLE-replace-with-DSR,2023,true,true
+RT-024,ACT-024,cum,650,SAMPLE-replace-with-DSR,2023,true,true
+RT-025,ACT-025,sqm,90,SAMPLE-replace-with-DSR,2023,true,true
+RT-026,ACT-026,sqm,480,SAMPLE-replace-with-DSR,2023,true,true
+RT-027,ACT-027,sqm,420,SAMPLE-replace-with-DSR,2023,true,true
+RT-028,ACT-028,cum,320,SAMPLE-replace-with-DSR,2023,true,true
+RT-031,ACT-031,cum,9500,SAMPLE-replace-with-DSR,2023,true,true
+RT-032,ACT-032,cum,9600,SAMPLE-replace-with-DSR,2023,true,true
+RT-033,ACT-033,cum,9700,SAMPLE-replace-with-DSR,2023,true,true
+RT-034,ACT-034,cum,9400,SAMPLE-replace-with-DSR,2023,true,true
+RT-041,ACT-041,cum,5600,SAMPLE-replace-with-DSR,2023,true,true
+RT-042,ACT-042,sqm,1150,SAMPLE-replace-with-DSR,2023,true,true
+RT-043,ACT-043,cum,6600,SAMPLE-replace-with-DSR,2023,true,true
+RT-044,ACT-044,cum,5200,SAMPLE-replace-with-DSR,2023,true,true
+RT-045,ACT-045,cum,5000,SAMPLE-replace-with-DSR,2023,true,true
+RT-046,ACT-046,cum,7100,SAMPLE-replace-with-DSR,2023,true,true
+RT-047,ACT-047,sqm,140,SAMPLE-replace-with-DSR,2023,true,true
+RT-048,ACT-048,sqm,1500,SAMPLE-replace-with-DSR,2023,true,true
+RT-051,ACT-051,sqm,330,SAMPLE-replace-with-DSR,2023,true,true
+RT-052,ACT-052,sqm,520,SAMPLE-replace-with-DSR,2023,true,true
+RT-053,ACT-053,sqm,150,SAMPLE-replace-with-DSR,2023,true,true
+RT-054,ACT-054,sqm,3200,SAMPLE-replace-with-DSR,2023,true,true
+RT-055,ACT-055,sqm,1350,SAMPLE-replace-with-DSR,2023,true,true
+RT-061,ACT-061,m,950,SAMPLE-replace-with-DSR,2023,true,true
+RT-062,ACT-062,sqm,4800,SAMPLE-replace-with-DSR,2023,true,true
+RT-063,ACT-063,sqm,2100,SAMPLE-replace-with-DSR,2023,true,true
+RT-064,ACT-064,sqm,5200,SAMPLE-replace-with-DSR,2023,true,true
+RT-065,ACT-065,sqm,3600,SAMPLE-replace-with-DSR,2023,true,true
+RT-066,ACT-066,nos,1600,SAMPLE-replace-with-DSR,2023,true,true
+RT-067,ACT-067,sqm,14500,SAMPLE-replace-with-DSR,2023,true,true
+RT-068,ACT-068,sqm,3000,SAMPLE-replace-with-DSR,2023,true,true
+RT-071,ACT-071,nos,4200,SAMPLE-replace-with-DSR,2023,true,true
+RT-072,ACT-072,nos,5800,SAMPLE-replace-with-DSR,2023,true,true
+RT-073,ACT-073,m,260,SAMPLE-replace-with-DSR,2023,true,true
+RT-074,ACT-074,m,340,SAMPLE-replace-with-DSR,2023,true,true
+RT-075,ACT-075,m,250,SAMPLE-replace-with-DSR,2023,true,true
+RT-076,ACT-076,nos,450,SAMPLE-replace-with-DSR,2023,true,true
+RT-077,ACT-077,nos,7800,SAMPLE-replace-with-DSR,2023,true,true
+RT-078,ACT-078,nos,380,SAMPLE-replace-with-DSR,2023,true,true
+RT-081,ACT-081,nos,1250,SAMPLE-replace-with-DSR,2023,true,true
+RT-082,ACT-082,nos,1150,SAMPLE-replace-with-DSR,2023,true,true
+RT-083,ACT-083,nos,2300,SAMPLE-replace-with-DSR,2023,true,true
+RT-084,ACT-084,nos,6500,SAMPLE-replace-with-DSR,2023,true,true
+RT-085,ACT-085,nos,750,SAMPLE-replace-with-DSR,2023,true,true
+RT-086,ACT-086,m,70,SAMPLE-replace-with-DSR,2023,true,true
+RT-087,ACT-087,m,95,SAMPLE-replace-with-DSR,2023,true,true
+RT-088,ACT-088,nos,4800,SAMPLE-replace-with-DSR,2023,true,true
+RT-089,ACT-089,nos,650,SAMPLE-replace-with-DSR,2023,true,true
+RT-091,ACT-091,nos,28000,SAMPLE-replace-with-DSR,2023,true,true
+RT-092,ACT-092,m,2200,SAMPLE-replace-with-DSR,2023,true,true
+RT-093,ACT-093,sqm,780,SAMPLE-replace-with-DSR,2023,true,true
+RT-094,ACT-094,sqm,1450,SAMPLE-replace-with-DSR,2023,true,true
+RT-095,ACT-095,m,420,SAMPLE-replace-with-DSR,2023,true,true
+RT-096,ACT-096,nos,18000,SAMPLE-replace-with-DSR,2023,true,true
+RT-097,ACT-097,nos,17000,SAMPLE-replace-with-DSR,2023,true,true
+RT-098,ACT-098,sqm,260,SAMPLE-replace-with-DSR,2023,true,true
+RT-099,ACT-099,sqm,2600,SAMPLE-replace-with-DSR,2023,true,true
+RT-100,ACT-100,sqm,120,SAMPLE-replace-with-DSR,2023,true,true
+RT-101,ACT-101,cum,63.15,Built up from CPWD prices and assumed labour,2023,true,true
+RT-102,ACT-102,sqm,56.99,Built up from CPWD prices and assumed labour,2023,true,true
+RT-103,ACT-103,sqm,28.5,Built up from CPWD prices and assumed labour,2023,true,true
+RT-104,ACT-104,cum,341.95,Built up from CPWD prices and assumed labour,2023,true,true
+RT-105,ACT-105,cum,488.49,Built up from CPWD prices and assumed labour,2023,true,true
+RT-106,ACT-106,cum,1092,Built up from CPWD prices and assumed labour,2023,true,true
+RT-107,ACT-107,sqm,17.1,Built up from CPWD prices and assumed labour,2023,true,true
+RT-108,ACT-108,nos,727.87,Built up from CPWD prices and assumed labour,2023,true,true
+RT-109,ACT-109,cum,691.85,Built up from CPWD prices and assumed labour,2023,true,true
+RT-110,ACT-110,cum,538.39,Built up from CPWD prices and assumed labour,2023,true,true
+RT-111,ACT-111,sqm,416.34,Built up from CPWD prices and assumed labour,2023,true,true
+RT-112,ACT-112,sqm,556.65,Built up from CPWD prices and assumed labour,2023,true,true
+RT-113,ACT-113,cum,1586,Built up from CPWD prices and assumed labour,2023,true,true
+RT-114,ACT-114,sqm,22.31,Built up from CPWD prices and assumed labour,2023,true,true
+RT-120,ACT-120,cum,5198,Built up from CPWD prices and assumed labour,2023,true,true
+RT-121,ACT-121,cum,4652,Built up from CPWD prices and assumed labour,2023,true,true
+RT-122,ACT-122,cum,4113,Built up from CPWD prices and assumed labour,2023,true,true
+RT-123,ACT-123,cum,7231,Built up from CPWD prices and assumed labour,2023,true,true
+RT-124,ACT-124,cum,6880,Built up from CPWD prices and assumed labour,2023,true,true
+RT-125,ACT-125,cum,6093,Built up from CPWD prices and assumed labour,2023,true,true
+RT-126,ACT-126,cum,5568,Built up from CPWD prices and assumed labour,2023,true,true
+RT-127,ACT-127,cum,6397,Built up from CPWD prices and assumed labour,2023,true,true
+RT-128,ACT-128,cum,8241,Built up from CPWD prices and assumed labour,2023,true,true
+RT-129,ACT-129,cum,5998,Built up from CPWD prices and assumed labour,2023,true,true
+RT-130,ACT-130,cum,8502,Built up from CPWD prices and assumed labour,2023,true,true
+RT-131,ACT-131,sqm,774.53,Built up from CPWD prices and assumed labour,2023,true,true
+RT-132,ACT-132,m,152.53,Built up from CPWD prices and assumed labour,2023,true,true
+RT-133,ACT-133,m,325.43,Built up from CPWD prices and assumed labour,2023,true,true
+RT-134,ACT-134,sqm,702.59,Built up from CPWD prices and assumed labour,2023,true,true
+RT-135,ACT-135,sqm,16.36,Built up from CPWD prices and assumed labour,2023,true,true
+RT-136,ACT-136,sqm,433.74,Built up from CPWD prices and assumed labour,2023,true,true
+RT-137,ACT-137,sqm,467.6,Built up from CPWD prices and assumed labour,2023,true,true
+RT-138,ACT-138,sqm,670.19,Built up from CPWD prices and assumed labour,2023,true,true
+RT-139,ACT-139,sqm,564.49,Built up from CPWD prices and assumed labour,2023,true,true
+RT-140,ACT-140,sqm,494.8,Built up from CPWD prices and assumed labour,2023,true,true
+RT-141,ACT-141,sqm,862.26,Built up from CPWD prices and assumed labour,2023,true,true
+RT-142,ACT-142,m,116.3,Built up from CPWD prices and assumed labour,2023,true,true
+RT-143,ACT-143,kg,77.76,Built up from CPWD prices and assumed labour,2023,true,true
+RT-144,ACT-144,sqm,210.61,Built up from CPWD prices and assumed labour,2023,true,true
+RT-145,ACT-145,kg,94.23,Built up from CPWD prices and assumed labour,2023,true,true
+RT-146,ACT-146,kg,105.79,Built up from CPWD prices and assumed labour,2023,true,true
+RT-147,ACT-147,kg,117.84,Built up from CPWD prices and assumed labour,2023,true,true
+RT-148,ACT-148,kg,88.01,Built up from CPWD prices and assumed labour,2023,true,true
+RT-150,ACT-150,sqm,1336,Built up from CPWD prices and assumed labour,2023,true,true
+RT-151,ACT-151,cum,5958,Built up from CPWD prices and assumed labour,2023,true,true
+RT-152,ACT-152,cum,5515,Built up from CPWD prices and assumed labour,2023,true,true
+RT-153,ACT-153,cum,5819,Built up from CPWD prices and assumed labour,2023,true,true
+RT-154,ACT-154,sqm,817.84,Built up from CPWD prices and assumed labour,2023,true,true
+RT-155,ACT-155,sqm,663.5,Built up from CPWD prices and assumed labour,2023,true,true
+RT-156,ACT-156,cum,5971,Built up from CPWD prices and assumed labour,2023,true,true
+RT-157,ACT-157,cum,4623,Built up from CPWD prices and assumed labour,2023,true,true
+RT-158,ACT-158,sqm,899.89,Built up from CPWD prices and assumed labour,2023,true,true
+RT-159,ACT-159,sqm,114.2,Built up from CPWD prices and assumed labour,2023,true,true
+RT-160,ACT-160,m,137.49,Built up from CPWD prices and assumed labour,2023,true,true
+RT-161,ACT-161,cum,5358,Built up from CPWD prices and assumed labour,2023,true,true
+RT-162,ACT-162,cum,22440,Built up from CPWD prices and assumed labour,2023,true,true
+RT-163,ACT-163,cum,2061,Built up from CPWD prices and assumed labour,2023,true,true
+RT-164,ACT-164,cum,2707,Built up from CPWD prices and assumed labour,2023,true,true
+RT-165,ACT-165,sqm,1044,Built up from CPWD prices and assumed labour,2023,true,true
+RT-166,ACT-166,m,73.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-170,ACT-170,sqm,240.58,Built up from CPWD prices and assumed labour,2023,true,true
+RT-171,ACT-171,sqm,269.61,Built up from CPWD prices and assumed labour,2023,true,true
+RT-172,ACT-172,sqm,354.35,Built up from CPWD prices and assumed labour,2023,true,true
+RT-173,ACT-173,sqm,388.91,Built up from CPWD prices and assumed labour,2023,true,true
+RT-174,ACT-174,sqm,60.59,Built up from CPWD prices and assumed labour,2023,true,true
+RT-175,ACT-175,sqm,258.6,Built up from CPWD prices and assumed labour,2023,true,true
+RT-176,ACT-176,sqm,87.62,Built up from CPWD prices and assumed labour,2023,true,true
+RT-177,ACT-177,sqm,427.92,Built up from CPWD prices and assumed labour,2023,true,true
+RT-178,ACT-178,sqm,238.11,Built up from CPWD prices and assumed labour,2023,true,true
+RT-179,ACT-179,m,41.42,Built up from CPWD prices and assumed labour,2023,true,true
+RT-180,ACT-180,sqm,16.42,Built up from CPWD prices and assumed labour,2023,true,true
+RT-181,ACT-181,sqm,19.18,Built up from CPWD prices and assumed labour,2023,true,true
+RT-182,ACT-182,sqm,62.97,Built up from CPWD prices and assumed labour,2023,true,true
+RT-183,ACT-183,sqm,64.89,Built up from CPWD prices and assumed labour,2023,true,true
+RT-184,ACT-184,sqm,92.48,Built up from CPWD prices and assumed labour,2023,true,true
+RT-185,ACT-185,sqm,121.42,Built up from CPWD prices and assumed labour,2023,true,true
+RT-186,ACT-186,sqm,131.76,Built up from CPWD prices and assumed labour,2023,true,true
+RT-187,ACT-187,sqm,140.38,Built up from CPWD prices and assumed labour,2023,true,true
+RT-188,ACT-188,sqm,164.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-189,ACT-189,sqm,123.98,Built up from CPWD prices and assumed labour,2023,true,true
+RT-190,ACT-190,sqm,123.98,Built up from CPWD prices and assumed labour,2023,true,true
+RT-191,ACT-191,sqm,153.47,Built up from CPWD prices and assumed labour,2023,true,true
+RT-192,ACT-192,sqm,107.88,Built up from CPWD prices and assumed labour,2023,true,true
+RT-193,ACT-193,sqm,203.61,Built up from CPWD prices and assumed labour,2023,true,true
+RT-194,ACT-194,m,46.81,Built up from CPWD prices and assumed labour,2023,true,true
+RT-195,ACT-195,sqm,89.85,Built up from CPWD prices and assumed labour,2023,true,true
+RT-196,ACT-196,sqm,148.9,Built up from CPWD prices and assumed labour,2023,true,true
+RT-200,ACT-200,sqm,869.02,Built up from CPWD prices and assumed labour,2023,true,true
+RT-201,ACT-201,sqm,866.88,Built up from CPWD prices and assumed labour,2023,true,true
+RT-202,ACT-202,sqm,873.55,Built up from CPWD prices and assumed labour,2023,true,true
+RT-203,ACT-203,sqm,1205,Built up from CPWD prices and assumed labour,2023,true,true
+RT-204,ACT-204,sqm,509.27,Built up from CPWD prices and assumed labour,2023,true,true
+RT-205,ACT-205,sqm,697.09,Built up from CPWD prices and assumed labour,2023,true,true
+RT-206,ACT-206,sqm,185.49,Built up from CPWD prices and assumed labour,2023,true,true
+RT-207,ACT-207,sqm,219.91,Built up from CPWD prices and assumed labour,2023,true,true
+RT-208,ACT-208,sqm,665.74,Built up from CPWD prices and assumed labour,2023,true,true
+RT-209,ACT-209,sqm,908.58,Built up from CPWD prices and assumed labour,2023,true,true
+RT-210,ACT-210,sqm,562.23,Built up from CPWD prices and assumed labour,2023,true,true
+RT-211,ACT-211,sqm,730.17,Built up from CPWD prices and assumed labour,2023,true,true
+RT-212,ACT-212,sqm,4765,Built up from CPWD prices and assumed labour,2023,true,true
+RT-213,ACT-213,sqm,1960,Built up from CPWD prices and assumed labour,2023,true,true
+RT-214,ACT-214,m,144.06,Built up from CPWD prices and assumed labour,2023,true,true
+RT-215,ACT-215,sqm,907.39,Built up from CPWD prices and assumed labour,2023,true,true
+RT-216,ACT-216,sqm,2098,Built up from CPWD prices and assumed labour,2023,true,true
+RT-217,ACT-217,sqm,1158,Built up from CPWD prices and assumed labour,2023,true,true
+RT-220,ACT-220,sqm,588.85,Built up from CPWD prices and assumed labour,2023,true,true
+RT-221,ACT-221,m,358.51,Built up from CPWD prices and assumed labour,2023,true,true
+RT-222,ACT-222,sqm,512.89,Built up from CPWD prices and assumed labour,2023,true,true
+RT-223,ACT-223,sqm,498.43,Built up from CPWD prices and assumed labour,2023,true,true
+RT-224,ACT-224,sqm,786.48,Built up from CPWD prices and assumed labour,2023,true,true
+RT-225,ACT-225,sqm,458.13,Built up from CPWD prices and assumed labour,2023,true,true
+RT-226,ACT-226,sqm,302.75,Built up from CPWD prices and assumed labour,2023,true,true
+RT-227,ACT-227,sqm,191.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-228,ACT-228,sqm,170.2,Built up from CPWD prices and assumed labour,2023,true,true
+RT-229,ACT-229,sqm,561.73,Built up from CPWD prices and assumed labour,2023,true,true
+RT-230,ACT-230,sqm,1355,Built up from CPWD prices and assumed labour,2023,true,true
+RT-231,ACT-231,m,121.63,Built up from CPWD prices and assumed labour,2023,true,true
+RT-232,ACT-232,sqm,2394,Built up from CPWD prices and assumed labour,2023,true,true
+RT-233,ACT-233,m,260.2,Built up from CPWD prices and assumed labour,2023,true,true
+RT-234,ACT-234,m,80.54,Built up from CPWD prices and assumed labour,2023,true,true
+RT-240,ACT-240,cum,107284,Built up from CPWD prices and assumed labour,2023,true,true
+RT-241,ACT-241,m,262.32,Built up from CPWD prices and assumed labour,2023,true,true
+RT-242,ACT-242,m,456.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-243,ACT-243,sqm,3525,Built up from CPWD prices and assumed labour,2023,true,true
+RT-244,ACT-244,sqm,1502,Built up from CPWD prices and assumed labour,2023,true,true
+RT-245,ACT-245,sqm,1476,Built up from CPWD prices and assumed labour,2023,true,true
+RT-246,ACT-246,sqm,549.54,Built up from CPWD prices and assumed labour,2023,true,true
+RT-247,ACT-247,sqm,992.5,Built up from CPWD prices and assumed labour,2023,true,true
+RT-248,ACT-248,sqm,2275,Built up from CPWD prices and assumed labour,2023,true,true
+RT-249,ACT-249,sqm,2509,Built up from CPWD prices and assumed labour,2023,true,true
+RT-250,ACT-250,kg,135.22,Built up from CPWD prices and assumed labour,2023,true,true
+RT-251,ACT-251,kg,422.75,Built up from CPWD prices and assumed labour,2023,true,true
+RT-252,ACT-252,m,732.82,Built up from CPWD prices and assumed labour,2023,true,true
+RT-253,ACT-253,sqm,731.36,Built up from CPWD prices and assumed labour,2023,true,true
+RT-254,ACT-254,nos,125.01,Built up from CPWD prices and assumed labour,2023,true,true
+RT-255,ACT-255,nos,365.76,Built up from CPWD prices and assumed labour,2023,true,true
+RT-256,ACT-256,nos,227.22,Built up from CPWD prices and assumed labour,2023,true,true
+RT-257,ACT-257,nos,898.71,Built up from CPWD prices and assumed labour,2023,true,true
+RT-258,ACT-258,m,197.04,Built up from CPWD prices and assumed labour,2023,true,true
+RT-260,ACT-260,m,326.47,Built up from CPWD prices and assumed labour,2023,true,true
+RT-261,ACT-261,m,251.82,Built up from CPWD prices and assumed labour,2023,true,true
+RT-262,ACT-262,m,334.56,Built up from CPWD prices and assumed labour,2023,true,true
+RT-263,ACT-263,m,501.45,Built up from CPWD prices and assumed labour,2023,true,true
+RT-264,ACT-264,m,270.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-265,ACT-265,m,422.45,Built up from CPWD prices and assumed labour,2023,true,true
+RT-266,ACT-266,m,465.64,Built up from CPWD prices and assumed labour,2023,true,true
+RT-267,ACT-267,m,735.95,Built up from CPWD prices and assumed labour,2023,true,true
+RT-268,ACT-268,m,1576,Built up from CPWD prices and assumed labour,2023,true,true
+RT-269,ACT-269,nos,11315,Built up from CPWD prices and assumed labour,2023,true,true
+RT-270,ACT-270,nos,1014,Built up from CPWD prices and assumed labour,2023,true,true
+RT-271,ACT-271,m,412.13,Built up from CPWD prices and assumed labour,2023,true,true
+RT-272,ACT-272,nos,485.27,Built up from CPWD prices and assumed labour,2023,true,true
+RT-273,ACT-273,nos,516.64,Built up from CPWD prices and assumed labour,2023,true,true
+RT-274,ACT-274,nos,591.29,Built up from CPWD prices and assumed labour,2023,true,true
+RT-275,ACT-275,nos,139.19,Built up from CPWD prices and assumed labour,2023,true,true
+RT-276,ACT-276,nos,214.96,Built up from CPWD prices and assumed labour,2023,true,true
+RT-277,ACT-277,nos,1233,Built up from CPWD prices and assumed labour,2023,true,true
+RT-278,ACT-278,nos,2757,Built up from CPWD prices and assumed labour,2023,true,true
+RT-279,ACT-279,nos,7658,Built up from CPWD prices and assumed labour,2023,true,true
+RT-280,ACT-280,nos,1037,Built up from CPWD prices and assumed labour,2023,true,true
+RT-281,ACT-281,nos,609.5,Built up from CPWD prices and assumed labour,2023,true,true
+RT-285,ACT-285,m,97.03,Built up from CPWD prices and assumed labour,2023,true,true
+RT-286,ACT-286,m,116.93,Built up from CPWD prices and assumed labour,2023,true,true
+RT-290,ACT-290,cum,873.45,Built up from CPWD prices and assumed labour,2023,true,true
+RT-291,ACT-291,cum,1092,Built up from CPWD prices and assumed labour,2023,true,true
+RT-292,ACT-292,cum,1456,Built up from CPWD prices and assumed labour,2023,true,true
+RT-293,ACT-293,cum,3606,Built up from CPWD prices and assumed labour,2023,true,true
+RT-294,ACT-294,cum,1171,Built up from CPWD prices and assumed labour,2023,true,true
+RT-295,ACT-295,sqm,242.62,Built up from CPWD prices and assumed labour,2023,true,true
+RT-296,ACT-296,sqm,64.11,Built up from CPWD prices and assumed labour,2023,true,true
+RT-297,ACT-297,sqm,87.81,Built up from CPWD prices and assumed labour,2023,true,true
+RT-298,ACT-298,sqm,66.44,Built up from CPWD prices and assumed labour,2023,true,true
+RT-299,ACT-299,nos,180.26,Built up from CPWD prices and assumed labour,2023,true,true
+RT-300,ACT-300,m,45.07,Built up from CPWD prices and assumed labour,2023,true,true
+RT-301,ACT-301,kg,8.92,Built up from CPWD prices and assumed labour,2023,true,true
+RT-302,ACT-302,sqm,63.19,Built up from CPWD prices and assumed labour,2023,true,true
+RT-303,ACT-303,cum,2008,Built up from CPWD prices and assumed labour,2023,true,true
+RT-310,ACT-310,m,1761,Built up from CPWD prices and assumed labour,2023,true,true
+RT-311,ACT-311,m,2689,Built up from CPWD prices and assumed labour,2023,true,true
+RT-312,ACT-312,m,675.48,Built up from CPWD prices and assumed labour,2023,true,true
+RT-313,ACT-313,nos,885.84,Built up from CPWD prices and assumed labour,2023,true,true
+RT-314,ACT-314,nos,55536,Built up from CPWD prices and assumed labour,2023,true,true
+RT-320,ACT-320,sqm,463.61,Built up from CPWD prices and assumed labour,2023,true,true
+RT-321,ACT-321,m,17.39,Built up from CPWD prices and assumed labour,2023,true,true
+RT-322,ACT-322,sqm,365.53,Built up from CPWD prices and assumed labour,2023,true,true
+RT-323,ACT-323,m,206.07,Built up from CPWD prices and assumed labour,2023,true,true

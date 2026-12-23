@@ -1,0 +1,933 @@
+{
+ "sources": {
+  "IS 1200": "Method of measurement of building and civil engineering works, Bureau of Indian Standards. Read from the code PDFs linked at dreamcivil.com/is-1200-code.",
+  "SP 62": "SP 62 (S&T):1997, Handbook on Building Construction Practices, Bureau of Indian Standards. The handbook itself says the codes prevail over it."
+ },
+ "note": "Rules are restated in our own words from the editions named. Later amendments were not checked. A qualified person must confirm them before contract use.",
+ "measure": {
+  "earth": [
+   [
+    "Measured in cubic metres from the authorised size of the pit, with no allowance for loosened soil.",
+    "Part 1:1992 cl 4.1"
+   ],
+   [
+    "Record depth in stages of 1.5 m, starting from the stated level.",
+    "Part 1:1992 cl 4.2.3"
+   ],
+   [
+    "If no working space is specified where formwork or outside work needs it, allow 600 mm from the face of the structure at the lowest level.",
+    "Part 1:1992 cl 4.2.5.1"
+   ]
+  ],
+  "surface": [
+   [
+    "Used when the area is wider than 1.5 m and over 10 m² but not deeper than 300 mm. Measured in square metres.",
+    "Part 1:1992 cl 4.6"
+   ]
+  ],
+  "dressing": [
+   [
+    "Trimming not deeper than 150 mm is surface dressing, measured in square metres.",
+    "Part 1:1992 cl 4.4"
+   ]
+  ],
+  "timbering": [
+   [
+    "Measured in square metres of the face supported, in stages of 1.5 m.",
+    "Part 1:1992 section 6"
+   ]
+  ],
+  "fill": [
+   [
+    "Measured in cubic metres, laid in layers not over 200 mm, watered and rammed.",
+    "Part 1:1992 cl 4.10 to 4.12"
+   ]
+  ],
+  "clear": [
+   [
+    "Shrubs and trees up to 300 mm girth are measured in square metres, removal included. Take girth 1 m above ground.",
+    "Part 1:1992 cl 7.1"
+   ]
+  ],
+  "tree": [
+   [
+    "Trees of 300 to 1000 mm girth are counted as one item. State the girth of each larger tree.",
+    "Part 1:1992 cl 7.3"
+   ]
+  ],
+  "soling": [
+   [
+    "IS 1200 rule for this item was not located. Measured by area here with its thickness stated.",
+    "Not checked"
+   ]
+  ],
+  "dpc": [
+   [
+    "Measured in square metres with the thickness stated. Horizontal and vertical courses are kept separate.",
+    "Part 2:1974 cl 4.6.2"
+   ]
+  ],
+  "concrete": [
+   [
+    "Measured in cubic metres. Formwork and reinforcement are separate items.",
+    "Part 2:1974 cl 4.1.2, 4.1.3, 4.1.5"
+   ],
+   [
+    "Openings up to 0.1 m² are not deducted, nor is the space taken by bars.",
+    "Part 2:1974 cl 4.1.8",
+    "auto"
+   ],
+   [
+    "Slab thickness is read to 5 mm and other sizes to 10 mm.",
+    "Part 2:1974 cl 2.4.1"
+   ]
+  ],
+  "precast": [
+   [
+    "Precast work includes moulds, finishing and setting in place. State the mix and size.",
+    "Part 2:1974 cl 4.3"
+   ]
+  ],
+  "joint": [
+   [
+    "Joints are measured in running metres with depth and width stated. Filler is a separate running-metre item.",
+    "Part 2:1974 cl 4.6.1"
+   ]
+  ],
+  "gunite": [
+   [
+    "Measured in square metres of finished surface.",
+    "Part 2:1974 cl 4.6.4"
+   ]
+  ],
+  "csurface": [
+   [
+    "Surface treatment is measured in square metres with the number of coats stated.",
+    "Part 2:1974 cl 4.6.3.2"
+   ]
+  ],
+  "formwork": [
+   [
+    "Measured in square metres of surface actually touching the concrete.",
+    "Part 5:1982 cl 6.1"
+   ],
+   [
+    "Openings up to 0.4 m² are not deducted.",
+    "Part 5:1982 cl 6.4",
+    "auto"
+   ],
+   [
+    "Nothing is deducted from main beam or column formwork where another beam meets it.",
+    "Part 5:1982 cl 6.6"
+   ]
+  ],
+  "formedge": [
+   [
+    "Edges of slabs are kept separate and measured in running metres when under about 200 mm thick.",
+    "Part 5:1982 cl 5.1"
+   ]
+  ],
+  "steel": [
+   [
+    "Measure bar length, then work out the weight. Authorised laps, chairs and spacers count.",
+    "Part 8:1993 cl 11.1"
+   ],
+   [
+    "Lengths are read to 5 mm and weight is worked out to 1 kg.",
+    "Part 8:1993 cl 3.5.1, 3.7.1"
+   ]
+  ],
+  "mesh": [
+   [
+    "Measured in square metres. Authorised laps count.",
+    "Part 8:1993 cl 11.2"
+   ]
+  ],
+  "structural": [
+   [
+    "Measured by weight. Cleats, brackets, gussets, bolts and washers are added in.",
+    "Part 8:1993 cl 4.2, 4.3"
+   ],
+   [
+    "No deduction for bolt or rivet holes. Welded work gets no extra for weld metal.",
+    "Part 8:1993 cl 3.9, 4.3"
+   ]
+  ],
+  "brick": [
+   [
+    "Brickwork is generally measured in cubic metres.",
+    "Part 3:1976 cl 4.1"
+   ],
+   [
+    "Openings and ends of beams or lintels up to 0.1 m² are not deducted.",
+    "Part 3:1976 cl 4.1.4",
+    "auto"
+   ],
+   [
+    "Walls thicker than one brick are measured in steps of half a brick, joints included.",
+    "Part 3:1976 cl 4.1.2"
+   ]
+  ],
+  "brickone": [
+   [
+    "The code measures walls one brick thick or less in square metres, with thickness stated. This item uses cubic metres; follow your contract.",
+    "Part 3:1976 cl 4.1.1"
+   ],
+   [
+    "Openings and ends of beams or lintels up to 0.1 m² are not deducted.",
+    "Part 3:1976 cl 4.1.4",
+    "auto"
+   ]
+  ],
+  "brickthin": [
+   [
+    "Walls one brick thick or less are measured in square metres with thickness stated.",
+    "Part 3:1976 cl 4.1.1"
+   ],
+   [
+    "Openings and ends of beams or lintels up to 0.1 m² are not deducted.",
+    "Part 3:1976 cl 4.1.4",
+    "auto"
+   ]
+  ],
+  "jali": [
+   [
+    "Honeycomb walls are measured in square metres, stating thickness and pattern. The holes are not deducted.",
+    "Part 3:1976 cl 7.1"
+   ]
+  ],
+  "partition": [
+   [
+    "IS 1200 rule for this item was not located. Measured by face area here.",
+    "Not checked"
+   ]
+  ],
+  "cavity": [
+   [
+    "Measured in square metres along the centre of the cavity, ties included. Openings and solid parts are deducted.",
+    "Part 3:1976 cl 9.1, 9.2"
+   ]
+  ],
+  "edging": [
+   [
+    "Measured in running metres.",
+    "Part 3:1976 cl 16.1"
+   ]
+  ],
+  "chase": [
+   [
+    "Up to 20 cm girth, measured in running metres with girth stated. Larger chases are measured by area.",
+    "Part 3:1976 cl 23.1"
+   ]
+  ],
+  "stone": [
+   [
+    "Stone masonry is generally measured in cubic metres and face work in square metres.",
+    "Part 4:1976 cl 4.1"
+   ],
+   [
+    "Openings up to 0.1 m² are not deducted.",
+    "Part 4:1976 cl 4.2",
+    "auto"
+   ]
+  ],
+  "stoneface": [
+   [
+    "Face work is measured in square metres.",
+    "Part 4:1976 cl 4.1"
+   ]
+  ],
+  "boulder": [
+   [
+    "Measured in cubic metres with boulder size stated. Dry and mortared work are kept separate.",
+    "Part 4:1976 cl 20.1"
+   ]
+  ],
+  "plaster": [
+   [
+    "Measured in square metres, between walls and from floor or skirting to ceiling.",
+    "Part 12:1976 cl 3.6, 3.12"
+   ],
+   [
+    "Openings up to 0.5 m² are not deducted and nothing is added for their sides.",
+    "Part 12:1976 cl 3.8.1",
+    "auto"
+   ],
+   [
+    "Openings over 0.5 and up to 3 m²: when both faces have the same plaster, deduct one face only.",
+    "Part 12:1976 cl 3.8.1",
+    "auto"
+   ],
+   [
+    "Openings over 3 m²: deduct on each face, and add the plaster on jambs, soffits and sills.",
+    "Part 12:1976 cl 3.8.2",
+    "auto"
+   ]
+  ],
+  "plasterline": [
+   [
+    "Bands and mouldings up to 30 cm wide are measured in running metres. Wider ones are measured by area.",
+    "Part 12:1976 cl 3.4"
+   ]
+  ],
+  "pointing": [
+   [
+    "Measured in square metres. Raking out is a separate item or stated as included.",
+    "Part 12:1976 cl 4.4, 4.7"
+   ],
+   [
+    "Openings up to 0.5 m² are not deducted. From 0.5 to 3 m², deduct one face when both faces match.",
+    "Part 12:1976 cl 4.6",
+    "auto"
+   ]
+  ],
+  "paintwall": [
+   [
+    "Measured in square metres. State the finish and the number of coats.",
+    "Part 13:1994 cl 3.1"
+   ],
+   [
+    "Openings up to 0.5 m² are not deducted. From 0.5 to 3 m², deduct one face when both faces match.",
+    "Part 13:1994 section 3.2",
+    "auto"
+   ],
+   [
+    "Openings over 3 m² are deducted, and jambs, soffits and reveals are added.",
+    "Part 13:1994 cl 3.2.2",
+    "auto"
+   ]
+  ],
+  "paintfloor": [
+   [
+    "Measured in square metres.",
+    "Part 15:1987 cl 3.1"
+   ]
+  ],
+  "paintwood": [
+   [
+    "Measured flat including the frame, then multiplied by the code's factor for each side painted. The factor is already in this activity's formula.",
+    "Part 15:1987 cl 3.5, Table 1",
+    "auto"
+   ],
+   [
+    "Openings up to 0.5 m² are not deducted.",
+    "Part 15:1987 cl 3.1.1",
+    "auto"
+   ]
+  ],
+  "paintgrill": [
+   [
+    "Measured flat overall. The code's factor covers painting all over, so do not double it for two sides.",
+    "Part 15:1987 cl 3.5, Table 1",
+    "auto"
+   ]
+  ],
+  "paintpipe": [
+   [
+    "Painting on pipes is measured in running metres with size stated, fittings included in the length.",
+    "Part 15:1987 cl 3.7"
+   ]
+  ],
+  "floor": [
+   [
+    "Measured in square metres before skirting, dado or wall plaster is laid.",
+    "Part 11:1977 cl 1.4, 2.7"
+   ],
+   [
+    "Voids up to 0.2 m² are not deducted.",
+    "Part 11:1977 cl 4.3",
+    "auto"
+   ]
+  ],
+  "floorcast": [
+   [
+    "Measured in square metres with thickness stated.",
+    "Part 11:1977 cl 2.7"
+   ],
+   [
+    "Voids up to 0.2 m² are not deducted.",
+    "Part 11:1977 cl 3.5",
+    "auto"
+   ]
+  ],
+  "woodfloor": [
+   [
+    "Boarding is measured in square metres with the finished thickness stated.",
+    "Part 21:1973 cl 4.2"
+   ]
+  ],
+  "tread": [
+   [
+    "Treads, risers and landing edges are measured in square metres, separate from the main floor.",
+    "Part 11:1977 cl 4.16"
+   ]
+  ],
+  "skirting": [
+   [
+    "Skirting is measured in running metres with its height stated.",
+    "Part 11:1977 cl 4.12"
+   ]
+  ],
+  "dado": [
+   [
+    "Dado is measured in square metres.",
+    "Part 11:1977 cl 4.12"
+   ],
+   [
+    "Voids up to 0.2 m² are not deducted.",
+    "Part 11:1977 cl 4.3",
+    "auto"
+   ]
+  ],
+  "channel": [
+   [
+    "Channels and their lining are measured in running metres, stating section and average depth.",
+    "Part 11:1977 cl 4.13"
+   ]
+  ],
+  "kerb": [
+   [
+    "Kerbs are measured in running metres with the section described.",
+    "Part 11:1977 cl 4.14"
+   ]
+  ],
+  "acid": [
+   [
+    "Measured in square metres of finished surface.",
+    "Part 26:1987 cl 2.7"
+   ]
+  ],
+  "roof": [
+   [
+    "Measured flat in square metres. Laps and corrugations are not added.",
+    "Part 9:1973 cl 2.7"
+   ],
+   [
+    "Openings up to 0.4 m² are not deducted.",
+    "Part 9:1973 cl 2.8",
+    "auto"
+   ]
+  ],
+  "ridge": [
+   [
+    "Ridges, hips and valleys are measured in running metres along the centre line, stating the girth.",
+    "Part 9:1973 cl 3.4"
+   ]
+  ],
+  "waterproof": [
+   [
+    "Measured in square metres. Turn-ups and turn-downs at edges are included in the area.",
+    "Part 9:1973 cl 11.3"
+   ]
+  ],
+  "terrace": [
+   [
+    "Measured in square metres with the average compacted thickness stated.",
+    "Part 9:1973 cl 11.1"
+   ]
+  ],
+  "rainpipe": [
+   [
+    "Gutters and pipes are measured in running metres along the centre line, fittings included in the length.",
+    "Part 9:1973 cl 13.1"
+   ]
+  ],
+  "fillet": [
+   [
+    "Mortar fillets are measured in running metres with shape and section stated.",
+    "Part 3:1976 cl 17.1"
+   ]
+  ],
+  "ceiling": [
+   [
+    "Measured flat in square metres.",
+    "Part 10:1973 cl 3.3"
+   ],
+   [
+    "Openings up to 0.4 m² are not deducted.",
+    "Part 10:1973 cl 3.4",
+    "auto"
+   ]
+  ],
+  "insulation": [
+   [
+    "Insulation boards are measured in square metres, stating type, layers and thickness.",
+    "Part 10:1973 cl 3.10"
+   ]
+  ],
+  "sound": [
+   [
+    "Measured in square metres.",
+    "Part 28:1992 cl 5.1"
+   ],
+   [
+    "Openings up to 0.3 m² are not deducted.",
+    "Part 28:1992 cl 7.3",
+    "auto"
+   ]
+  ],
+  "cornice": [
+   [
+    "The code measures moulded cornices as length times girth, in square metres. This item is per metre; state the girth.",
+    "Part 12:1976 cl 3.14"
+   ]
+  ],
+  "wood": [
+   [
+    "Measured net in cubic metres as fixed. Odd sections are measured as the smallest rectangle they can be cut from.",
+    "Part 21:1973 cl 3.2, 3.5"
+   ]
+  ],
+  "frame": [
+   [
+    "IS 1200 rule for this ready-made frame was not located. Measured by length here.",
+    "Not checked"
+   ]
+  ],
+  "door": [
+   [
+    "Door and window shutters are measured in square metres, each type separately.",
+    "Part 21:1973 cl 4.1"
+   ]
+  ],
+  "board": [
+   [
+    "Boarding for shelves and linings is measured in square metres with finished thickness stated.",
+    "Part 21:1973 cl 4.2"
+   ]
+  ],
+  "handrail": [
+   [
+    "Handrails are measured in running metres along the top centre line.",
+    "Part 21:1973 cl 4.7.11"
+   ]
+  ],
+  "steelwin": [
+   [
+    "Steel doors, windows and ventilators are measured in square metres as fixed.",
+    "Part 8:1993 cl 12.7"
+   ]
+  ],
+  "shutter": [
+   [
+    "Rolling shutters: width is taken between the backs of the guide channels, height from sill to centre of hood. Square metres.",
+    "Part 8:1993 cl 12.6"
+   ]
+  ],
+  "gate": [
+   [
+    "Gates are measured in square metres, with hangings, rails and fastenings included.",
+    "Part 8:1993 cl 12.5, 12.8"
+   ]
+  ],
+  "glass": [
+   [
+    "Measured in square metres with thickness stated. Odd shapes are measured as the smallest rectangle they are cut from.",
+    "Part 14:1984 cl 3.1"
+   ]
+  ],
+  "hardware": [
+   [
+    "Builder's hardware is counted, with type, size and finish stated.",
+    "Part 7:1972 cl 2.4.1"
+   ]
+  ],
+  "hardrun": [
+   [
+    "Curtain rods are measured in running metres with diameter stated.",
+    "Part 7:1972 cl 2.4.1"
+   ]
+  ],
+  "pipe": [
+   [
+    "Measured in running metres, grouped by diameter, material and joint.",
+    "Part 19:1981 cl 3.1"
+   ],
+   [
+    "Cutting through walls and making good is included. Chases for concealed pipes are separate.",
+    "Part 19:1981 cl 3.8"
+   ]
+  ],
+  "sewer": [
+   [
+    "Measured in running metres along the centre line, joints included. Fittings are counted as extra.",
+    "Part 19:1981 cl 6.1"
+   ]
+  ],
+  "pipebed": [
+   [
+    "Measured in running metres, stating pipe size, bed size and mix. Formwork is included.",
+    "Part 19:1981 cl 3.7"
+   ]
+  ],
+  "sanitary": [
+   [
+    "Fixtures, taps, valves and traps are counted, with fixing described.",
+    "Part 19:1981 cl 4.2, 5.1, 5.4, 5.5"
+   ]
+  ],
+  "manhole": [
+   [
+    "Can be counted by depth group: up to 0.5 m, 0.5 to 1, 1 to 2, 2 to 3 and so on. Depth is cover top to drain invert.",
+    "Part 19:1981 cl 6.2.1"
+   ]
+  ],
+  "electrical": [
+   [
+    "Neither source covers electrical work. The unit here is common practice only.",
+    "Not covered"
+   ]
+  ],
+  "fencing": [
+   [
+    "Mesh fencing is measured in square metres.",
+    "Part 8:1993 cl 12.3"
+   ]
+  ],
+  "fenceline": [
+   [
+    "Each line of plain or barbed wire is measured in running metres.",
+    "Part 8:1993 cl 12.1"
+   ]
+  ],
+  "demowall": [
+   [
+    "Measured in cubic metres before demolition, projections included.",
+    "Part 18:1974 cl 3.1"
+   ],
+   [
+    "Stacking within 100 m and disposal of debris are included. Longer carriage is separate.",
+    "Part 18:1974 cl 2.9"
+   ]
+  ],
+  "demorcc": [
+   [
+    "Measured in cubic metres. Say so if bars have to be cut. Cleaned salvaged steel is a separate item in kg.",
+    "Part 18:1974 cl 4.1, 4.2"
+   ]
+  ],
+  "demofloor": [
+   [
+    "Floor finishes are measured in cubic metres. Concrete paving is measured in square metres with thickness stated.",
+    "Part 18:1974 cl 8.1"
+   ]
+  ],
+  "demoplaster": [
+   [
+    "Measured in square metres.",
+    "Part 12:1976 cl 3.3"
+   ]
+  ],
+  "demoroof": [
+   [
+    "Roof covering and ceilings are measured in square metres, flat.",
+    "Part 18:1974 cl 5.1, 6.1"
+   ]
+  ],
+  "demodoor": [
+   [
+    "Doors and windows are counted. Those over 3 m² are kept separate.",
+    "Part 18:1974 section 12"
+   ]
+  ],
+  "demopipe": [
+   [
+    "Measured in running metres along the centre line, fittings included.",
+    "Part 18:1974 cl 16.1"
+   ]
+  ],
+  "demosteel": [
+   [
+    "Measured in kilograms from standard tables or actual weight.",
+    "Part 18:1974 cl 11.1"
+   ]
+  ],
+  "demoglass": [
+   [
+    "Measured in square metres. Odd shapes are measured as rectangles.",
+    "Part 18:1974 cl 15.1, 15.2"
+   ]
+  ],
+  "cutopening": [
+   [
+    "Openings over 0.1 m² cut in walls thicker than one brick are measured in cubic metres. In thinner walls, use square metres.",
+    "Part 3:1976 cl 25.1"
+   ]
+  ],
+  "pile": [
+   [
+    "Forming the pile shaft is measured in running metres. State diameter and mix.",
+    "Part 23:1988 cl 6.2 and section 7"
+   ],
+   [
+    "Boring above the cut-off level is a separate item.",
+    "Part 23:1988 cl 7.1"
+   ]
+  ],
+  "pilebore": [
+   [
+    "Measured in running metres from working level to the pile's cut-off level.",
+    "Part 23:1988 cl 7.1"
+   ]
+  ],
+  "pilehead": [
+   [
+    "Stripping pile heads for bond length is counted.",
+    "Part 23:1988 cl 3.10"
+   ]
+  ],
+  "piletest": [
+   [
+    "IS 1200 rule for load tests was not located. Counted here.",
+    "Not checked"
+   ]
+  ],
+  "other": [
+   [
+    "Neither source has a specific rule for this item. The unit here is common practice only.",
+    "Not covered"
+   ]
+  ],
+  "block": [
+   [
+    "Part 3 is written for brickwork and is applied here to blocks by comparison. It measures walls one brick thick or less by area; the unit here follows the activity, so follow your contract.",
+    "Part 3:1976 cl 4.1.1"
+   ],
+   [
+    "Openings up to 0.1 m² are not deducted.",
+    "Part 3:1976 cl 4.1.4",
+    "auto"
+   ]
+  ],
+  "grill": [
+   [
+    "Grills are measured in square metres.",
+    "Part 8:1993 cl 12.6"
+   ]
+  ],
+  "woodframe": [
+   [
+    "The code measures wrought timber net in cubic metres. This item is per metre, so state the section.",
+    "Part 21:1973 cl 3.2"
+   ]
+  ]
+ },
+ "practice": {
+  "excav": [
+   [
+    "Treat the pit bottom and the lowest 30 cm of its sides against termites before concrete, where treatment is specified. Not in rain or on wet soil.",
+    "p. 21"
+   ]
+  ],
+  "trench": [
+   [
+    "For a trench up to 1 m deep, width is the pipe's outside diameter plus 25 cm.",
+    "p. 16"
+   ],
+   [
+    "Refill only after joints are tested, in layers not over 20 cm, watered and rammed.",
+    "p. 16"
+   ]
+  ],
+  "fill": [
+   [
+    "Compact in layers not over 20 cm with only enough water for compaction. Fill evenly on both sides of a foundation wall.",
+    "p. 27"
+   ]
+  ],
+  "termite": [
+   [
+    "Pit bottom and lower sides: 5 litres per m².",
+    "p. 21"
+   ],
+   [
+    "Backfill touching the foundation: 7.5 litres per m² of wall face, each side.",
+    "p. 21"
+   ],
+   [
+    "Do not treat in rain or when the soil is wet.",
+    "p. 21"
+   ]
+  ],
+  "concrete": [
+   [
+    "Start curing 1 to 2 hours after laying and keep wet for at least 7 days.",
+    "p. 103",
+    7
+   ],
+   [
+    "Masonry may start on foundation concrete after 48 hours, while curing continues.",
+    "p. 103"
+   ]
+  ],
+  "column": [
+   [
+    "Start curing 1 to 2 hours after laying and keep wet for at least 7 days.",
+    "p. 103",
+    7
+   ],
+   [
+    "Side forms may come off after 24 to 48 hours, as decided on site.",
+    "p. 107, Table 5.11"
+   ]
+  ],
+  "beam": [
+   [
+    "Keep wet for at least 7 days.",
+    "p. 103",
+    7
+   ],
+   [
+    "Beam soffit forms: 7 days with props left in. Props: 14 days for spans up to 6 m, 21 days above that.",
+    "p. 107, Table 5.11",
+    14
+   ]
+  ],
+  "slab": [
+   [
+    "Keep wet for at least 7 days.",
+    "p. 103",
+    7
+   ],
+   [
+    "Slab forms: 3 days with props left in. Props: 7 days for spans up to 4.5 m, 14 days above that.",
+    "p. 107, Table 5.11",
+    7
+   ]
+  ],
+  "formside": [
+   [
+    "Side forms of walls and columns stay 24 to 48 hours, as decided on site.",
+    "p. 107, Table 5.11",
+    2
+   ]
+  ],
+  "formbeam": [
+   [
+    "Beam soffit forms: 7 days with props left in. Props: 14 days for spans up to 6 m, 21 days above that.",
+    "p. 107, Table 5.11",
+    14
+   ]
+  ],
+  "formslab": [
+   [
+    "Slab forms: 3 days with props left in. Props: 7 days for spans up to 4.5 m, 14 days above that.",
+    "p. 107, Table 5.11",
+    7
+   ]
+  ],
+  "gunite": [
+   [
+    "Keep surfaces continuously wet for at least 7 days.",
+    "p. 121",
+    7
+   ]
+  ],
+  "steel": [],
+  "brick": [
+   [
+    "Bricks should be skin-dry when laid, neither dry nor dripping. Lay on a full bed of mortar.",
+    "p. 64"
+   ],
+   [
+    "Rake joints 1 cm deep while green if the wall will be plastered.",
+    "p. 63"
+   ],
+   [
+    "Cure for at least 7 days, except work in mud mortar.",
+    "p. 66",
+    7
+   ]
+  ],
+  "cavity": [
+   [
+    "Use at least 5 ties per m² of wall, more near openings, and keep mortar out of the cavity.",
+    "p. 66"
+   ]
+  ],
+  "block": [
+   [
+    "Let blocks finish drying and shrinking before use. The handbook asks concrete blocks to dry for 28 days after 14 days of curing.",
+    "p. 55"
+   ]
+  ],
+  "stone": [
+   [
+    "Protect fresh work from rain and keep all faces moist for 7 days.",
+    "p. 81",
+    7
+   ]
+  ],
+  "plaster": [
+   [
+    "Dampen the wall evenly before plastering. Do not soak it.",
+    "p. 243"
+   ],
+   [
+    "Fix level marks of about 150 x 150 mm, not more than 2 m apart.",
+    "p. 244"
+   ],
+   [
+    "Start curing 24 hours after finishing and keep wet for 7 days.",
+    "p. 245",
+    8
+   ]
+  ],
+  "render": [
+   [
+    "Dampen the wall evenly, then keep the finished surface wet with a fine spray for at least 7 days.",
+    "p. 251",
+    7
+   ]
+  ],
+  "paint": [
+   [
+    "Let each coat dry before the next one.",
+    "p. 380"
+   ]
+  ],
+  "paintw": [
+   [
+    "Let each coat dry before the next one.",
+    "pp. 394, 404"
+   ]
+  ],
+  "varnish": [
+   [
+    "Let the first coat dry hard and rub it down before the finishing coat.",
+    "p. 398"
+   ]
+  ],
+  "tile": [
+   [
+    "Keep the floor moist for 7 days before light traffic. No heavy traffic for at least 14 days.",
+    "p. 197",
+    7
+   ],
+   [
+    "Fill the joints with matching grout the day after laying.",
+    "p. 197"
+   ]
+  ],
+  "terrazzo": [
+   [
+    "Leave 12 to 18 hours, then keep water standing on it for at least 4 days.",
+    "p. 195",
+    5
+   ],
+   [
+    "Start hand grinding after 2 days at the earliest, machine grinding after 7.",
+    "p. 195",
+    7
+   ]
+  ],
+  "brickfloor": [
+   [
+    "Joints 8 to 10 mm, filled fully. Cure for at least 7 days.",
+    "p. 182",
+    7
+   ]
+  ],
+  "none": []
+ }
+}

@@ -1,0 +1,44 @@
+src,relation,dst,note
+ACT-001,precedes,ACT-002,excavation before PCC
+ACT-002,precedes,ACT-003,PCC before footing
+ACT-003,precedes,ACT-004,footing before column
+ACT-004,precedes,ACT-005,column before beam
+ACT-005,precedes,ACT-006,beam before slab
+ACT-007,precedes,ACT-003,rebar before concreting
+ACT-007,precedes,ACT-004,rebar before concreting
+ACT-007,precedes,ACT-005,rebar before concreting
+ACT-007,precedes,ACT-006,rebar before concreting
+ACT-008,precedes,ACT-003,formwork before concreting
+ACT-008,precedes,ACT-004,formwork before concreting
+ACT-008,precedes,ACT-005,formwork before concreting
+ACT-008,precedes,ACT-006,formwork before concreting
+ACT-006,precedes,ACT-009,masonry after frame (sample sequence)
+ACT-006,precedes,ACT-010,partition after frame (sample sequence)
+ACT-006,precedes,ACT-014,waterproofing after roof slab
+ACT-009,precedes,ACT-011,plaster after masonry
+ACT-010,precedes,ACT-011,plaster after masonry
+ACT-009,precedes,ACT-016,door after masonry
+ACT-009,precedes,ACT-017,window after masonry
+ACT-011,precedes,ACT-012,flooring after plaster (sample sequence)
+ACT-012,precedes,ACT-013,skirting after flooring
+ACT-011,precedes,ACT-015,paint after plaster
+ACT-003,requires,ACT-007,RCC needs reinforcement
+ACT-003,requires,ACT-008,RCC needs formwork
+ACT-004,requires,ACT-007,RCC needs reinforcement
+ACT-004,requires,ACT-008,RCC needs formwork
+ACT-005,requires,ACT-007,RCC needs reinforcement
+ACT-005,requires,ACT-008,RCC needs formwork
+ACT-006,requires,ACT-007,RCC needs reinforcement
+ACT-006,requires,ACT-008,RCC needs formwork
+ACT-011,often_with,ACT-015,plaster and paint usually appear together
+ACT-012,often_with,ACT-013,tiles and skirting
+ACT-018,often_with,ACT-019,WC and water supply pipe
+ACT-009,often_with,ACT-011,masonry and plaster
+ACT-010,often_with,ACT-011,partition and plaster
+ACT-009,variant_of,ACT-010,same work different thickness
+ACT-016,deducts_from,ACT-009,opening deducted from masonry
+ACT-016,deducts_from,ACT-011,opening deducted from plaster
+ACT-016,deducts_from,ACT-015,opening deducted from paint
+ACT-017,deducts_from,ACT-009,opening deducted from masonry
+ACT-017,deducts_from,ACT-011,opening deducted from plaster
+ACT-017,deducts_from,ACT-015,opening deducted from paint

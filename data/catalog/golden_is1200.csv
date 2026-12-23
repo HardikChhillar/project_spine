@@ -1,0 +1,61 @@
+description,measure_as,element_type,expected_activity_id
+digging basement with excavator,cum,,ACT-101
+trench digging for sewer pipe,cum,,ACT-104
+clearing jungle and shrubs from plot,sqm,,ACT-107
+cutting trees at site,nos,,ACT-108
+stone soling 230 mm under floor,sqm,,ACT-112
+polythene sheet under ground slab,sqm,,ACT-114
+PCC 1:3:6 below footing,cum,,ACT-121
+raft foundation RCC M25,cum,,ACT-126
+lift core shear wall M25,cum,,ACT-127
+pile cap RCC M25,cum,,ACT-129
+underground sump tank wall M30,cum,,ACT-128
+column shuttering,sqm,,ACT-137
+beam side and bottom shuttering,sqm,,ACT-138
+shuttering for slab soffit,sqm,,ACT-139
+steel truss for shed roof,kg,,ACT-146
+expansion joint in roof,m,,ACT-132
+brick pillar for gate in 1:4,cum,,ACT-153
+AAC blocks 150 mm wall,cum,,ACT-157
+coursed rubble stone wall 1:6,cum,,ACT-161
+stone pitching on slope,cum,,ACT-163
+gypsum plaster 12 mm on wall,sqm,,ACT-175
+POP punning,sqm,,ACT-176
+putty 2 coats,sqm,,ACT-184
+oil paint on panelled door,sqm,,ACT-186
+painting of MS grill,sqm,,ACT-189
+whitewash 3 coats,sqm,,ACT-180
+kota stone floor 25 mm,sqm,,ACT-200
+mosaic tile floor 22 mm,sqm,,ACT-202
+granite steps tread and riser 18 mm,sqm,,ACT-213
+chequered tiles in parking 22 mm,sqm,,ACT-208
+kitchen platform granite 18 mm,sqm,,ACT-216
+brick bat coba on terrace,sqm,,ACT-223
+waterproofing of sunken toilet,sqm,,ACT-225
+basement tanking,sqm,,ACT-226
+false ceiling gypsum board 12.5 mm,sqm,,ACT-229
+thermocol insulation on roof 50 mm,sqm,,ACT-227
+corrugated sheet roof,sqm,,ACT-220
+rain water downtake pipe 110 mm,m,,ACT-233
+pressed steel chowkhat,m,,ACT-242
+collapsible channel gate,sqm,,ACT-248
+SS railing grade 304,kg,,ACT-251
+MS railing in balcony,kg,,ACT-250
+hydraulic door closer,nos,,ACT-257
+tower bolts brass,nos,,ACT-255
+hume pipe 250 mm,m,,ACT-267
+stoneware sewer pipe 150 mm,m,,ACT-265
+sewer manhole in brick,nos,,ACT-269
+gully trap,nos,,ACT-270
+urinal in gents toilet,nos,,ACT-277
+indian type squatting pan,nos,,ACT-278
+shower head,nos,,ACT-276
+breaking old brick wall,cum,,ACT-290
+slab demolition RCC,cum,,ACT-293
+hacking of old plaster,sqm,,ACT-296
+removing old doors,nos,,ACT-299
+bored pile 600 mm dia M25,m,,ACT-311
+bored pile 450 mm dia M25,m,,ACT-310
+pile head breaking,nos,,ACT-313
+chain link fence,sqm,,ACT-320
+barbed wire fence line,m,,ACT-321

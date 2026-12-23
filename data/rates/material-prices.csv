@@ -1,0 +1,145 @@
+material,activity_id,unit,price,source
+cement,,kg,5.156,CPWD list item 0367
+sand,,cum,1450.0,CPWD list item 0982
+coarse_aggregate,,cum,1425.0,CPWD list item 0295
+bricks,,nos,5.45,CPWD list item 1986
+binding_wire,,kg,50.0,CPWD list item 7335
+plywood_shuttering,,sqm,785.0,CPWD list item 8724 (marine plywood)
+vitrified_tile,,sqm,550.0,CPWD list item 8621
+tile_grout,,kg,16.0,CPWD list item 1244
+waterproof_compound,,kg,170.0,CPWD list item 8512
+emulsion_paint,,litre,210.0,CPWD list item 0804
+primer,,litre,100.0,CPWD list item 8508
+wall_putty,,kg,18.0,CPWD list item 0824
+flush_door_shutter,,sqm,1100.0,CPWD list item 0717 (check thickness)
+glass,,sqm,529.0,CPWD list item 2407 (5 mm float)
+ewc_pan,,nos,1080.0,CPWD list item 1955
+flush_cistern,,nos,1200.0,CPWD list item 7006
+seat_cover,,nos,451.0,CPWD list item 1875
+cpvc_pipe_20,,m,59.0,CPWD list item 8637
+cpvc_pipe_25,,m,95.0,CPWD list item 8638
+murum,,cum,540.0,CPWD list item 0810
+termiticide_chemical,,litre,165.0,CPWD list item 7022
+stone,,cum,1250.0,CPWD list item 1157
+aac_block,,nos,69.96,CPWD list item 8655 (600x200x200 mm block)
+aac_block,ACT-042,nos,34.98,CPWD list item 8655 (600x200x100 mm block)
+block_adhesive,,kg,16.0,CPWD list item 0357
+exterior_paint,,litre,170.0,CPWD list item 8505
+granite,,sqm,1076.0,CPWD list item 7297 (18 mm)
+ceramic_tile,,sqm,225.0,CPWD list item 7800
+sal_wood,,cum,60000.0,CPWD list item 1199 (listed per 10 cudm)
+steel,,kg,55.0,CPWD list item 1006 (square bars)
+toughened_glass,,sqm,1925.0,CPWD list item 8778 (price is for 12 mm)
+steel_sheet,,kg,55.0,CPWD list item 1013
+lock_set,,nos,440.0,CPWD list item 0413
+teak_wood,,cum,77600.0,CPWD list item 1189 (listed per 10 cudm)
+pvc_door,,sqm,2530.0,CPWD list item 8717 (PVC foam shutter)
+basin,,nos,798.0,CPWD list item 1947
+ss_sink,,nos,3180.0,CPWD list item 7098
+pvc_tank_1000l,,nos,6500.0,CPWD list item 1649 (priced per litre)
+paver_block,,sqm,400.0,CPWD list item 8689
+gravel,,cum,895.0,CPWD list item 7754
+steel_fe500,,kg,55.5,CPWD list item 1005
+aluminium_section,,kg,198.0,CPWD list item 7306
+stone_boulder,,cum,875.0,CPWD list item 7753
+polythene_sheet,,sqm,13.0,CPWD list item 7053
+plasticizer,,kg,30.0,CPWD list item 7318
+concrete_jali,,sqm,435.0,CPWD list item 0768
+joint_filler,,sqm,440.0,CPWD list item 0374
+pvc_water_stop,,m,215.0,CPWD list item 7427
+curing_compound,,litre,41.0,CPWD list item 0349
+mild_steel_bar,,kg,55.0,CPWD list item 1004
+weld_mesh,,sqm,150.0,CPWD list item 1223
+structural_steel,,kg,59.65,CPWD list item 1007
+steel_tube,,kg,72.0,CPWD list item 4009
+steel_plate,,kg,57.0,CPWD list item 1010
+fly_ash_bricks,,nos,4.5,CPWD list item 7737
+calcium_silicate_bricks,,nos,5.7,CPWD list item 7738
+aac_block_150,,nos,52.47,CPWD list item 8655 (600x200x150 mm block)
+gypsum_panel,,sqm,528.0,CPWD list item 8656
+bonding_plaster,,kg,28.0,CPWD list item 8657
+sandstone_block,,cum,13000.0,CPWD list item 1160 (listed per 10 cudm)
+red_sandstone_slab,,sqm,330.0,CPWD list item 1164
+gypsum_plaster,,kg,8.0,CPWD list item 0868
+plaster_of_paris,,kg,7.0,CPWD list item 0869
+lime,,kg,4.0,CPWD list item 0776
+pigment,,kg,60.0,CPWD list item 0876
+acrylic_distemper,,kg,45.0,CPWD list item 0802
+cement_paint,,kg,41.0,CPWD list item 0851
+enamel_paint,,litre,178.0,CPWD list item 0834
+wood_primer,,litre,100.0,CPWD list item 0806
+steel_primer,,litre,140.0,CPWD list item 4202
+varnish,,litre,110.0,CPWD list item 0856
+wax_polish,,kg,242.0,CPWD list item 0855
+bitumen_paint,,litre,120.0,CPWD list item 0828
+epoxy_paint,,litre,230.0,CPWD list item 7239
+kota_stone,,sqm,320.0,CPWD list item 1168
+marble_tile,,sqm,409.0,CPWD list item 2751
+white_cement,,kg,10.5,CPWD list item 0368
+terrazzo_tile,,sqm,330.0,CPWD list item 1201
+marble_chips,,kg,2.8,CPWD list item 0788
+concrete_hardener,,kg,24.0,CPWD list item 7224
+chequered_tile,,sqm,232.0,CPWD list item 7236
+ceramic_floor_tile,,sqm,200.0,CPWD list item 7801
+bamboo_flooring,,sqm,3790.5,CPWD list item 8021
+acid_tile,,sqm,588.889,CPWD list item 7077 (listed per 10 tiles of 300x300 mm)
+acid_proof_cement,,kg,8.424,CPWD list item 7024
+gi_sheet,,kg,61.05,CPWD list item 3050
+ridge_cap,,m,248.0,CPWD list item 8672
+bitumen_felt,,sqm,90.0,CPWD list item 0319
+blown_bitumen,,kg,38.25,CPWD list item 0313
+bitumen_primer,,litre,50.0,CPWD list item 0316
+brick_bats,,cum,525.0,CPWD list item 0362
+brick_aggregate,,cum,700.0,CPWD list item 0287
+crystalline_slurry,,kg,214.0,CPWD list item 0351
+eps_board,,sqm,128.0,CPWD list item 7090
+glass_wool,,sqm,105.0,CPWD list item 7231
+gypsum_board,,sqm,154.0,CPWD list item 7009
+ceiling_section,,m,49.0,CPWD list item 7010
+mineral_fibre_tile,,sqm,920.0,CPWD list item 8552
+acp_sheet,,sqm,1134.0,CPWD list item 2631
+swr_pipe_110,,m,142.0,CPWD list item 7189
+swr_pipe_75,,m,74.0,CPWD list item 7188
+pipe_clip_110,,nos,16.0,CPWD list item 7215
+pvc_frame,,m,140.0,CPWD list item 8010
+pressed_steel_frame,,m,280.0,CPWD list item 4007
+glass_4mm,,sqm,321.0,CPWD list item 2406
+glass_8mm,,sqm,641.0,CPWD list item 2408
+stainless_steel_tube,,kg,280.0,CPWD list item 4001
+particle_board,,sqm,325.0,CPWD list item 0341
+butt_hinge,,nos,85.2,CPWD list item 0378
+tower_bolt,,nos,285.0,CPWD list item 0400
+door_handle,,nos,170.0,CPWD list item 0408
+door_closer,,nos,699.0,CPWD list item 2456
+curtain_rod,,m,137.0,CPWD list item 0454
+gi_pipe_25,,m,197.0,CPWD list item 1547
+cpvc_pipe_32,,m,140.0,CPWD list item 8639
+cpvc_pipe_40,,m,200.0,CPWD list item 8640
+cpvc_pipe_50,,m,325.0,CPWD list item 8641
+stoneware_pipe_100,,m,128.333,CPWD list item 1854 (listed per 60 cm pipe)
+stoneware_pipe_150,,m,230.0,CPWD list item 1855 (listed per 60 cm pipe)
+rcc_pipe_150,,m,230.0,CPWD list item 1701
+rcc_pipe_250,,m,375.0,CPWD list item 1702
+rcc_pipe_450,,m,810.0,CPWD list item 1704
+rcc_collar_150,,nos,40.0,CPWD list item 1715
+rcc_collar_250,,nos,60.0,CPWD list item 1716
+rcc_collar_450,,nos,120.0,CPWD list item 1718
+manhole_cover,,nos,743.0,CPWD list item 7130
+gully_trap,,nos,127.0,CPWD list item 1900
+gate_valve_20,,nos,358.0,CPWD list item 1926
+nrv_25,,nos,385.0,CPWD list item 1933
+stop_cock,,nos,445.0,CPWD list item 7260
+bib_cock,,nos,70.0,CPWD list item 7400
+shower_rose,,nos,121.0,CPWD list item 1878
+urinal,,nos,517.0,CPWD list item 1913
+orissa_pan,,nos,1650.0,CPWD list item 7104 (coloured pan)
+wall_hung_wc,,nos,5940.0,CPWD list item 7072
+pvc_cistern,,nos,621.0,CPWD list item 7358
+mirror,,nos,450.0,CPWD list item 1392
+steel_conduit_20,,m,45.0,CPWD list item 7042
+steel_conduit_25,,m,57.0,CPWD list item 7043
+bentonite,,kg,3.05,CPWD list item 7183
+pile_load_test,,nos,38500.0,CPWD list item 7246
+chain_link,,sqm,330.0,CPWD list item 8695
+barbed_wire,,kg,55.0,CPWD list item 1029
+good_earth,,cum,291.93,CPWD list items 0979 + 2241 (royalty and carriage)

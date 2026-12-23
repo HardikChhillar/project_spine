@@ -1,0 +1,26 @@
+description,measure_as,element_type,expected_activity_id
+chaukhat for doors,m,,ACT-061
+plasterring 12mm 1:6,sqm,,ACT-011
+brik wall 9 inch 1:6,cum,,ACT-009
+colum concrete M25,cum,,ACT-004
+jaali work 4.5 inch,sqm,,ACT-048
+commode seat with cistern,nos,,ACT-018
+sanitary pan WC,nos,,ACT-018
+2x2 tiles flooring,sqm,,ACT-012
+rain water pit for recharge,nos,,ACT-091
+slab ka concrete M25,cum,,ACT-006
+neeche ki plastering ceiling 6 mm,sqm,,ACT-051
+paint outside walls,sqm,,ACT-053
+distemper inside,sqm,,ACT-182
+tmt steel 16mm bars,kg,,ACT-007
+bricks wall 230 mm 1:6,cum,,AMBIGUOUS
+plaster 12 mm,sqm,,AMBIGUOUS
+RCC M25,cum,,AMBIGUOUS
+pipe 20 mm,m,,AMBIGUOUS
+door,sqm,,AMBIGUOUS
+wall painting,sqm,,AMBIGUOUS
+light,nos,,AMBIGUOUS
+mosaic flooring,sqm,,NONE
+steel staircase railing,m,,NONE
+lift installation,nos,,NONE
+pile foundation,cum,,NONE
