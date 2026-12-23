@@ -1,0 +1,124 @@
+{
+ "source": "Model DU Design for proposed projects under PMAY (PDF), pmay-urban.gov.in",
+ "url": "https://pmay-urban.gov.in/material/component4/1_2_%20Model%20DU%20Design%20(1).pdf",
+ "note": "Areas are printed in the PDF. Room sizes in mm were read by eye from its drawings. Reference only; the drawings are not copied here.",
+ "plans": [
+  {
+   "name": "EWS, 1 bedroom",
+   "carpet_sqm": 29.91,
+   "built_up_sqm": 39.91,
+   "rooms": {
+    "Bedroom": [
+     3100,
+     3100
+    ],
+    "Living hall": [
+     3900,
+     3000
+    ],
+    "Kitchen": [
+     1800,
+     2100
+    ],
+    "Bath": [
+     2000,
+     1200
+    ],
+    "WC": [
+     1000,
+     1100
+    ],
+    "Wash": [
+     1900,
+     1100
+    ],
+    "Balcony": [
+     2100,
+     1500
+    ]
+   }
+  },
+  {
+   "name": "LIG, 2 bedroom",
+   "carpet_sqm": 51.85,
+   "built_up_sqm": 63.95,
+   "rooms": {
+    "Bedroom 1": [
+     3500,
+     3100
+    ],
+    "Bedroom 2": [
+     3000,
+     3100
+    ],
+    "Living hall": [
+     3300,
+     4600
+    ],
+    "Kitchen": [
+     1800,
+     2450
+    ],
+    "Toilet 1": [
+     1200,
+     2400
+    ],
+    "Toilet 2": [
+     1200,
+     2400
+    ],
+    "Wash": [
+     1000,
+     2100
+    ],
+    "Balcony": [
+     2100,
+     1500
+    ]
+   }
+  },
+  {
+   "name": "MIG, 2 bedroom and study",
+   "carpet_sqm": 63.09,
+   "built_up_sqm": 77.06,
+   "rooms": {
+    "Bedroom 1": [
+     3000,
+     3600
+    ],
+    "Bedroom 2": [
+     3000,
+     3100
+    ],
+    "Study": [
+     2400,
+     3100
+    ],
+    "Living hall": [
+     3050,
+     5200
+    ],
+    "Kitchen": [
+     2150,
+     2000
+    ],
+    "Toilet 1": [
+     1300,
+     2100
+    ],
+    "Toilet 2": [
+     1300,
+     2100
+    ],
+    "Wash": [
+     1900,
+     1100
+    ],
+    "Balcony": [
+     2800,
+     1500
+    ]
+   }
+  }
+ ]
+}

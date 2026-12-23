@@ -6,44 +6,26 @@ The AI never writes coordinates, areas, rates or structural sizes, because it ge
 
     rough sketch + prompt -> brief form -> 2-3 layouts -> edit by words -> rule check -> approve -> BOQ, time, 3D
 
-## What already exists (older Spine folder, all Python)
-- Reads a short brief ("3 BHK, separate kitchen, 40 x 30 ft") and lays out a flat with 1 to 4 bedrooms, 6 to 20 m a side.
-- Edits by words ("make Bedroom 2 larger by 500 mm").
-- Traces walls, openings and room names from PDF, DXF and pictures.
-- Checks 8 rules from Maharashtra's UDCPR 2020 (unverified), and draws sheets, DXF and IFC files.
+## Done (December 2026)
+- [x] Design engine moved in, with its 150 tests. Versions are saved and can be brought back.
+- [x] Place and plot: Maharashtra authorities, margins, basic FSI, areas outside UDCPR blocked.
+- [x] Brief in English or common Hinglish, up to 3 layouts for 1, 2 and 3 BHK, 2D and 3D, DXF and IFC.
+- [x] Edits by words for room size, with the window widened when the light rule needs it.
+- [x] Edit on the drawing: walls (also slanted), corners, doors, windows, furniture, exact sizes, new and removed walls, balcony, mirror, turn, height. Undo, then save as a version.
+- [x] Chat that draws the first plan and changes it. Read by fixed rules first, then by qwen3:4b on this computer.
+- [x] Sketch upload, one known length, fix walls and names over the picture, then make the plan.
+- [x] Quantities to BOQ, official PWD rates with the area and floor addition.
 
-## To do, in order
-### 1. Bring the design engine in
-- [ ] Copy the geometry, rules, agents and sheets packages into `backend/engines`, with their tests.
-- [ ] Save plan versions per project, so any earlier version can be restored.
-- [ ] Done when: a typed brief gives a plan on screen in 2D and 3D.
-
-### 2. Brief form
-- [ ] Fields: plot size, north side, road side, floors, setbacks, rooms with sizes, budget, Vastu wishes, city rules to use.
-- [ ] A prompt box that fills the form using the local AI. Missing facts become questions, never guesses.
-- [ ] Done when: 20 sample briefs in English and Hinglish fill the form correctly, or ask.
-
-### 3. Rough drawing to clean plan
-- [ ] Upload a photo or scan. Straighten it, find walls, read room names.
-- [ ] The person sets one known length. That fixes the scale.
-- [ ] Show found walls over the photo, so wrong ones can be dragged or deleted.
-- [ ] Done when: 10 real hand sketches each need under 5 minutes of correction.
-- Risk: freehand sketches are much harder than printed plans. Test on real ones before promising this to clients.
-
-### 4. Options and edits
-- [ ] Give 2 or 3 layouts per brief, with area, rough cost and rule results side by side.
-- [ ] Edit by words, limited to the selected room. Show what changed before accepting.
-- [ ] Beyond flats: duplex, shop + house, small office.
-
-### 5. Checks
-- [ ] Your city's building rules. Only Maharashtra is started; each new city needs its document and a person to verify it.
-- [ ] Vastu as optional advice, kept separate from legal rules.
-- [ ] Structure: suggest a column grid only. An engineer designs and signs the structure.
-
-### 6. Plan to BOQ
-- [ ] Walls, floors, plaster, paint, doors and windows from the approved plan go to the measurement sheet.
-- [ ] A finishes table (living room = vitrified tile, toilet = ceramic) assigns the activities.
-- [ ] Changing the plan updates cost and time, and shows the difference.
+## To do next
+- [ ] Test on 5 to 10 real hand sketches and improve the reader.
+- [ ] Layouts that start with attached bathrooms or an L shape. Curved walls. Stairs and more floors.
+- [ ] Greater Mumbai's DCPR 2034. Then Lonavala, MIDC and NAINA.
+- [ ] Market rates: dated supplier quotes per city, shown beside the official rate.
+- [ ] Finishes table per room, so tile and paint choices change the BOQ.
+- [ ] Whole floor and building: several flats, stairs, lift, parking, and FSI used.
+- [ ] Column grid suggestion. An engineer designs and signs the structure.
+- [ ] Vastu as optional advice, kept apart from legal rules.
+- [ ] Second state: rules, place file and rate book.
 
 ## Where AI helps in planning the whole project
 | Stage | AI does | Never left to AI |
@@ -55,6 +37,6 @@ The AI never writes coordinates, areas, rates or structural sizes, because it ge
 | Questions | Answers from project papers, with the source | Contract or safety decisions |
 
 ## Needed from you
-1. 5 to 10 real rough sketches (photos are fine) and, if possible, the final plan of each.
-2. The city or state you work in most, for the building rules.
-3. Type of project to do first: flats, independent houses, interiors or shops.
+1. Trace 5 flats by hand and photograph them, or share old sketches with their final plans.
+2. An architect to check the Maharashtra rules, and a quantity surveyor to check the rate links.
+3. Recent supplier quotes with date and city.

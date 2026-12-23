@@ -1,0 +1,112 @@
+{
+  "id": "in-mh-2020",
+  "name": "Maharashtra UDCPR-2020, dwelling rooms",
+  "version": "1.0.0",
+  "jurisdiction": "India / Maharashtra (UDCPR-2020 areas; not Greater Mumbai, MIDC, NAINA or JNPT)",
+  "note": "Every number with a clause was read from the regulation's own text. The status stays Unverified until a licensed architect confirms it, including later amendments and local rules. UDCPR sets no minimum size for habitable rooms or kitchens (Reg. 9.2.1 and 9.3.1), so none is checked.",
+  "rules": [
+    {
+      "id": "room-height",
+      "kind": "room_height",
+      "title": "Minimum room height",
+      "severity": "error",
+      "params": {
+        "habitable_mm": 2750,
+        "bathroom_mm": 2100
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 147-148. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.2.2 Table 9A, 9.3.2, 9.4.2",
+      "note": "Flat roof, not air-conditioned. The wall height is taken as floor to ceiling."
+    },
+    {
+      "id": "bathroom-min-size",
+      "kind": "bathroom_min_size",
+      "title": "Minimum size of a combined bathroom and WC",
+      "severity": "error",
+      "params": {
+        "min_area_m2": 1.5,
+        "min_width_mm": 1000
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 148. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.4.1(iii)"
+    },
+    {
+      "id": "bathroom-ventilation",
+      "kind": "bathroom_ventilation",
+      "title": "Bathroom window or ventilator",
+      "severity": "error",
+      "params": {
+        "min_area_m2": 0.3,
+        "min_side_mm": 300
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 148. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.4.3(ii)"
+    },
+    {
+      "id": "light-ventilation",
+      "kind": "opening_to_floor_ratio",
+      "title": "Window area at least one tenth of the floor",
+      "severity": "error",
+      "params": {
+        "min_ratio": 0.1
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 154. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.20.1(i)",
+      "note": "Doors are not counted. The 7.5 m lighting depth of Reg. 9.20.1(ii) is not checked."
+    },
+    {
+      "id": "door-width-min",
+      "kind": "min_door_width_by_room_kind",
+      "title": "Minimum door width",
+      "severity": "error",
+      "params": {
+        "default_internal_mm": 0,
+        "by_room_category_mm": {
+          "bathroom": 750
+        },
+        "main_exit_mm": 900
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 160. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.29.1(ii)",
+      "note": "The regulation gives no width for doors between other rooms, so those are not checked."
+    },
+    {
+      "id": "door-height-min",
+      "kind": "door_height",
+      "title": "Minimum door height",
+      "severity": "error",
+      "params": {
+        "min_mm": 2000
+      },
+      "status": "Unverified",
+      "source": "UDCPR-2020, Government of Maharashtra, printed p. 160. Text read 22 Dec 2026; later amendments not checked.",
+      "clause": "Reg. 9.29.1(ii)",
+      "note": "The clause is about exit doorways; applied here to every door."
+    },
+    {
+      "id": "habitable-room-reachable",
+      "kind": "room_reachable_from_entrance",
+      "title": "Every room can be reached from the entrance through doors",
+      "severity": "error",
+      "params": {},
+      "status": "Unverified",
+      "source": "Project Spine drawing check, not a legal clause",
+      "clause": null
+    },
+    {
+      "id": "furniture-no-overlap",
+      "kind": "furniture_overlap",
+      "title": "Furniture does not overlap walls, other furniture or door swings",
+      "severity": "warning",
+      "params": {},
+      "status": "Unverified",
+      "source": "Project Spine drawing check, not a legal clause",
+      "clause": null
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from backend.core.auth import User, require
 from backend.modules import boq, plan
 
 router = APIRouter(prefix="/api")
-LATER = [("design", "Design", 3), ("safety", "Safety & Carbon", 4), ("schedule", "Schedule", 3),
+LATER = [("safety", "Safety & Carbon", 4), ("schedule", "Schedule", 3),
          ("procurement", "Procurement", 5), ("site", "Site", 6), ("handover", "Bills & Handover", 5)]
 
 
@@ -44,12 +44,16 @@ def mission(pid: int, user: User):
         if project is None:
             raise HTTPException(404, "Project not found")
         view = boq.view(con, pid)
+        con_design = con.execute("select max(version) n from designs where project_id=?", (pid,)).fetchone()
         asks, log, chain = approvals.listing(con, pid), audit.events(con, pid, 12), audit.verify(con)
     items, blockers = view["measurements"], view["blockers"]
     signed = view["signed"]
     takeoff = "done" if signed and not signed["changed"] else ("active" if items or view["drawing"] else "ready")
     lines = view["preview"]["boq"]
-    stages = [{"id": "boq", "title": "Takeoff & BOQ", "status": takeoff,
+    drawn = con_design["n"]
+    stages = [{"id": "design", "title": "Design", "status": "done" if drawn and view.get("design_version") == drawn else "active" if drawn else "ready",
+               "detail": f"Version {drawn}" + (", sent to the BOQ" if view.get("design_version") == drawn else "") if drawn else "Start from a brief or a sketch"},
+              {"id": "boq", "title": "Takeoff & BOQ", "status": takeoff,
                "detail": f"{len(items)} items, {len(view['preview']['review'])} need review"},
               {"id": "rates", "title": "Rates", "status": "ready" if not lines else
                ("done" if not any(x["is_sample"] for x in lines) else "active"),

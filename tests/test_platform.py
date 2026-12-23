@@ -110,7 +110,7 @@ def test_rates_and_signoff_need_two_people(people):
     assert v["signed"]["version"] == 1 and not v["signed"]["changed"]
     assert ok(est.delete(u + "/items/M01"))["signed"]["changed"]
     m = ok(owner.get(f"/api/projects/{pid}/mission"))
-    assert m["chain"]["ok"] and m["stages"][0]["status"] == "active"
+    assert m["chain"]["ok"] and m["stages"][1]["status"] == "active"
 
 
 def test_tampering_is_noticed(people):

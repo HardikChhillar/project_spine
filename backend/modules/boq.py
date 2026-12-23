@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 from backend import ROOT
 from backend.core import approvals, audit, db
 from backend.core.auth import User, require
-from backend.modules import rates
+from backend.modules import location, rates
 from boq.audit_pdf import build_audit_pdf
 from boq.extractor import align_dimensions_for_formula, extract_page_suggestions, generate_sample_drawing_pdf
 from boq.graph import ActivityGraph
@@ -48,7 +48,7 @@ MAX_PDF = 50 * 1024 * 1024
 PDF_LOCK = threading.Lock()  # PyMuPDF is not safe to use from several threads at once
 FIELDS = tuple(Measurement.__dataclass_fields__)
 EMPTY: dict[str, Any] = {"drawing": None, "scales": {}, "scale_refs": {}, "annotations": {}, "measurements": [],
-                         "overrides": {}, "rates": {}, "waivers": {}, "progress": {}, "norms": {}, "prices": {}, "markup": {"water": 1.0, "overhead": 15.0, "gst": 0.0}, "client_boq": None}
+                         "overrides": {}, "rates": {}, "waivers": {}, "progress": {}, "norms": {}, "prices": {}, "markup": {"water": 1.0, "overhead": 15.0, "gst": 0.0}, "client_boq": None, "design_version": None}
 
 
 # What each drawing tool can measure. A length is only ever priced per metre, and so on; volumes have their own tools.
@@ -466,13 +466,17 @@ def import_csv(pid: int, user: User, file: UploadFile = File(...)):
 # ---------------------------------------------------------------- rates
 class RateChoice(BaseModel):
     row: Optional[int] = None  # a row of the local rate list, or:
+    item: str = Field(default="", max_length=20)  # an item of the state's official rate book, or:
     rate: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)
     source: str = Field(default="", max_length=160)
 
 
 @router.get("/rates/{activity_id}")
 def rate_suggestions(pid: int, activity_id: str, user: User):
-    return {"suggestions": rates.suggest(_activity(activity_id))}
+    act = _activity(activity_id)
+    with db.read() as con:
+        where = location.of_project(con, pid)
+    return {"suggestions": rates.suggest(act), "official": location.official(act, where), "place": where}
 
 
 @router.post("/rates/{activity_id}")
@@ -483,6 +487,13 @@ def accept_rate(pid: int, activity_id: str, data: RateChoice, user: User):
         if hit is None:
             raise HTTPException(400, "That row cannot be used for this activity")
         value, source = hit["rate"], f"Own list row {data.row} ({hit['listed']}; {hit['conversion']}) - Unverified"
+    elif data.item:
+        with db.read() as con:
+            where = location.of_project(con, pid)
+        hit = next((s for s in location.official(act, where, most=200) if s["item"] == data.item), None)
+        if hit is None:
+            raise HTTPException(400, "That item cannot be used for this activity")
+        value, source = hit["rate"], f"{hit['source']} - Unverified"
     elif data.rate and data.source.strip():
         value, source = data.rate, f"{data.source.strip()} - Unverified"
     else:
@@ -492,6 +503,28 @@ def accept_rate(pid: int, activity_id: str, data: RateChoice, user: User):
         s["rates"][activity_id] = {"rate": value, "source": source, "by": user["name"], "at": db.now()}
         return {"activity_id": activity_id, "rate": str(value), "source": source}
     return change(pid, user, "rate.accepted", fn, "rate.accept")
+
+
+@router.post("/rates-official")
+def accept_official(pid: int, user: User):
+    """Accept the state book's rate for every line that has a checked link to it and no accepted rate yet."""
+    with db.read() as con:
+        where = location.of_project(con, pid)
+    if not where.get("book"):
+        raise HTTPException(400, "Set the project's place first. Official rates are loaded for Maharashtra only.")
+
+    def fn(s: dict) -> dict:
+        got = []
+        for line in preview(s)["boq"]:
+            aid = line["activity_id"]
+            hit = next((o for o in location.official(CATALOG.activities[aid], where) if o["linked"]), None) if aid not in s["rates"] else None
+            if hit:
+                s["rates"][aid] = {"rate": hit["rate"], "source": f"{hit['source']} - Unverified", "by": user["name"], "at": db.now()}
+                got.append(aid)
+        if not got:
+            raise HTTPException(400, "No line without a rate has a matching item in the official book")
+        return {"activities": ", ".join(got), "book": where["book"]["name"], "added_percent": where["uplift"]["percent"]}
+    return change(pid, user, "rates.official_accepted", fn, "rate.accept")
 
 
 @router.delete("/rates/{activity_id}")

@@ -32,3 +32,10 @@ Only lines a person confirmed are filled. Lines whose words include work that is
 Signing off covers the measured BOQ only, not the client's priced file.
 
 See `docs/DESIGN_TODO.md` for the design phase.
+
+## Design
+Design > Place & plot sets the state, planning authority and plot. `backend/modules/location.py` turns that into building rules, margins, FSI and rate additions. Each state is one file, `data/location/in-<code>.json`. Only Maharashtra is loaded.
+A brief or a sketch becomes a plan (`backend/modules/design.py`). Fixed rules draw and measure; the local AI only helps read the brief.
+`python tools/sketch_bench.py` measures the sketch reader on ten real flats redrawn as synthetic sketches. Sources and licences are in `docs/DATA_SOURCES.md`.
+
+Every edit, by hand or by chat, is one operation in `backend/engines/spine_geometry/change.py`, replayed on the saved version until the person saves. `backend/modules/planchat.py` turns words into those operations. The AI may only pick from its list. `python tools/chat_bench.py [model]` scores a local model on unseen sentences (23 Dec 2026: qwen3:4b 16 of 18, qwen2.5:3b 10 of 18).

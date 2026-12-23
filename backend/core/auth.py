@@ -19,6 +19,7 @@ CAN = {
     "team.manage": {"owner"},
     "project.create": {"owner", "engineer", "estimator"},
     "boq.edit": {"owner", "engineer", "estimator"},
+    "design.edit": {"owner", "engineer", "estimator"},
     "rate.accept": {"owner", "engineer", "estimator"},
     "progress.edit": {"owner", "engineer", "site_engineer"},
     "rule.waive": {"owner", "engineer"},

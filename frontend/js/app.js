@@ -1,13 +1,14 @@
 import { act, api, dialog, field, h, money, select, table, toast, when } from "./ui.js";
 import { boqView } from "./boq.js";
+import { designView } from "./design.js";
 import { hologram } from "./holo.js";
 import { progressPanel } from "./progress.js";
 
 const app = document.getElementById("app");
 let me, allowed, projects = [], catalog = [], pid = Number(localStorage.getItem("project")) || null, view = "mission";
 const can = (p) => allowed.includes(p);
-const VIEWS = [["mission", "Mission Control"], ["boq", "Takeoff & BOQ"], ["audit", "Audit log"], ["team", "Team"]];
-const LATER = ["Design", "Schedule", "Safety & Carbon", "Procurement", "Site", "Bills & Handover", "Assistant"];
+const VIEWS = [["mission", "Mission Control"], ["design", "Design"], ["boq", "Takeoff & BOQ"], ["audit", "Audit log"], ["team", "Team"]];
+const LATER = ["Schedule", "Safety & Carbon", "Procurement", "Site", "Bills & Handover", "Assistant"];
 
 async function start() {
   const s = await api("/auth/status");
@@ -39,6 +40,7 @@ async function render() {
   if (view === "team") body = await team();
   else if (!pid) body = h("section", { class: "panel" }, h("h1", {}, "No projects yet"), h("p", { class: "dim" }, "Create one to begin."), h("div", {}, h("button", { class: "main", disabled: !can("project.create"), onclick: newProject }, "Create a project")));
   else if (view === "boq") body = boqView({ pid, catalog, can }, await api(`/projects/${pid}/boq`));
+  else if (view === "design") { const [d, places] = await Promise.all([api(`/projects/${pid}/design`), api("/places")]); body = designView({ pid, can, openBoq: go("boq") }, d, places); }
   else if (view === "audit") body = await log();
   else body = await mission();
   app.replaceChildren(h("div", { class: "shell" }, h("nav", { class: "rail", "aria-label": "Sections" }, h("div", { class: "brand" }, "SPINE"),

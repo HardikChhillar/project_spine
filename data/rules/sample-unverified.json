@@ -1,0 +1,66 @@
+{
+  "id": "sample-unverified",
+  "name": "Sample ruleset (Unverified)",
+  "version": "0.2.0",
+  "jurisdiction": "India / Maharashtra (sample)",
+  "note": "Every value here came from secondary guides to NBC 2016 and the model bye-laws. None has been checked against the primary text or the state's adopted bye-laws. A licensed architect must confirm each one, then mark it Verified, before anyone relies on it.",
+  "rules": [
+    {
+      "id": "door-width-min",
+      "kind": "min_door_width_by_room_kind",
+      "title": "Minimum door width",
+      "severity": "error",
+      "params": {
+        "default_internal_mm": 750,
+        "by_room_category_mm": {"habitable": 800, "kitchen": 750, "bathroom": 750},
+        "main_exit_mm": 1000
+      },
+      "status": "Unverified",
+      "source": "Secondary guides to NBC 2016 and model bye-laws (not the primary text)",
+      "clause": null,
+      "note": "Confirm against NBC 2016 Part 4 and the adopted state bye-laws."
+    },
+    {
+      "id": "bathroom-min-size",
+      "kind": "bathroom_min_size",
+      "title": "Minimum bathroom size",
+      "severity": "error",
+      "params": {"min_area_m2": 1.8, "min_width_mm": 1200},
+      "status": "Unverified",
+      "source": "Secondary guides to NBC 2016 and model bye-laws (not the primary text)",
+      "clause": null,
+      "note": "Confirm against the primary text and the adopted state bye-laws."
+    },
+    {
+      "id": "habitable-room-reachable",
+      "kind": "room_reachable_from_entrance",
+      "title": "Every room can be reached from the entrance through doors",
+      "severity": "error",
+      "params": {},
+      "status": "Unverified",
+      "source": "Project Spine sample design check (a drawing sanity check, not a code clause)",
+      "clause": null
+    },
+    {
+      "id": "furniture-no-overlap",
+      "kind": "furniture_overlap",
+      "title": "Furniture does not overlap walls, other furniture or door swings",
+      "severity": "warning",
+      "params": {},
+      "status": "Unverified",
+      "source": "Project Spine sample design check (a drawing sanity check, not a code clause)",
+      "clause": null
+    },
+    {
+      "id": "habitable-window-present",
+      "kind": "window_present_in_habitable_room",
+      "title": "Habitable rooms have a window",
+      "severity": "warning",
+      "params": {},
+      "status": "Unverified",
+      "source": "Project Spine sample design check (a drawing sanity check, not a code clause)",
+      "clause": null,
+      "note": "Presence only. No light-and-ventilation ratio is configured because none was supplied."
+    }
+  ]
+}

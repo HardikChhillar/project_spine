@@ -11,7 +11,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend import ROOT
 from backend.core import approvals, auth, db
-from backend.modules import boq, clientboq, plan, projects
+from backend.modules import boq, clientboq, design, location, plan, projects
 
 
 @asynccontextmanager
@@ -40,7 +40,7 @@ async def guard(request: Request, call_next):
 
 @app.exception_handler(RequestValidationError)
 async def bad_input(_: Request, exc: RequestValidationError):
-    text = "; ".join(f"{'.'.join(str(p) for p in e['loc'][1:]) or 'input'}: {e['msg']}" for e in exc.errors()[:4])
+    text = "; ".join(e["msg"].removeprefix("Value error, ") if e["type"] == "value_error" else f"{'.'.join(str(p) for p in e['loc'][1:]) or 'input'}: {e['msg']}" for e in exc.errors()[:4])
     return JSONResponse({"detail": text}, 422)
 
 
@@ -49,6 +49,6 @@ def health():
     return {"status": "ok"}
 
 
-for r in (auth.router, approvals.router, projects.router, boq.router, boq.catalog_router, plan.router, clientboq.router):
+for r in (auth.router, approvals.router, projects.router, boq.router, boq.catalog_router, plan.router, clientboq.router, location.router, design.router):
     app.include_router(r)
 app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="frontend")

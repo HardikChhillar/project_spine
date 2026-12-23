@@ -1,0 +1,93 @@
+{
+ "id": "mh-ssr-2022-23",
+ "name": "Maharashtra PWD State Schedule of Rates 2022-23",
+ "state": "MH",
+ "effective": "2022-07-25",
+ "gst": "excluded",
+ "status": "Unverified",
+ "url": "https://cdnbbsr.s3waas.gov.in/s3ea80421fc06a2ed5c7adc1018e0026df/uploads/2025/07/202507031303590066.pdf",
+ "sha256": "cb7b3eda96aadd52180b837078c10268e77e7e36d053f79329443adc05c8fc2a",
+ "note": "Building chapters 21 to 43 only, copied by program from the official PDF. Rates are from July 2022 and exclude GST and royalty. Metric tonne rates are divided by 1,000 to give per kg.",
+ "area_percent": {
+  "corporation": 5,
+  "council": 4,
+  "metropolitan": 2,
+  "regional": 0
+ },
+ "extra_percent": {
+  "tribal_hilly": [
+   "Notified tribal, hilly or inaccessible area",
+   10
+  ],
+  "naxal": [
+   "Naxalite affected area",
+   20
+  ],
+  "tiger": [
+   "Tiger project area",
+   20
+  ],
+  "mining": [
+   "Coal, lime or manganese mining area",
+   5
+  ],
+  "sugarcane": [
+   "Within 10 km of a sugar factory area",
+   5
+  ]
+ },
+ "gadchiroli_note": "For Gadchiroli the book gives a combined 30% for notified tribal or hilly areas.",
+ "floor_percent": {
+  "0": 0,
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4
+ },
+ "links": {
+  "ACT-009": [
+   "27.05",
+   "Second class burnt brick, 1:6, superstructure. Same work."
+  ],
+  "ACT-010": [
+   "27.06",
+   "Half brick, 1:4. The book's item also includes reinforcement every third course."
+  ],
+  "ACT-170": [
+   "32.04",
+   "12 mm, 1:4, internal. Without neeru finish."
+  ],
+  "ACT-012": [
+   "33.42",
+   "Matt vitrified tile about 600 x 600. Glossy is item 33.40."
+  ],
+  "ACT-210": [
+   "33.24",
+   "Ceramic floor tile 300 x 300 in 1:4 mortar."
+  ],
+  "ACT-055": [
+   "33.26",
+   "Ceramic wall tile 300 x 450, on plaster."
+  ],
+  "ACT-016": [
+   "39.10",
+   "32 mm solid core flush door; ours is 35 mm. Check whether the frame is included."
+  ],
+  "ACT-068": [
+   "39.47",
+   "30 mm PVC shutter. Check whether the frame is included."
+  ],
+  "ACT-017": [
+   "39.37",
+   "Two-track aluminium sliding window. Check the finish and glass."
+  ],
+  "ACT-051": [
+   "32.02",
+   "6 mm, 1:3, on concrete. Same work, without neeru finish."
+  ],
+  "ACT-052": [
+   "32.11",
+   "Sand faced, 15 mm base coat and 6 to 8 mm finish, 1:4. Close to our 20 mm in two coats."
+  ]
+ }
+}

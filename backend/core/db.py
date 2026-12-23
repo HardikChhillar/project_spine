@@ -22,6 +22,13 @@ create table if not exists projects(
   created_by integer not null references users(id), created_at text not null);
 create table if not exists boq_state(
   project_id integer primary key references projects(id), rev integer not null, body text not null);
+create table if not exists places(
+  project_id integer primary key references projects(id), body text not null);
+create table if not exists designs(
+  id integer primary key, project_id integer not null references projects(id), version integer not null, label text not null,
+  origin text not null, body text not null, created_by integer not null references users(id), created_at text not null, unique(project_id, version));
+create table if not exists sketches(
+  project_id integer primary key references projects(id), name text not null, reading text not null, created_at text not null);
 create table if not exists approvals(
   id integer primary key, project_id integer not null references projects(id), action text not null, title text not null,
   payload text not null, status text not null default 'pending', requested_by integer not null references users(id),

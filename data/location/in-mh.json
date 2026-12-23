@@ -1,0 +1,403 @@
+{
+ "state": "MH",
+ "source": "UDCPR-2020 with amendments, Government of Maharashtra copy dated 29 Sep 2025",
+ "url": "https://cdnbbsr.s3waas.gov.in/s3524e7ce0a1c6e07eab12cfa2ff7d8865/uploads/2025/09/20250929811182561.pdf",
+ "status": "Unverified",
+ "note": "The list of corporations was typed from general knowledge; the exclusions come from Reg. 1.1. Confirm the authority for your plot.",
+ "rate_book": "mh-ssr-2022-23",
+ "authorities": [
+  {
+   "name": "Greater Mumbai (MCGM / BMC)",
+   "kind": "corporation",
+   "rules": null,
+   "rate_area": "corporation",
+   "why": "UDCPR Reg. 1.1 leaves out Greater Mumbai, which has its own DCPR 2034. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "Pune Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Pimpri-Chinchwad Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Nagpur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Nashik Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Thane Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Navi Mumbai Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Kalyan-Dombivli Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Mira-Bhayandar Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Vasai-Virar Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Panvel Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Bhiwandi-Nizampur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Ulhasnagar Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Chhatrapati Sambhajinagar (Aurangabad) Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Solapur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Kolhapur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Ichalkaranji Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Sangli-Miraj-Kupwad Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Amravati Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Akola Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Nanded-Waghala Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Latur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Parbhani Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Jalna Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Jalgaon Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Dhule Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Malegaon Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Ahilyanagar (Ahmednagar) Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Chandrapur Municipal Corporation",
+   "kind": "corporation",
+   "rules": "in-mh-2020",
+   "rate_area": "corporation"
+  },
+  {
+   "name": "Municipal Council or Nagar Panchayat (any other town)",
+   "kind": "council",
+   "rules": "in-mh-2020",
+   "rate_area": "council"
+  },
+  {
+   "name": "PMRDA, MMRDA, NMRDA or other metropolitan area, outside a corporation or council",
+   "kind": "metropolitan",
+   "rules": "in-mh-2020",
+   "rate_area": "metropolitan"
+  },
+  {
+   "name": "Village or Regional Plan area",
+   "kind": "regional",
+   "rules": "in-mh-2020",
+   "rate_area": "regional"
+  },
+  {
+   "name": "CIDCO as New Town Development Authority",
+   "kind": "cidco",
+   "rules": "in-mh-2020",
+   "rate_area": "metropolitan"
+  },
+  {
+   "name": "MIDC area",
+   "kind": "special",
+   "rules": null,
+   "rate_area": "regional",
+   "why": "UDCPR Reg. 1.1 leaves out MIDC areas. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "NAINA (Navi Mumbai airport area)",
+   "kind": "special",
+   "rules": null,
+   "rate_area": "metropolitan",
+   "why": "UDCPR Reg. 1.1 leaves out NAINA. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "Jawaharlal Nehru Port area",
+   "kind": "special",
+   "rules": null,
+   "rate_area": "regional",
+   "why": "UDCPR Reg. 1.1 leaves out the port trust area. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "Lonavala Municipal Council",
+   "kind": "council",
+   "rules": null,
+   "rate_area": "council",
+   "why": "UDCPR Reg. 1.1 leaves out Lonavala. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "Hill station council (such as Mahabaleshwar, Panchgani, Matheran, Chikhaldara)",
+   "kind": "council",
+   "rules": null,
+   "rate_area": "council",
+   "why": "UDCPR Reg. 1.1 leaves out hill station councils. Its own regulations are not loaded yet."
+  },
+  {
+   "name": "Eco-sensitive area notified by the central ministry",
+   "kind": "special",
+   "rules": null,
+   "rate_area": "regional",
+   "why": "UDCPR Reg. 1.1 leaves out notified eco-sensitive areas. Its own regulations are not loaded yet."
+  }
+ ],
+ "margins": {
+  "clause": "Reg. 6.2.1, Table 6-D",
+  "rows": [
+   {
+    "road_from": 30,
+    "plot": 450,
+    "width": 15,
+    "front": 6.0,
+    "front_other": 4.5,
+    "side": 3.0,
+    "rear": 3.0,
+    "upto": "15 m high"
+   },
+   {
+    "road_from": 18,
+    "plot": 250,
+    "width": 10,
+    "front": 4.5,
+    "side": 2.0,
+    "rear": 2.0,
+    "upto": "10 m high"
+   },
+   {
+    "road_from": 15,
+    "plot": 200,
+    "width": 10,
+    "front": 3.0,
+    "side": 1.5,
+    "rear": 1.5,
+    "upto": "G+2 or stilt+3"
+   },
+   {
+    "road_from": 0,
+    "plot": 80,
+    "width": 6,
+    "front": 3.0,
+    "side": 1.5,
+    "rear": 1.5,
+    "upto": "G+2 or stilt+3"
+   }
+  ]
+ },
+ "fsi": {
+  "clause": "Reg. 6.3, Table 6-G",
+  "rows": [
+   [
+    0,
+    1.1,
+    0,
+    0,
+    1.1,
+    0,
+    0,
+    1.1
+   ],
+   [
+    9,
+    1.1,
+    0.5,
+    0.4,
+    2.0,
+    0.3,
+    0.3,
+    1.7
+   ],
+   [
+    12,
+    1.1,
+    0.5,
+    0.65,
+    2.25,
+    0.3,
+    0.6,
+    2.0
+   ],
+   [
+    15,
+    1.1,
+    0.5,
+    0.9,
+    2.5,
+    0.3,
+    0.7,
+    2.1
+   ],
+   [
+    24,
+    1.1,
+    0.5,
+    1.15,
+    2.75,
+    0.3,
+    0.9,
+    2.3
+   ],
+   [
+    30,
+    1.1,
+    0.5,
+    1.4,
+    3.0,
+    0.3,
+    1.1,
+    2.5
+   ]
+  ]
+ },
+ "fsi_congested": {
+  "clause": "Reg. 6.1.1, Table 6-A",
+  "rows": [
+   [
+    0,
+    1.5,
+    0,
+    0,
+    1.5,
+    0,
+    0,
+    1.5
+   ],
+   [
+    9,
+    2.0,
+    0.3,
+    0.3,
+    2.6,
+    0.3,
+    0.1,
+    2.4
+   ],
+   [
+    18,
+    2.0,
+    0.3,
+    0.5,
+    2.8,
+    0.3,
+    0.2,
+    2.5
+   ],
+   [
+    30,
+    2.0,
+    0.3,
+    0.7,
+    3.0,
+    0.3,
+    0.2,
+    2.5
+   ]
+  ]
+ }
+}

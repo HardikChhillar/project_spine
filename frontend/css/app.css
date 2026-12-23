@@ -48,7 +48,7 @@ dialog form,dialog .body{display:grid;gap:14px}
 .palette button{display:block;width:100%;text-align:left;margin-top:6px}
 @media(max-width:900px){.shell{grid-template-columns:1fr}.rail{position:static;height:auto;flex-direction:row;overflow:auto;align-items:center}.brand{padding:0 8px}.rail .foot{margin:0}.two,.hero{grid-template-columns:minmax(0,1fr)}.form{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}}
 p,ul{margin:0}main a{text-decoration:none}
-.hero .panel:first-child{grid-template-rows:auto 1fr}.hero .holo{height:auto;min-height:340px}.hero .holo canvas{position:absolute;inset:0}
+.hero>.panel:first-child:has(.holo){grid-template-rows:auto 1fr}.hero .holo{height:auto;min-height:340px}.hero .holo canvas{position:absolute;inset:0}
 .row>input[name=r]{flex:1;min-width:200px}.row>select{max-width:100%}td .row{flex-wrap:nowrap}
 .note{display:grid;gap:8px}
 .brand{font-size:20px;letter-spacing:.32em}
@@ -69,3 +69,26 @@ button.link{background:none;border:0;padding:0;color:var(--cyan);text-align:left
 .rules li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; border-left: 2px solid currentColor; padding-left: 10px; }
 dialog h4 { margin: 0; }
 .clip { max-width: 44ch; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* design */
+.plan { width: 100%; max-height: 68vh; display: block; }
+.planbox { min-height: 200px; } .planbox canvas { display: block; } .planbox:has(canvas), .planbox:empty { height: 56vh; }
+.plan .wall { fill: #35e0ff; } .plan .wall.in { fill: #d56bff; } .plan .bad { fill: #ff6b6b !important; }
+.plan .win { stroke: #4dffa6; stroke-width: 34; } .plan .door { stroke: #ffc14d; stroke-width: 22; fill: none; } .plan .furn { fill: none; stroke: #40587d; stroke-width: 16; }
+.plan text { text-anchor: middle; fill: #e8f1ff; font-family: inherit; } .plan .size, .plan .dim-t { fill: #a9bddb; } .plan .dim-l { stroke: #a9bddb; stroke-width: 12; }
+.sketch { background: #fff; } .sketch.aim { cursor: crosshair; } .sketch .sw { stroke: #0077c8; stroke-opacity: .8; cursor: pointer; } .sketch .sw:hover { stroke: #d4007f; }
+.sketch .so { fill: #ffb000; stroke: #3a2600; stroke-width: 2; cursor: pointer; } .sketch .so.window { fill: #00a862; } .sketch .so.ask { stroke: #d4007f; stroke-width: 6; stroke-dasharray: 8 5; } .sketch .so.main { stroke: #000; stroke-width: 7; }
+.sketch .sr { fill: #7a0050; font-weight: 700; cursor: pointer; } .sketch .sp { fill: #e00000; font-weight: 800; }
+.opts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+label.tick { display: block; } label.tick input { width: auto; display: inline; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; } .tabs .on { border-color: #ff3fc8; }
+a.btn { border: 1px solid var(--line); border-radius: 4px; padding: 4px 10px; color: inherit; text-decoration: none; background: #10203f; } a.btn:hover { border-color: #35e0ff; }
+.plan .grab { stroke: transparent; stroke-width: 20px; vector-effect: non-scaling-stroke; touch-action: none; outline: none; } .plan .grab.ew { cursor: ew-resize; } .plan .grab.ns { cursor: ns-resize; } .plan .grab:hover, .plan .grab:focus-visible { stroke: #ffffff55; }
+.plan .corner { fill: #050914; stroke: #fff; stroke-width: 40; cursor: move; touch-action: none; } .plan .corner:hover { fill: #ff4fd8; } .plan.dragging { user-select: none; } .plan.dragging .size, .plan.dragging .room { opacity: .25; }
+.plan .ghost { pointer-events: none; } .plan .moving { stroke: #fff; stroke-width: 90; stroke-dasharray: 220 110; } .plan .measure { stroke: #ffc24d; stroke-width: 24; } .plan .live { fill: #ffc24d; font-weight: 650; paint-order: stroke; stroke: #050914; stroke-width: 70; } .plan .stop { fill: #ff7a85; } .plan .moving.stop { stroke: #ff7a85; }
+[hidden] { display: none !important; }
+.hero > .side { align-content: start; min-width: 0; } .chatlog { max-height: 34vh; min-height: 60px; overflow: auto; display: grid; gap: 8px; align-content: start; } .chatlog:empty { display: none; } .msg { padding: 8px 12px; border-radius: 4px; background: #10203d; border: 1px solid var(--line); max-width: 92%; justify-self: start; overflow-wrap: anywhere; } .msg.me { justify-self: end; background: #35e0ff1f; border-color: #35e0ff66; }
+.send { align-items: end; flex-wrap: nowrap; } .send textarea { flex: 1; resize: vertical; } .tools { display: grid; gap: 6px; } .tools select { width: auto; padding: 3px 9px; font-size: 12px; } .tools select.on { border-color: var(--mag); } .tools p { margin: 0; }
+.inspect { display: grid; gap: 10px; border: 1px solid var(--line); border-radius: 4px; padding: 12px; background: #071022; } .inspect summary { cursor: pointer; } .inspect[open] > .row { margin-top: 10px; }
+.plan .pickroom { fill: transparent; cursor: pointer; } .plan .pickroom:hover { fill: #35e0ff0d; } .plan .pickroom.on { fill: #ff4fd81f; stroke: #ff4fd8; stroke-width: 40; } .plan .thing { fill: transparent; stroke: transparent; stroke-width: 30; cursor: move; touch-action: none; outline: none; } .plan .thing:hover, .plan .thing:focus-visible { stroke: #ffffff77; } .plan .thing.on { stroke: #ff4fd8; }
+.plan .hole { stroke: transparent; stroke-width: 20px; vector-effect: non-scaling-stroke; cursor: grab; touch-action: none; outline: none; } .plan .hole:hover, .plan .hole:focus-visible { stroke: #ffc24d77; } .plan .hole.on { stroke: #ff4fd899; } .plan .grab.any { cursor: move; } .plan .chosen { stroke: #ff4fd8; stroke-width: 260; stroke-opacity: .55; } .plan .cover { fill: transparent; touch-action: none; } .plan .cover.draw { cursor: crosshair; } .plan .cover.put { cursor: copy; } .plan .box { fill: #ffc24d33; stroke: #ffc24d; stroke-width: 30; } .plan .corner.free { stroke: #ff4fd8; }
