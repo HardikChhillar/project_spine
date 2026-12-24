@@ -92,7 +92,7 @@ def test_every_linked_item_exists_in_the_same_unit():
 def test_brief_is_read_and_gaps_become_questions():
     b = design.read_brief("3 BHK 30x40 ft with separate kitchen, pooja room and balcony")
     assert (b["bhk"], b["width_mm"], b["depth_mm"], b["kitchen"], b["baths"]) == (3, 9144, 12192, "separate", None)
-    assert b["questions"] == ["How many bathrooms?"] and b["not_drawn"] == ["balcony", "pooja room"]
+    assert b["questions"] == [] and b["guess"] == {"baths": 2} and "2 bathrooms" in b["assumed"][0] and b["not_drawn"] == ["balcony", "pooja room"]
     assert len(design.read_brief("a nice flat")["questions"]) == 4
 
 

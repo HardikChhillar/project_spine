@@ -194,7 +194,7 @@ def test_ai_stays_inside_the_list_and_can_be_off(job, monkeypatch):  # noqa: F81
         raise design.HTTPException(503, "Open Ollama")
     monkeypatch.setattr(design.localai, "fill", down)
     assert "Open Ollama" in say(c, u, "something unusual please", version=1)["said"]
-    assert "stairs" in say(c, u, "add stairs", version=1)["said"]
+    assert "more floors" in say(c, u, "add 3 floors", version=1)["said"]
 
 
 def test_rupees_use_indian_grouping():

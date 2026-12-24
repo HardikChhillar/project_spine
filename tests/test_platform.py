@@ -69,7 +69,17 @@ def test_marked_shapes(people):
     v = ok(c.post(u + "/mark", json={"page_num": 0, "kind": "line", "points": [[0, 0], [100, 0]], "activity_id": "ACT-009",
                                      "breadth": 0.23, "height": 3}))
     assert v["preview"]["items"][v["measurements"][-1]["item_id"]]["quantity"] == pytest.approx(6.9)
-    assert c.post(u + "/scale", json={"page": 0, "points": [[0, 0], [100, 0]], "metres": 5}).status_code == 409
+    # Correcting the scale measures drawn shapes again; a typed size and a count stay.
+    ok(c.post(u + "/mark", json={"page_num": 0, "kind": "count", "points": [[5, 5], [9, 9]], "activity_id": "ACT-020"}))
+    v = ok(c.post(u + "/mark", json={"page_num": 0, "kind": "area", "points": box, "activity_id": "ACT-012"}))
+    typed = v["measurements"][-1]
+    ok(c.put(f"{u}/items/{typed['item_id']}", json={**{k: typed[k] for k in ("description", "measure_as", "element_type", "nos", "breadth")}, "length": 33, "activity_id": "ACT-012"}))
+    v = ok(c.post(u + "/scale", json={"page": 0, "points": [[0, 0], [100, 0]], "metres": 5}))
+    assert [v["preview"]["items"][m["item_id"]]["quantity"] for m in v["measurements"]] == pytest.approx([12.5, 12.5, 3.45, 2, 33])
+    assert [a["label"].rsplit(": ")[-1] for a in v["annotations"]["0"]][:3] == ["12.500 sqm", "12.500 sqm", "5.000 m"]
+    v = ok(c.post(u + "/scale", json={"page": 0, "ratio_scale": 0.1}))  # and back again, without drift
+    assert [v["preview"]["items"][m["item_id"]]["quantity"] for m in v["measurements"]] == pytest.approx([50, 50, 6.9, 2, 33])
+    assert "0" not in v["scale_refs"]
 
 
 def test_rate_conversion():
