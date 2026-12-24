@@ -14,10 +14,12 @@ import tempfile
 import threading
 import uuid
 from dataclasses import asdict
+from pathlib import Path
 from typing import Any, Callable, Literal, Optional
 
 import pymupdf
 from fastapi import APIRouter, File, HTTPException, Response, UploadFile
+from fastapi.responses import FileResponse
 from openpyxl import Workbook
 from pydantic import BaseModel, Field
 
@@ -48,7 +50,7 @@ MAX_PDF = 50 * 1024 * 1024
 PDF_LOCK = threading.Lock()  # PyMuPDF is not safe to use from several threads at once
 FIELDS = tuple(Measurement.__dataclass_fields__)
 EMPTY: dict[str, Any] = {"drawing": None, "scales": {}, "scale_refs": {}, "annotations": {}, "measurements": [],
-                         "overrides": {}, "rates": {}, "waivers": {}, "progress": {}, "norms": {}, "prices": {}, "markup": {"water": 1.0, "overhead": 15.0, "gst": 0.0}, "client_boq": None, "design_version": None}
+                         "overrides": {}, "rates": {}, "waivers": {}, "progress": {}, "norms": {}, "prices": {}, "markup": {"water": 1.0, "overhead": 15.0, "gst": 0.0}, "client_boq": None, "design_version": None, "interior": {}, "products": {}, "ratings": {}, "sheets": {"settings": None, "added": {}}}
 
 
 # What each drawing tool can measure. A length is only ever priced per metre, and so on; volumes have their own tools.
@@ -77,17 +79,41 @@ def load(con: sqlite3.Connection, pid: int) -> dict:
     return {**copy.deepcopy(EMPTY), **json.loads(row["body"]), "rev": row["rev"]} if row else {**copy.deepcopy(EMPTY), "rev": 0}
 
 
-def change(pid: int, user: dict, action: str, fn: Callable[[dict], dict], permission: str = "boq.edit") -> dict:
+# Takeoff steps a person can take back. Each keeps the old value of only the parts it changed, so undoing one leaves rates alone.
+UNDOABLE = {"drawing.attached": "drawing replaced", "scale.set": "scale set", "scan.accepted": "scanned items added", "drawing.marked": "shape added",
+            "drawing.cleared": "all marks removed from a page", "item.added": "item added", "item.changed": "item edited", "item.linked": "work chosen",
+            "items.assigned": "work assigned", "item.deleted": "item deleted", "items.sample_loaded": "sample items loaded", "items.imported": "items imported", "sheets.added": "floors added from the drawing", "sheets.removed": "floor removed", "simple.added": "work added"}
+TAKEOFF = ("drawing", "scales", "scale_refs", "annotations", "measurements", "overrides", "progress", "sheets")
+UNDO_STEPS = 30
+
+
+def _remember(con: sqlite3.Connection, pid: int, action: str, old: dict, state: dict) -> None:
+    before = {k: v for k, v in old.items() if v != state[k]}
+    if not before:
+        return
+    if action not in UNDOABLE or (action == "drawing.attached" and not old["drawing"]):
+        # Something else rewrote these parts, such as a new plan version, so older steps no longer fit.
+        con.execute("delete from boq_undo where project_id=?", (pid,))
+        return
+    con.execute("insert into boq_undo(project_id, action, before) values(?,?,?)", (pid, action, json.dumps(before)))
+    con.execute("delete from boq_undo where project_id=? and id not in (select id from boq_undo where project_id=? order by id desc limit ?)", (pid, pid, UNDO_STEPS))
+
+
+def change(pid: int, user: dict, action: str, fn: Callable[[dict], dict], permission: str = "boq.edit", also: Callable[[sqlite3.Connection, dict], None] | None = None) -> dict:
     """Read, change, save and log as one transaction. `fn` edits the state and returns what to log."""
     require(user, permission)
     with db.tx() as con:
         state = load(con, pid)
+        old = copy.deepcopy({k: state[k] for k in TAKEOFF})
         try:
             detail = fn(state)
         except TakeoffError as exc:
             raise HTTPException(400, str(exc)) from exc
         rev = state.pop("rev") + 1
         con.execute("insert or replace into boq_state values(?,?,?)", (pid, rev, json.dumps(state)))
+        _remember(con, pid, action, old, state)
+        if also:  # other records that must be saved together with this change
+            also(con, state)
         audit.record(con, user, action, pid, **detail)
         return view(con, pid)
 
@@ -95,6 +121,8 @@ def change(pid: int, user: dict, action: str, fn: Callable[[dict], dict], permis
 def checksum(state: dict) -> str:
     """Covers everything that affects the numbers, so a signature belongs to exactly one set of inputs."""
     keep = {k: state[k] for k in ("measurements", "overrides", "rates", "waivers", "scales", "annotations", "drawing")}
+    if state.get("products"):
+        keep["products"] = state["products"]
     return hashlib.sha256(audit.canonical(keep).encode()).hexdigest()
 
 
@@ -111,9 +139,46 @@ def preview(state: dict) -> dict:
                        rate_source=chosen["source"], is_sample=False)
         lines.append(row)
     rows = [asdict(a) for a in rep.audit]
-    return {"boq": lines, "bom": [{"material": m, "unit": u, "quantity": q} for (m, u), q in rep.bom.items()],
+    bom = dict(rep.bom)
+    lines = with_products(state, lines, rows, bom)
+    return {"boq": lines, "bom": [{"material": m, "unit": u, "quantity": q} for (m, u), q in bom.items()],
             "items": {r["item_id"]: r for r in rows}, "review": [r for r in rows if r["status"] in ("review", "no_match", "error")],
             "warnings": rep.warnings, "total": round(sum(x["amount"] for x in lines), 2)}
+
+
+def with_products(state: dict, lines: list[dict], rows: list[dict], bom: dict) -> list[dict]:
+    """Give every chosen product its own line: description, quantity and a rate built up with the product's price."""
+    if not state["products"]:
+        return lines
+    from backend.modules import plan  # plan builds on this module
+    out = []
+    for line in lines:
+        aid, groups = line["activity_id"], {}
+        use = {m.material: m for m in CATALOG.materials_by_rate.get(CATALOG.default_rate(aid).rate_id, [])}
+        for r in rows:
+            p = state["products"].get(r["item_id"])
+            if p and r["activity_id"] == aid and r["quantity"] is not None and any(x in use for x in p["replaces"]):
+                g = groups.setdefault(p["key"], {"product": p, "quantity": 0.0, "rooms": []})
+                g["quantity"] += r["quantity"]
+                if p["room"] not in g["rooms"]:
+                    g["rooms"].append(p["room"])
+        rest = round(line["quantity"] - sum(g["quantity"] for g in groups.values()), 3)
+        if not groups or abs(rest) > 0.002:
+            out.append({**line, "quantity": rest, "amount": round(rest * line["rate"], 2)} if groups else line)
+        for g in groups.values():
+            p, qty = g["product"], round(g["quantity"], 3)
+            a = plan.analysis(state, aid, p)
+            out.append({**line, "name": f"{line['name']}: {p['title']} ({', '.join(g['rooms'])})", "quantity": qty, "rate": a["rate"], "amount": round(qty * a["rate"], 2), "is_sample": False,
+                        "rate_source": f"Built up with {p['source']}" + (f". No price yet for {', '.join(a['unpriced'])}" if a["unpriced"] else "") + " - Unverified", "product": p})
+            swapped = [use[x] for x in p["replaces"] if x in use]
+            for m in swapped:
+                k = (m.material, m.material_unit)
+                bom[k] = round(bom.get(k, 0) - m.qty_per_unit * qty, 3)
+                if abs(bom[k]) < 0.005:
+                    del bom[k]
+            k = (p["title"], p["unit"])
+            bom[k] = round(bom.get(k, 0) + (p.get("use") or swapped[0].qty_per_unit) * qty, 3)
+    return out
 
 
 def checks(state: dict, pre: dict) -> list[dict]:
@@ -151,13 +216,40 @@ def view(con: sqlite3.Connection, pid: int) -> dict:
                           join users u on u.id=a.decided_by where s.project_id=? order by version desc limit 1""", (pid,)).fetchone()
     ask = con.execute("select id from approvals where project_id=? and action='boq.signoff' and status='pending'", (pid,)).fetchone()
     signed = {**dict(snap), "changed": snap["checksum"] != checksum(state)} if snap else None
-    return {**state, "preview": pre, "checks": found, "blockers": blockers, "signed": signed, "pending_signoff": ask["id"] if ask else None}
+    last = con.execute("select action from boq_undo where project_id=? order by id desc limit 1", (pid,)).fetchone()
+    return {**state, "undo": UNDOABLE[last["action"]] if last else None, "preview": pre, "checks": found, "blockers": blockers, "signed": signed, "pending_signoff": ask["id"] if ask else None}
 
 
 @router.get("")
 def get_view(pid: int, user: User):
     with db.read() as con:
         return view(con, pid)
+
+
+class Undo(BaseModel):
+    rev: int
+
+
+@router.post("/undo")
+def undo(pid: int, data: Undo, user: User):
+    """Take back the last takeoff step. The audit log keeps both the step and the undo."""
+    require(user, "boq.edit")
+    with db.tx() as con:
+        state = load(con, pid)
+        if state["rev"] != data.rev:
+            raise HTTPException(409, "The BOQ changed since you opened it. Reload the page, then undo.")
+        step = con.execute("select id, action, before from boq_undo where project_id=? order by id desc limit 1", (pid,)).fetchone()
+        if step is None:
+            raise HTTPException(400, "There is nothing to undo")
+        state.update(json.loads(step["before"]))
+        rev = state.pop("rev") + 1
+        con.execute("insert or replace into boq_state values(?,?,?)", (pid, rev, json.dumps(state)))
+        con.execute("delete from boq_undo where id=?", (step["id"],))
+        audit.record(con, user, "takeoff.undone", pid, step=step["action"])
+        return view(con, pid)
+
+
+SHEET_ID = re.compile(r"SH(\d+)-")  # work read from a floor plan; the number is the page
 
 
 # ---------------------------------------------------------------- drawing
@@ -187,11 +279,11 @@ def _attach(pid: int, user: dict, name: str, content: bytes) -> dict:
     path.write_bytes(content)
 
     def fn(s: dict) -> dict:
-        marked = {a["id"] for marks in s["annotations"].values() for a in marks}  # they belong to the old drawing
+        marked = {a["id"] for marks in s["annotations"].values() for a in marks} | {m["item_id"] for m in s["measurements"] if SHEET_ID.match(m["item_id"])}  # they belong to the old drawing
         s["measurements"] = [m for m in s["measurements"] if m["item_id"] not in marked]
         s["overrides"] = {k: v for k, v in s["overrides"].items() if k not in marked}
         s["progress"] = {k: v for k, v in s["progress"].items() if k not in marked}
-        s.update(drawing={"file": file, "name": name[:200], "pages": pages}, scales={}, scale_refs={}, annotations={})
+        s.update(drawing={"file": file, "name": name[:200], "pages": pages}, scales={}, scale_refs={}, annotations={}, sheets={"settings": None, "added": {}})
         return {"name": name[:200], "pages": pages, "removed_marks": len(marked)}
 
     try:
@@ -217,16 +309,36 @@ def sample_drawing(pid: int, user: User):
     return _attach(pid, user, "Sample drawing.pdf", content)
 
 
+def cache_dir(name: str, keep: int = 160) -> Path:
+    """Pictures and readings that can always be made again. The oldest are dropped first."""
+    d = db.data_dir() / "cache" / name
+    d.mkdir(parents=True, exist_ok=True)
+    files = sorted(d.iterdir(), key=lambda f: f.stat().st_mtime)
+    for f in files[:max(0, len(files) - keep)]:
+        f.unlink(missing_ok=True)
+    return d
+
+
 @router.get("/page/{page}")
-def page_image(pid: int, page: int, user: User, zoom: float = 1.5):
+def page_image(pid: int, page: int, user: User, zoom: float = 1.5, file: str = ""):
     with db.read() as con:
         state = load(con, pid)
     _check_page(state, page)
-    with PDF_LOCK, pymupdf.open(_pdf(state)) as doc:
-        p = doc[page]
-        zoom = min(max(zoom, 0.25), 4, 5000 / max(p.rect.width, p.rect.height))
-        png = p.get_pixmap(matrix=pymupdf.Matrix(zoom, zoom), alpha=False).tobytes("png")
-        return Response(png, media_type="image/png", headers={"X-Page-Width": str(p.rect.width), "Cache-Control": "no-store"})
+    name = state["drawing"]["file"]
+    zoom = round(min(max(zoom, 0.25), 4), 2)
+    folder, stem = cache_dir("pages"), f"{Path(name).stem}-{page}-{zoom:g}w"  # the page's true width follows in the name
+    path = next(folder.glob(f"{stem}*.png"), None)
+    if path is None:
+        with PDF_LOCK, pymupdf.open(_pdf(state)) as doc:
+            p = doc[page]
+            z = min(zoom, 5000 / max(p.rect.width, p.rect.height))
+            png = p.get_pixmap(matrix=pymupdf.Matrix(z, z), alpha=False).tobytes("png")
+            path = folder / f"{stem}{p.rect.width:.3f}.png"
+        part = path.with_suffix(f".{uuid.uuid4().hex[:6]}.part")
+        part.write_bytes(png)
+        part.replace(path)
+    # The address names the file, so the browser may keep the picture: a new drawing has a new address.
+    return FileResponse(path, media_type="image/png", headers={"X-Page-Width": path.stem.rsplit("w", 1)[1], "Cache-Control": "private, max-age=604800, immutable" if file == name else "no-store"})
 
 
 class ScaleInput(BaseModel):
@@ -236,21 +348,43 @@ class ScaleInput(BaseModel):
     ratio_scale: Optional[float] = Field(default=None, gt=0, allow_inf_nan=False)  # metres per PDF point, as read from the drawing
 
 
+def _remeasure(s: dict, page: int, old: float, new: float) -> int:
+    """Measure the drawn shapes again at a corrected scale. Counts, sizes read from text and sizes a person typed stay as they are."""
+    rows, done = {m["item_id"]: m for m in s["measurements"]}, 0
+    for note in s["annotations"].get(str(page), []):
+        row, pts = rows.get(note["id"]), note["points"]
+        if row is None or row["source"] != "drawn" or row["length"] is None or note["kind"] not in ("line", "area") or note.get("fixed"):
+            continue
+        if note["kind"] == "line":
+            size, power = sum(math.dist(a, b) for a, b in zip(pts, pts[1:])), 1
+        else:
+            size, power = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))) / 2, 2
+        less = note.get("less", 0)  # beams stop at the column faces
+        if abs(row["length"] + less - size * old ** power) > 0.002 * bool(less) + 0.0002:
+            continue  # someone typed this size
+        row["length"] = round(size * new ** power - less, 4)
+        if row["length"] <= 0:
+            raise HTTPException(400, "That distance is too small: the shapes on this page would measure zero")
+        note["label"] = f"{note['label'].rsplit(': ', 1)[0]}: {row['length'] * row['nos']:.3f} {'m' if power == 1 else row['measure_as']}"
+        done += 1
+    return done
+
+
 @router.post("/scale")
 def set_scale(pid: int, data: ScaleInput, user: User):
     def fn(s: dict) -> dict:
         _check_page(s, data.page)
-        if any(s["annotations"].get(str(data.page), [])) and str(data.page) in s["scales"]:
-            raise HTTPException(409, "This page already has measurements at its current scale. Delete them before changing the scale.")
+        old = s["scales"].get(str(data.page))
         if data.metres and len(data.points) == 2 and math.dist(*data.points) > 0.01:
             scale = data.metres / math.dist(*data.points)
             s["scale_refs"][str(data.page)] = {"points": data.points, "label": f"{data.metres:g} m"}
         elif data.ratio_scale:
             scale = data.ratio_scale
+            s["scale_refs"].pop(str(data.page), None)  # the old reference line no longer sets the scale
         else:
             raise HTTPException(400, "Click two different points and enter the real distance")
         s["scales"][str(data.page)] = scale
-        return {"page": data.page + 1, "metres_per_point": f"{scale:.8f}"}
+        return {"page": data.page + 1, "metres_per_point": f"{scale:.8f}", "remeasured": _remeasure(s, data.page, old, scale) if old else 0}
     return change(pid, user, "scale.set", fn)
 
 
@@ -367,6 +501,22 @@ def mark(pid: int, data: MarkInput, user: User):
         s["annotations"].setdefault(str(data.page_num), []).append(note)
         return {"item_id": row["item_id"], "label": note["label"], "page": data.page_num + 1}
     return change(pid, user, "drawing.marked", fn)
+
+
+@router.delete("/marks/{page}")
+def clear_page(pid: int, page: int, user: User):
+    """Remove every mark on one page, with the items measured from it. The page keeps its scale."""
+    def fn(s: dict) -> dict:
+        _check_page(s, page)
+        gone = {a["id"] for a in s["annotations"].pop(str(page), [])} | {m["item_id"] for m in s["measurements"] if (x := SHEET_ID.match(m["item_id"])) and int(x[1]) == page + 1}
+        s["sheets"]["added"].pop(str(page), None)
+        if not gone:
+            raise HTTPException(400, "There are no marks on this page")
+        s["measurements"] = [m for m in s["measurements"] if m["item_id"] not in gone]
+        for part in ("overrides", "progress"):
+            s[part] = {k: v for k, v in s[part].items() if k not in gone}
+        return {"page": page + 1, "count": len(gone)}
+    return change(pid, user, "drawing.cleared", fn)
 
 
 @router.post("/items")
@@ -604,7 +754,7 @@ def export_xlsx(pid: int, user: User):
     from backend.modules import plan  # plan builds on this module
     analysed = []
     for x in p["boq"]:
-        a = plan.analysis(v, x["activity_id"])
+        a = plan.analysis(v, x["activity_id"], x.get("product"))
         analysed += [(f"{x['name']}, details for 1 {x['unit']}",), *[(n["code"], n["block"], n["name"], n["unit"], n["quantity"], n["rate"], n["amount"]) for n in a["lines"]],
                      ("", "", "Total", "", "", "", a["base"]), ("", "", f"Water charges {a['markup']['water']:g}%", "", "", "", a["water"]),
                      ("", "", f"Overheads and profit {a['markup']['overhead']:g}%", "", "", "", a["overhead"]), ("", "", f"GST {a['markup']['gst']:g}%", "", "", "", a["gst"]),

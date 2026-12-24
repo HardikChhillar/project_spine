@@ -19,14 +19,15 @@ from pydantic import BaseModel, Field, TypeAdapter, ValidationError, field_valid
 
 from backend.core import audit, db, localai
 from backend.core.auth import User, require
-from backend.modules import boq, location, planchat
+from backend.modules import boq, location, planchat, ratings
 from shapely.geometry import LineString
 from spine_agents.design import bedroom_count, footprint_mm, kitchen_wish
 from spine_agents.layout import default_settings, two_bedroom_flat
 from spine_agents.reader import ReadError, read_plan
 from spine_agents.reader.run import HELPER_SOURCE, MAX_BYTES
+from planbook import make as planbook
 from spine_agents.rows import DoesNotFit, rows_flat
-from spine_geometry import ops
+from spine_geometry import ops, stairs
 from spine_geometry.build import Trace, TracedOpening, TracedRoom, TracedWall, TraceError, build_plan
 from spine_geometry.derived import compute_derived
 from spine_geometry.dxf_export import dxf_bytes
@@ -38,8 +39,8 @@ from spine_rules.loader import load_named
 
 router = APIRouter(prefix="/api/projects/{pid}/design")
 LEAST, MOST = 6000, 20000  # sides the layout engine can fill
-NOT_INCLUDED = ["foundations, columns, beams, slabs, stairs and steel (a structural engineer designs these)", "plumbing, electrical and lift", "kitchen platform, sanitary fittings and door frames", "waterproofing, outside works, fees and GST"]
-WISHES = {"balcony": r"balcon", "pooja room": r"pooja|puja|mandir", "parking": r"parking|garage", "study": r"\bstudy\b|office room", "store room": r"\bstore\b", "utility or wash area": r"utility|wash area", "Vastu": r"vast[hu]u?", "more than one floor": r"duplex|\bg\s*\+\s*\d|first floor|two floors|double stor"}
+NOT_INCLUDED = ["foundations, columns, beams, slabs and all reinforcement steel, also in stairs (a structural engineer designs these)", "plumbing, electrical and lift", "kitchen platform and door frames, and any fittings not chosen in Interior", "waterproofing, outside works, fees and GST"]
+WISHES = {"balcony": r"balcon", "pooja room": r"pooja|puja|mandir", "parking or basement": r"parking|garage|\bbas\w*ment", "stairs": r"\bstair|\bsteps\b|sidhi|seedhi", "swimming pool": r"\bpool\b|\bsw\w*m+ing\b", "penthouse": r"\bp[ea]nt\s*-?\s*ho\w*", "study": r"\bstudy\b|office room", "store room": r"\bstore\b", "utility or wash area": r"utility|wash area", "Vastu": r"vast[hu]u?", "more than one floor": r"duplex|\bg\s*\+\s*\d|first floor|two floors|double stor|\b\d+\s*(?:man[jz]\w*|floors\b|stor(?:e?ys?|ied|ies)\b)"}
 
 
 class Brief(BaseModel):
@@ -94,6 +95,32 @@ def plain(text: str) -> str:
     return f"{got['w']} x {got['d']}. {t}" if len(got) == 2 else t
 
 
+AREA = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(?:(sq(?:uare)?\.?\s*(?:f(?:ee|oo)?t|f)\b|sft\b)|(sq(?:uare)?\.?\s*(?:m(?:et(?:er|re)s?|tr)?)\b)|(sq(?:uare)?\.?\s*y(?:ar)?ds?\b|ga[jz]\b))")
+
+
+def area_mm2(text: str) -> float | None:
+    """A floor area with its unit, such as 1200 sq ft."""
+    m = AREA.search(text.lower())
+    return float(m[1].replace(",", "")) * (304.8 ** 2 if m[2] else 1e6 if m[3] else 914.4 ** 2) if m else None
+
+
+def shape_for(area: float, bhk: int, baths: int, kitchen: str) -> tuple[int, int] | None:
+    """Sides in whole feet for an area: near the usual shape, round numbers first, and one the rooms fit when there is one."""
+    ratio, found = USUAL[bhk][0] / USUAL[bhk][1], []
+    for w in range(20, 66):
+        d = round(area / 304.8 ** 2 / w)
+        if 20 <= d <= 65 and abs(w * d * 304.8 ** 2 / area - 1) <= 0.025:
+            found.append((abs(w / d - ratio) + 0.1 * (w % 5 > 0) + 0.1 * (d % 5 > 0), round(w * 304.8), round(d * 304.8)))
+    found.sort()
+    for _, w, d in found[:12]:
+        try:
+            rows_flat(uuid.NAMESPACE_URL, w, d, bhk, baths, kitchen == "separate", "")
+            return w, d
+        except (DoesNotFit, ValidationError, TraceError, ValueError):
+            continue
+    return found[0][1:] if found else None
+
+
 def read_brief(text: str, ai: bool = False) -> dict:
     said, text = text, plain(text)
     size, bhk = footprint_mm(text), bedroom_count(text)
@@ -118,22 +145,41 @@ def read_brief(text: str, ai: bool = False) -> dict:
             got["width_mm"], got["depth_mm"] = round(w * k), round(d * k); by_ai.append("size")
         if got["kitchen"] is None and a.get("kitchen") in ("separate", "open") and re.search(r"kitchen|rasoi|रसोई", text.lower()):
             got["kitchen"] = a["kitchen"]; by_ai.append("kitchen")
-    ask = []
+    ask, guess, assumed = [], {}, []
+    if got["bhk"]:  # enough to start: fill the rest with usual values, and say so
+        if got["baths"] is None:
+            guess["baths"] = 1 if got["bhk"] == 1 else 2
+            assumed.append(f"{guess['baths']} bathroom{'s' if guess['baths'] > 1 else ''}")
+        if got["kitchen"] is None:
+            guess["kitchen"] = "separate"
+            assumed.append("a separate kitchen")
+        area = area_mm2(text)
+        if got["width_mm"] is None and area and (side := shape_for(area, got["bhk"], got["baths"] or guess["baths"], got["kitchen"] or guess["kitchen"])):
+            guess["width_mm"], guess["depth_mm"] = side
+            assumed.append(f"{area / 304.8 ** 2:.0f} sq ft as the outside size of one flat, {side[0] / 304.8:.0f} x {side[1] / 304.8:.0f} ft")
     if got["bhk"] is None:
         ask.append("How many bedrooms (1 to 4)?")
-    if got["width_mm"] is None:
+    if got["width_mm"] is None and "width_mm" not in guess:
         ask.append("How wide and deep is the flat, with a unit? For example 30 x 40 ft.")
-    elif not all(LEAST <= got[k] <= MOST for k in ("width_mm", "depth_mm")):
+    elif got["width_mm"] and not all(LEAST <= got[k] <= MOST for k in ("width_mm", "depth_mm")):
         ask.append("Each side must be 6 to 20 m (about 20 to 65 ft) for now. What size should I use?")
-    if got["kitchen"] is None:
+    if got["kitchen"] is None and "kitchen" not in guess:
         ask.append("Separate or open kitchen?")
-    if got["baths"] is None:
+    if got["baths"] is None and "baths" not in guess:
         ask.append("How many bathrooms?")
-    return {**got, "questions": ask, "by_ai": by_ai, "not_drawn": [n for n, p in WISHES.items() if re.search(p, text.lower())]}
+    return {**got, "questions": ask, "by_ai": by_ai, "guess": guess, "assumed": assumed, "not_drawn": [n for n, p in WISHES.items() if re.search(p, text.lower())]}
 
 
 # ---------------------------------------------------------------- layouts
-def candidates(pid: int, b: Brief) -> list[dict]:
+def learned(pid: int, b: Brief) -> list[dict]:
+    """Layouts from what Spine learned from real plans. Those that pass the checks come first. Empty when that is switched off."""
+    found = planbook.layouts(namespace(pid), b.bhk, b.baths, b.kitchen, b.width_mm, b.depth_mm, b.text, 4)
+    rules = load_named("in-mh-2020")
+    found = sorted(found, key=lambda x: len(run_rules(x[0], rules)[0]))[:2]
+    return [{"key": f"learned{i}", "label": f"Learned layout {i}", "plan": plan, "learned": True} for i, (plan, _) in enumerate(found, 1)]
+
+
+def candidates(pid: int, b: Brief, more: bool = False) -> list[dict]:
     """The flat as asked, then real alternatives. Each says how it differs from the request."""
     ns, out, why = namespace(pid), [], []
     tries = [("asked", b.kitchen, b.baths, False, "As asked")]
@@ -152,7 +198,7 @@ def candidates(pid: int, b: Brief) -> list[dict]:
                 why.append(str(exc) if isinstance(exc, DoesNotFit) else "The rooms do not fit this shape. Try another size.")
             continue
         out.append({"key": key, "label": label, "plan": plan})
-    return [{"why_not": why[0] if why else None}, *out[:3]]
+    return [{"why_not": why[0] if why else None}, *out[:3], *(learned(pid, b) if more else [])]
 
 
 # ---------------------------------------------------------------- checks, quantities, cost
@@ -167,8 +213,42 @@ def check(plan: Plan, where: dict) -> dict:
 
 
 def measured(plan: Plan) -> tuple[list[dict], list[str]]:
-    """One row per wall face, floor, door and window, with every opening taken off as its own row."""
-    m, rows, notes = (lambda v: round(v / 1000, 3)), [], []
+    return measure(plan)[:2]
+
+
+ORDER = {"bathroom": 0, "wc": 0, "balcony": 1, "bedroom": 2, "kitchen": 3, "store": 3, "study": 3, "utility": 3, "living": 7, "living_kitchen": 7, "passage": 8}
+
+
+def _stairs(f, room: str, H: float, add, notes: list[str], m) -> None:
+    """Concrete, formwork, step finish and railing of one staircase. Its steel waits for the structural engineer."""
+    s, WAIST = stairs.of(f, round(H * 1000)), .15
+    label = f"{f.props.name} in {room}"
+    notes += [f"{label}: {x}." for x in s["warn"]]
+    add(f, "HR", f"{label}, railing on the open side", "ACT-327", m(s["rail_mm"]))
+    if s["round"]:
+        notes.append(f"{label}: only the railing is priced. A steel fabricator must quote for the stair itself.")
+        return
+    wide, tread, rise = m(s["width"]), m(s["tread"]), m(s["riser"])
+    for i, (count, slope) in enumerate(zip(s["flights"], s["slopes"]), 1):
+        add(f, f"CW{i}", f"{label}, flight {i}, sloping slab 150 mm", "ACT-032", m(slope), wide, WAIST)
+        add(f, f"FW{i}", f"{label}, flight {i}, formwork below", "ACT-141", m(slope), wide)
+    count = sum(s["flights"])
+    add(f, "CS", f"{label}, steps", "ACT-032", wide, tread, round(rise / 2, 4), n=count)
+    add(f, "FR", f"{label}, formwork for risers", "ACT-141", wide, rise, n=s["risers"])
+    add(f, "TR1", f"{label}, treads", "ACT-213", wide, tread, n=count)
+    add(f, "TR2", f"{label}, risers", "ACT-213", wide, rise, n=s["risers"])
+    if s["landing"]:
+        a, b = (m(v) for v in s["landing"])
+        add(f, "CL", f"{label}, landing 150 mm", "ACT-032", a, b, WAIST)
+        add(f, "FB", f"{label}, formwork below landing", "ACT-141", a, b)
+        add(f, "TR3", f"{label}, landing", "ACT-213", a, b)
+    notes.append(f"{label}: the floor under it is still counted, and the opening in the slab above is not taken off.")
+
+
+def measure(plan: Plan) -> tuple[list[dict], list[str], dict]:
+    """One row per wall face, floor, door and window, with every opening taken off as its own row.
+    The third part says which room and finish a row belongs to, so a chosen product can be put behind it."""
+    m, rows, notes, tags, here = (lambda v: round(v / 1000, 3)), [], [], {}, None
     rooms, walls = {r.stable_id: r for r in plan.rooms()}, {w.stable_id: w for w in plan.walls()}
     beside: dict = {}
     for op in [*plan.doors(), *plan.windows()]:
@@ -182,6 +262,9 @@ def measured(plan: Plan) -> tuple[list[dict], list[str]]:
     def add(el, code, text, aid, L=None, B=None, H=None, deduct=False, n=1):
         act = boq.CATALOG.activities[aid]
         rows.append({"item_id": f"DS-{el.stable_id.hex[:10]}-{code}", "description": text[:300], "measure_as": act.unit, "element_type": act.element_type, "nos": n, "length": L, "breadth": B, "height": H, "deduct": deduct, "sides": 1, "activity_id": aid})
+        part = {"FL": "floor", "IC": "paint", "DA": "walltile", "TR": "steps", "HR": "rail"}.get(code[:2])
+        if here and part:
+            tags[rows[-1]["item_id"]] = (here, part)
 
     odd = {w.geometry.thickness for w in walls.values()} - {230, 115}
     if odd:
@@ -202,7 +285,7 @@ def measured(plan: Plan) -> tuple[list[dict], list[str]]:
                 add(op, "XP", f"{name}, outside plaster", "ACT-052", l, None, h, True); add(op, "XC", f"{name}, outside paint", "ACT-053", l, None, h, True)
     ded = plan.settings.clear_deduction_mm.value
     for r in rooms.values():
-        name, wet = r.props.name, r.props.room_kind in ("bathroom", "wc")
+        here, name, wet = r.stable_id.hex[:10], r.props.name, r.props.room_kind in ("bathroom", "wc")
         inner = ops.room_shape(r).buffer(-ded / 2, join_style="mitre")
         if inner.is_empty:
             continue
@@ -234,26 +317,38 @@ def measured(plan: Plan) -> tuple[list[dict], list[str]]:
                 add(op, f"IC{side}", f"{tag} in {name}, paint", "ACT-015", l, None, round(h - low, 3), True)
             if low > .001:
                 add(op, f"DA{side}", f"{tag} in {name}, tiles", "ACT-055", l, None, low, True)
+        for f in plan.furniture():
+            if stairs.is_stairs(f.props.name) and ops.room_shape(r).contains(ops.furniture_shape(f).centroid):
+                _stairs(f, name, H, add, notes, m)
+            elif f.props.name == "Lift" and ops.room_shape(r).contains(ops.furniture_shape(f).centroid):
+                notes.append(f"The lift in {name} is drawn but not priced. Ask a lift company for the shaft size and a quote.")
         if not wet:
             add(r, "SK", f"{name}, skirting", "ACT-013", round(max(0, around - gaps), 3))
     for op in plan.doors():
         near = [rooms[x].props.room_kind for x in beside[op.stable_id] if x]
         aid = "ACT-068" if any(k in ("bathroom", "wc") for k in near) else "ACT-016"
         add(op, "D", f"Door {op.props.label or ''}", aid, m(op.geometry.width), None, m(op.props.height))
+        # A door is chosen from one room: the bedroom, bathroom or kitchen it serves, not the hall it opens from.
+        if own := sorted((x for x in beside[op.stable_id] if x), key=lambda x: ORDER.get(rooms[x].props.room_kind, 5)):
+            tags[rows[-1]["item_id"]] = (own[0].hex[:10], "door")
     for op in plan.windows():
         add(op, "G", f"Window {op.props.label or ''}", "ACT-017", m(op.geometry.width), None, m(op.props.height))
-    return rows, notes
+        if own := [x for x in beside[op.stable_id] if x]:
+            tags[rows[-1]["item_id"]] = (own[0].hex[:10], "window")
+    return rows, notes, tags
 
 
-def estimate(state: dict, rows: list[dict], where: dict) -> dict:
+def estimate(state: dict, rows: list[dict], where: dict, products: dict | None = None) -> dict:
     """Priced only with rates a person accepted or the official book's linked items. Never with placeholders."""
-    s = {**copy.deepcopy(boq.EMPTY), "rates": state["rates"]}
+    s = {**copy.deepcopy(boq.EMPTY), "rates": state["rates"], "products": products or {}, "prices": state["prices"], "norms": state["norms"], "markup": state["markup"]}
     for r in rows:
         boq._put(s, boq.Row(**r), "design")
     lines, total, missing = [], Decimal(0), []
     for x in boq.preview(s)["boq"]:
         act, rate, source = boq.CATALOG.activities[x["activity_id"]], None, ""
-        if x["activity_id"] in state["rates"]:
+        if x.get("product"):
+            rate, source = x["rate"], x["rate_source"]
+        elif x["activity_id"] in state["rates"]:
             rate, source = x["rate"], x["rate_source"]
         elif top := next((o for o in location.official(act, where) if o["linked"]), None):
             rate, source = top["rate"], top["source"] + ". " + top["note"]
@@ -268,9 +363,12 @@ def estimate(state: dict, rows: list[dict], where: dict) -> dict:
 def show_plan(plan: Plan, where: dict, state: dict, full: bool = True) -> dict:
     d = compute_derived(plan)
     w, h = d["bbox"][2] - d["bbox"][0], d["bbox"][3] - d["bbox"][1]
-    rows, notes = measured(plan)
-    cost = estimate(state, rows, where)
-    out = {"derived": d, "furniture": [{"name": f.props.name, "rect": f.geometry.rect} for f in plan.furniture()], "clear_area_sqm": round(d["totals"]["clear_area_mm2"] / 1e6, 2),
+    from backend.modules import interior  # interior builds on this module
+    rows, notes, tags = measure(plan)
+    more, products = interior.apply(plan, tags, state["interior"])
+    cost = estimate(state, ratings.swap_walls(rows, state) + more, where, products)
+    tall = max((w.props.height for w in plan.walls()), default=3000)
+    out = {"derived": d, "furniture": [{"name": f.props.name, "rect": f.geometry.rect, "height": f.props.height, "front": change.front(plan, f), "flip": f.props.flip, **({"stairs": stairs.of(f, tall)} if stairs.is_stairs(f.props.name) else {})} for f in plan.furniture()], "clear_area_sqm": round(d["totals"]["clear_area_mm2"] / 1e6, 2),
            "outside_mm": [round(w), round(h)], "check": check(plan, where), "cost": cost if full else {"total": cost["total"], "no_rate": cost["no_rate"]}, "notes": notes}
     if full:
         out["handles"] = change.handles(plan)
@@ -349,18 +447,18 @@ def brief(pid: int, data: BriefText, user: User):
 def options(pid: int, data: Brief, user: User):
     with db.read() as con:
         state, where = boq.load(con, pid), location.of_project(con, pid)
-    head, *found = candidates(pid, data)
-    return {**head, "options": [{"key": o["key"], "label": o["label"], **show_plan(o["plan"], where, state, False)} for o in found]}
+    head, *found = candidates(pid, data, True)
+    return {**head, "options": [{"key": o["key"], "label": o["label"], "learned": o.get("learned", False), **show_plan(o["plan"], where, state, False)} for o in found]}
 
 
 class Choice(Brief):
-    key: Literal["asked", "compact", "kitchen", "baths"]
+    key: Literal["asked", "compact", "kitchen", "baths", "learned1", "learned2"]
 
 
 @router.post("/choose")
 def choose(pid: int, data: Choice, user: User):
     require(user, "design.edit")
-    pick = next((o for o in candidates(pid, data)[1:] if o["key"] == data.key), None)  # drawn again here, never taken from the browser
+    pick = next((o for o in candidates(pid, data, data.key.startswith("learned"))[1:] if o["key"] == data.key), None)  # drawn again here, never taken from the browser
     if pick is None:
         raise HTTPException(400, "That layout does not fit any more")
     with db.tx() as con:
@@ -383,7 +481,7 @@ class Layout(BaseModel):
     kitchen: Literal["separate", "open"]
     width_mm: int
     depth_mm: int
-    key: Literal["asked", "compact", "kitchen", "baths"] = "asked"
+    key: Literal["asked", "compact", "kitchen", "baths", "learned1", "learned2"] = "asked"
 
 
 Step = Annotated[change.AnyOp | Layout, Field(discriminator="do")]
@@ -401,7 +499,7 @@ def lay_out(pid: int, o: Layout) -> tuple[Plan, str]:
     if not (1 <= o.bhk <= 4 and 1 <= o.baths <= 3):
         raise EditError("I can lay out 1 to 4 bedrooms with 1 to 3 bathrooms.")
     try:
-        head, *found = candidates(pid, Brief(**f))
+        head, *found = candidates(pid, Brief(**f), o.key.startswith("learned"))
     except ValidationError as exc:
         raise EditError(exc.errors()[0]["msg"].removeprefix("Value error, ")) from exc
     pick = next((x for x in found if x["key"] == o.key), None)
@@ -506,6 +604,8 @@ def answer(shown: dict, t: str) -> str | None:
     """Questions about the plan on the screen, answered from its own numbers."""
     if not re.search(r"\?|\b(?:what|how|is|are|does|which|kitna|kitne|kitni|show|tell)\b", t):
         return None
+    if re.search(r"\b(?:rating|earthquake|seismic|bhukamp|structural\w*|sustainab\w*|carbon|co2|green|eco|embodied|how safe|is it safe)\b", t):
+        return "The earthquake and sustainability ratings are in the Safety & Carbon section."
     if re.search(r"\b(?:cost|price|budget|rate|kitna (?:paisa|kharcha|lagega)|expensive|lakh)\b", t):
         c = shown["cost"]
         return f"The priced part is about ₹ {rupees(c['total'])}." + (f" No rate yet for {', '.join(c['no_rate'])}." if c["no_rate"] else "") + f" Not included: {'; '.join(c['not_included'])}." if c["total"] else "No rates apply yet. Set the project's place, or accept rates in BOQ & rates."
@@ -532,28 +632,37 @@ def first_plan(pid: int, text: str, brief: dict) -> tuple[list[list[dict]], str,
         return [], "How many bedrooms do you need: 1, 2, 3 or 4? You can also tell me the size, for example '2 BHK, 30 x 40 ft, 2 bathrooms, balcony'.", known
     b, guess = max(1, min(4, known["bhk"])), []
     w, d = known["width_mm"], known["depth_mm"]
-    if not w or not d:
-        w, d = USUAL[b]
-        guess.append(f"a size of {feet(w)} x {feet(d)}")
     baths = known["baths"] or (1 if b == 1 else 2)
     kitchen = known["kitchen"] or "separate"
+    if not w or not d:
+        area = area_mm2(plain(text))
+        side = shape_for(area, b, baths, kitchen) if area else None
+        w, d = side or USUAL[b]
+        if side:
+            known["width_mm"], known["depth_mm"] = side
+        guess.append(f"{area / 304.8 ** 2:.0f} sq ft as the outside size of one flat, {feet(w)} x {feet(d)}" if side else f"a size of {feet(w)} x {feet(d)}")
     if not known["baths"]:
         guess.append(f"{baths} bathroom{'s' if baths > 1 else ''}")
     if not known["kitchen"]:
         guess.append("a separate kitchen")
-    head, *found = candidates(pid, Brief(bhk=b, width_mm=w, depth_mm=d, kitchen=kitchen, baths=baths))
+    want = Brief(bhk=b, width_mm=w, depth_mm=d, kitchen=kitchen, baths=baths)
+    head, *found = candidates(pid, want)
+    if not any(x["key"] == "asked" for x in found) and (own := learned(pid, want)):
+        head, found = {"why_not": None}, own  # the fixed layouts do not fit, a learned one does
     if not found:
         return [], f"{b} BHK does not fit in {feet(w)} x {feet(d)}. {head['why_not'] or ''} Try a larger size or fewer rooms.", known
     pick = next((x for x in found if x["key"] == "asked"), found[0])
     step = [Layout(do="layout", bhk=b, baths=baths, kitchen=kitchen, width_mm=w, depth_mm=d, key=pick["key"])]
     plan, said = lay_out(pid, step[0])
     words = [said]
-    if pick["key"] != "asked":
+    if pick["key"].startswith("learned"):
+        words.append("My fixed layouts do not fit this shape, so I drew one from what I learned from real plans.")
+    elif pick["key"] != "asked":
         words.append(f"Your exact request did not fit ({(head['why_not'] or '').rstrip('.')}), so this is the closest: {pick['label'].lower()}.")
     if guess:
         words.append(f"You did not say, so I assumed {', '.join(guess)}. Tell me if that is wrong.")
     for wish in known["wishes"]:
-        act = {"balcony": {"do": "balcony"}, "attached bathroom": {"do": "attach"}, "pooja room": {"do": "divide", "name": "pooja room", "room": "Living room"}, "store room": {"do": "divide", "name": "store room", "room": "Kitchen"}}.get(wish)
+        act = {"balcony": {"do": "balcony"}, "attached bathroom": {"do": "attach"}, "pooja room": {"do": "divide", "name": "pooja room", "room": "Living room"}, "stairs": {"do": "furniture", "what": "Dog-legged stairs", "room": None}, "store room": {"do": "divide", "name": "store room", "room": "Kitchen"}}.get(wish)
         if act is None:
             words.append(f"I cannot add {wish} on my own yet.")
             continue
@@ -580,7 +689,7 @@ def chat(pid: int, data: Chat, user: User):
         raise HTTPException(400, str(exc)) from exc
     t, steps, brief, ai = plain(data.text), [], data.brief, False
     facts_said = bedroom_count(t) is not None or footprint_mm(t) is not None
-    if plan is None or (NEW.search(t) and facts_said):
+    if plan is None or (NEW.search(t) and facts_said) or (bedroom_count(t) and area_mm2(t)):
         steps, said, brief = first_plan(pid, data.text, {} if plan is not None else brief)
     elif (found := answer(show_plan(plan, where, state), t)):
         said = found
@@ -663,6 +772,28 @@ def download(pid: int, version: int, kind: Literal["dxf", "ifc"], user: User):
 
 
 # ---------------------------------------------------------------- plan to BOQ
+def fill_boq(s: dict, plan: Plan, version: int) -> int:
+    """Put a plan's quantities and chosen products into the BOQ, in place of the ones from an earlier version."""
+    from backend.modules import interior
+    rows, _, tags = measure(plan)
+    more, products = interior.apply(plan, tags, s["interior"])
+    fixtures, rows = {r["item_id"] for r in more}, ratings.swap_walls(rows, s) + more
+    old = {m["item_id"] for m in s["measurements"] if m["source"] == "design"}
+    new = {r["item_id"] for r in rows}
+    kept = {k: v for k, v in s["overrides"].items() if k in old & new and k not in fixtures}  # work a person re-assigned stays re-assigned
+    s["measurements"] = [m for m in s["measurements"] if m["source"] != "design"]
+    for r in rows:
+        boq._put(s, boq.Row(**r), "design")
+        chosen = kept.get(r["item_id"])
+        if chosen and chosen in boq.CATALOG.activities and boq.CATALOG.activities[chosen].unit == r["measure_as"]:
+            s["overrides"][r["item_id"]] = chosen
+    for k in old - new:
+        s["overrides"].pop(k, None); s["progress"].pop(k, None)
+    s["design_version"] = version
+    s["products"] = products
+    return len(rows)
+
+
 class ToBoq(BaseModel):
     version: int
     accept_issues: bool = False
@@ -677,22 +808,9 @@ def to_boq(pid: int, data: ToBoq, user: User):
     bad = [i for i in check(cur[1], where)["issues"] if i["severity"] == "error"]
     if bad and not data.accept_issues:
         raise HTTPException(400, f"{len(bad)} rule check(s) failed on this plan. Fix them, or confirm that you want to go on.")
-    rows, _ = measured(cur[1])
 
     def fn(s: dict) -> dict:
-        old = {m["item_id"] for m in s["measurements"] if m["source"] == "design"}
-        new = {r["item_id"] for r in rows}
-        kept = {k: v for k, v in s["overrides"].items() if k in old & new}  # work a person re-assigned stays re-assigned
-        s["measurements"] = [m for m in s["measurements"] if m["source"] != "design"]
-        for r in rows:
-            boq._put(s, boq.Row(**r), "design")
-            chosen = kept.get(r["item_id"])
-            if chosen and chosen in boq.CATALOG.activities and boq.CATALOG.activities[chosen].unit == r["measure_as"]:
-                s["overrides"][r["item_id"]] = chosen
-        for k in old - new:
-            s["overrides"].pop(k, None); s["progress"].pop(k, None)
-        s["design_version"] = data.version
-        return {"version": data.version, "items": len(rows), "failed_checks": len(bad)}
+        return {"version": data.version, "items": fill_boq(s, cur[1], data.version), "failed_checks": len(bad)}
     boq.change(pid, user, "design.to_boq", fn)
     with db.read() as con:
         return view(con, pid)

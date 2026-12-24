@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spine camera</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050914;color:#e4f1ff;font:16px/1.5 system-ui,sans-serif;padding:20px 16px 40px;display:grid;gap:16px;align-content:start}
+b.brand{color:#35e0ff;letter-spacing:.12em;font-size:14px}h1{font-size:22px;margin:0}p{margin:0;color:#93abc8}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}button,label.big{font:inherit;color:inherit;border:1px solid #1d3a5c;background:#10203d;border-radius:6px;padding:12px 6px;text-align:center}
+button[aria-pressed=true]{border-color:#35e0ff;background:#35e0ff22}label.big{display:block;padding:22px;font-weight:650;font-size:18px}label.big.main{background:#35e0ff;color:#04111c;border-color:#35e0ff}
+input{position:absolute;opacity:0;width:1px;height:1px}label.big:focus-within{outline:3px solid #ff4fd8}ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}li{border:1px solid #1d3a5c;border-radius:6px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px}.ok{color:#4dffa6}.bad{color:#ff7a85}
+</style><b class="brand">SPINE</b><h1>Send site photos</h1><p>What are you taking?</p>
+<div class="kinds" role="group" aria-label="Kind of photo"><button data-k="work" aria-pressed="true">Work done</button><button data-k="delivery" aria-pressed="false">Material</button><button data-k="slip" aria-pressed="false">Slip</button></div>
+<label class="big main">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label>
+<label class="big">Choose from gallery<input id="gal" type="file" accept="image/*" multiple></label>
+<p>For Meta glasses: import the pictures into this phone with the Meta AI app, then choose them from the gallery.</p><ul id="list" aria-live="polite"></ul>
+<script>
+let kind="work",busy=Promise.resolve();
+document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{kind=b.dataset.k;document.querySelectorAll("[data-k]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+const send=async(f,k,li)=>{const s=li.lastChild;s.textContent="Sending…";try{const d=new FormData();d.append("file",f);d.append("kind",k);const r=await fetch(location.pathname+"/photo",{method:"POST",headers:{"x-app":"1"},body:d});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||"Not sent");s.textContent="Sent";s.className="ok"}catch(e){s.textContent=e.message||"Not sent";s.className="bad"}};
+for(const id of["cam","gal"])document.getElementById(id).onchange=e=>{for(const f of e.target.files){const li=document.createElement("li"),a=document.createElement("span"),b=document.createElement("span"),k=kind;a.textContent={work:"Work done",delivery:"Material",slip:"Slip"}[k];b.textContent="Waiting";li.append(a,b);document.getElementById("list").prepend(li);busy=busy.then(()=>send(f,k,li))}e.target.value=""};
+</script></html>

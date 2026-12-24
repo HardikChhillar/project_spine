@@ -22,8 +22,20 @@ CAN = {
     "design.edit": {"owner", "engineer", "estimator"},
     "rate.accept": {"owner", "engineer", "estimator"},
     "progress.edit": {"owner", "engineer", "site_engineer"},
+    "safety.edit": {"owner", "engineer", "estimator"},
+    "schedule.edit": {"owner", "engineer"},
+    "site.edit": {"owner", "engineer", "site_engineer", "procurement"},
+    "order.edit": {"owner", "engineer", "procurement"},
     "rule.waive": {"owner", "engineer"},
     "boq.signoff": {"owner", "engineer"},
+    "budget.edit": {"owner", "engineer", "estimator"},
+    "order.approve": {"owner", "engineer"},
+    "bill.edit": {"owner", "engineer", "procurement", "accountant"},
+    "bill.certify": {"owner", "engineer", "accountant"},
+    "bill.pay": {"owner", "accountant"},
+    "document.edit": {"owner", "engineer", "estimator", "procurement", "site_engineer", "accountant"},
+    "handover.edit": {"owner", "engineer", "site_engineer"},
+    "handover.approve": {"owner", "engineer"},
 }
 _failures: dict[str, list[float]] = {}
 _DUMMY_SALT = secrets.token_bytes(16)

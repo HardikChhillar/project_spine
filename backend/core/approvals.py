@@ -9,10 +9,11 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from . import audit, db
-from .auth import User, require
+from .auth import CAN, User, require
 
-# action -> what happens on approval, run in the same transaction as the decision
+# action -> what happens on the decision, run in the same transaction. An action may name one record after a colon, such as "order.approve:12".
 ON_APPROVE: dict[str, Callable[[sqlite3.Connection, dict, dict], None]] = {}
+ON_REFUSE: dict[str, Callable[[sqlite3.Connection, dict, dict], None]] = {}
 
 
 def request(con: sqlite3.Connection, user: dict, project_id: int, action: str, title: str, payload: dict) -> int:
@@ -38,6 +39,17 @@ class Decision(BaseModel):
 router = APIRouter(prefix="/api/approvals")
 
 
+@router.get("/waiting")
+def waiting(user: User) -> dict[str, int]:
+    """For each project, how many requests this person can decide now."""
+    out: dict[str, int] = {}
+    with db.read() as con:
+        for r in con.execute("select project_id, action from approvals where status='pending' and requested_by<>?", (user["id"],)):
+            if user["role"] in CAN.get(r["action"].split(":")[0], ()):
+                out[str(r["project_id"])] = out.get(str(r["project_id"]), 0) + 1
+    return out
+
+
 @router.post("/{approval_id}/decide")
 def decide(approval_id: int, data: Decision, user: User):
     with db.tx() as con:
@@ -46,18 +58,19 @@ def decide(approval_id: int, data: Decision, user: User):
             raise HTTPException(404, "Request not found")
         if row["status"] != "pending":
             raise HTTPException(409, f"This was already {row['status']}")
-        mine = row["requested_by"] == user["id"]
+        mine, kind = row["requested_by"] == user["id"], row["action"].split(":")[0]
         if data.approve and mine:
             raise HTTPException(403, "You asked for this, so someone else must approve it")
         if not mine:
-            require(user, row["action"])
+            require(user, kind)
         if not data.approve and not data.reason.strip():
             raise HTTPException(400, "Write a reason")
         status = "approved" if data.approve else ("withdrawn" if mine else "rejected")
         con.execute("update approvals set status=?, decided_by=?, decided_at=?, reason=? where id=?",
                     (status, user["id"], db.now(), data.reason.strip(), approval_id))
-        if data.approve:
-            ON_APPROVE[row["action"]](con, {**dict(row), "payload": json.loads(row["payload"])}, user)
+        then = ON_APPROVE[kind] if data.approve else ON_REFUSE.get(kind)
+        if then:
+            then(con, {**dict(row), "payload": json.loads(row["payload"])}, user)
         audit.record(con, user, f"approval.{status}", row["project_id"], approval_id=approval_id,
                      request=row["action"], reason=data.reason.strip())
     return {"status": status}

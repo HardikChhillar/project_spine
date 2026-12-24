@@ -269,7 +269,9 @@ def show(state: dict) -> dict:
     c = state["client_boq"]
     if not c:
         return {"loaded": False}
-    measured = {x["activity_id"]: x["quantity"] for x in boq.preview(state)["boq"]}
+    measured: dict[str, float] = {}
+    for x in boq.preview(state)["boq"]:  # an activity has one line for each chosen product
+        measured[x["activity_id"]] = measured.get(x["activity_id"], 0) + x["quantity"]
     lines: dict[str, int] = {}
     for r in c["rows"]:
         if r["parts"]:

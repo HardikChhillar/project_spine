@@ -65,8 +65,9 @@ def pace(state: dict, aid: str) -> dict:
             "crew": [{"role": label, "count": int(norm[k]), "wage": wage, "source": src} for k, (wage, label, src) in WAGES.items() if norm[k]]}
 
 
-def analysis(state: dict, aid: str) -> dict:
-    """Rate analysis for one unit in CPWD order: materials, labour, machines, total, water charges, overheads and profit, cost."""
+def analysis(state: dict, aid: str, product: dict | None = None) -> dict:
+    """Rate analysis for one unit in CPWD order: materials, labour, machines, total, water charges, overheads and profit, cost.
+    A chosen product takes the place of the materials it replaces. The rest of the build-up stays."""
     p, up, lines = pace(state, aid), state["markup"], []
 
     def add(block: str, name: str, unit: str, qty: float, price: Optional[float], source: str) -> None:
@@ -74,6 +75,11 @@ def analysis(state: dict, aid: str) -> dict:
         lines.append({"block": block, "code": code.group(1) if code else "", "name": name, "unit": unit, "quantity": round(qty, 5), "rate": price,
                       "amount": None if price is None else round(qty * price, 2)})
     for m in boq.CATALOG.materials_by_rate.get(boq.CATALOG.default_rate(aid).rate_id, []):
+        if product and m.material in product["replaces"]:
+            if not any(x["block"] == "Materials" and x["name"] == product["title"] for x in lines):
+                # Shop prices include GST. When the build-up adds GST at the end, it is taken out here so it is not charged twice.
+                add("Materials", product["title"], product["unit"], product.get("use") or m.qty_per_unit, round(product["unit_price"] / (1 + up["gst"] / 100 * product["gst_in"]), 4), product["source"])
+            continue
         add("Materials", m.material.replace("_", " "), m.material_unit, m.qty_per_unit, *_price(state, m.material, aid))
     for c in p["crew"]:
         add("Labour", c["role"], "day", c["count"] / p["output"], c["wage"], c["source"])
@@ -89,7 +95,8 @@ def analysis(state: dict, aid: str) -> dict:
 
 def sheet(state: dict, pre: dict, aid: str) -> dict:
     act, base = boq.CATALOG.activities[aid], boq.CATALOG.default_rate(aid)
-    line = next((x for x in pre["boq"] if x["activity_id"] == aid), None)
+    same = [x for x in pre["boq"] if x["activity_id"] == aid]  # one line for each chosen product
+    line = {"quantity": round(sum(x["quantity"] for x in same), 3)} if same else None
     chosen = state["rates"].get(aid)
     qty, rate = (line["quantity"] if line else 0.0), (chosen["rate"] if chosen else base.rate)
     materials = []
@@ -112,7 +119,7 @@ def sheet(state: dict, pre: dict, aid: str) -> dict:
     left = sum(r["quantity"] * (1 - pct(state, r["item_id"]) / 100) for r in items if r["quantity"] > 0)
     gross = sum(r["quantity"] for r in items if r["quantity"] > 0)
     share = left / gross if gross else 1
-    return {"activity": boq.describe(act), "quantity": qty, "rate": rate, "is_sample": not chosen, "amount": round(qty * rate, 2),
+    return {"activity": boq.describe(act), "quantity": qty, "rate": rate, "is_sample": not chosen, "amount": round(sum(x["amount"] for x in same), 2), "products": [{"name": x["name"], "quantity": x["quantity"], "rate": x["rate"], "amount": x["amount"]} for x in same if x.get("product")],
             "rate_source": chosen["source"] if chosen else base.rate_source if base.rate_source.startswith("Built up") else "Placeholder",
             "cost": [{"part": "Materials", "per_unit": mat, "total": round(mat * qty, 2)}, {"part": "Labour", "per_unit": lab, "total": round(lab * qty, 2)},
                      *([{"part": "Machines", "per_unit": mac, "total": round(mac * qty, 2)}] if kit else []),
@@ -199,20 +206,20 @@ def set_price(pid: int, aid: str, material: str, data: Price, user: User):
 
 
 # ---------------------------------------------------------------- progress
-def pct(state: dict, item_id: str) -> int:
+def pct(state: dict, item_id: str) -> float:
     return state["progress"].get(item_id, {}).get("percent", 0)
 
 
 def progress(state: dict, pre: dict) -> dict:
     """How much of the measured work is done, weighted by its value. Openings that are deducted are not work."""
-    rate = {x["activity_id"]: x["rate"] for x in pre["boq"]}
+    rate = {(x["activity_id"], (x.get("product") or {}).get("key")): x["rate"] for x in pre["boq"]}
     items, total, done = [], 0.0, 0.0
     for m in state["measurements"]:
         if m["deduct"]:
             continue
         r, p = pre["items"][m["item_id"]], pct(state, m["item_id"])
         ready = r["quantity"] is not None
-        value = r["quantity"] * rate.get(r["activity_id"], 0) if ready else 0.0
+        value = r["quantity"] * (rate.get((r["activity_id"], state["products"].get(m["item_id"], {}).get("key"))) or rate.get((r["activity_id"], None), 0)) if ready else 0.0
         total, done = total + value, done + value * p / 100
         items.append({"item_id": m["item_id"], "description": m["description"], "activity_id": r["activity_id"] if ready else None,
                       "activity": boq.CATALOG.activities[r["activity_id"]].name if ready else "Not decided",

@@ -12,8 +12,8 @@ MODEL = os.environ.get("SPINE_MODEL", "qwen3:4b")
 OLLAMA = "http://127.0.0.1:11434"  # on this Mac only
 
 
-def fill(form: dict, system: str, text: str, tokens: int = 220) -> dict:
-    body = {"model": MODEL, "stream": False, "think": False, "format": form, "options": {"temperature": 0, "num_predict": tokens, "num_ctx": 2048},
+def fill(form: dict, system: str, text: str, tokens: int = 220, context: int = 2048) -> dict:
+    body = {"model": MODEL, "stream": False, "think": False, "format": form, "options": {"temperature": 0, "num_predict": tokens, "num_ctx": context},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": text}]}
     req = urllib.request.Request(OLLAMA + "/api/chat", json.dumps(body).encode(), {"content-type": "application/json"})
     try:

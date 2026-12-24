@@ -11,13 +11,14 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend import ROOT
 from backend.core import approvals, auth, db
-from backend.modules import boq, clientboq, design, location, plan, projects
+from backend.modules import assistant, bills, boq, budget, clientboq, colab, design, handover, interior, location, papers, phone, plan, procure, projects, ratings, schedule, sheets, site, tower
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     db.init()
     yield
+    phone.close()
 
 
 app = FastAPI(title="Spine", lifespan=lifespan)
@@ -49,6 +50,6 @@ def health():
     return {"status": "ok"}
 
 
-for r in (auth.router, approvals.router, projects.router, boq.router, boq.catalog_router, plan.router, clientboq.router, location.router, design.router):
+for r in (auth.router, approvals.router, projects.router, boq.router, boq.catalog_router, plan.router, clientboq.router, location.router, design.router, interior.router, sheets.router, tower.router, schedule.router, ratings.router, colab.router, site.router, phone.router, budget.router, procure.router, bills.router, papers.router, handover.router, assistant.router):
     app.include_router(r)
 app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True), name="frontend")

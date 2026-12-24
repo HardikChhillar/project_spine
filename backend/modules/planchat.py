@@ -15,23 +15,28 @@ from shapely.geometry import Point
 
 from backend.core import localai
 
-CAN = ("I can resize, divide, join, swap, rename or add rooms; add, move, resize or remove doors, windows, balconies and furniture; attach a bathroom to a bedroom; open or close the kitchen; "
+CAN = ("I can resize, divide, join, swap, rename or add rooms; add, move, resize or remove doors, windows, balconies, stairs, a lift and furniture; attach a bathroom to a bedroom; open or close the kitchen; "
        "mirror or turn the plan; and change wall height or the flat's size.")
-CANNOT = {"stairs or more floors": r"\bstairs?\b|\bfloors\b|duplex|\blift\b", "parking or gardens": r"parking|garage|garden", "colours and finishes": r"paint|colou?r|marble|\btiles?\b", "plumbing and electrical points": r"plumb|electric|\bpipes?\b|\bswitch", "beams and columns": r"\bbeams?\b|\bcolumns?\b|\bpillars?\b"}
+CANNOT = {"more floors": r"\bfloors\b|duplex|penthouse|basement|\bpool\b", "parking or gardens": r"parking|garage|garden", "colours and finishes": r"paint|colou?r|marble|\btiles?\b", "plumbing and electrical points": r"plumb|electric|\bpipes?\b|\bswitch", "beams and columns": r"\bbeams?\b|\bcolumns?\b|\bpillars?\b"}
 BIG = r"\b(?:bigg?er|larger|enlarge|increase|expand|extend|widen|wider|grow|bigg?|more space|bad[aie]|badh\w*)\b|बड़|बढ़"
 SMALL = r"\b(?:smaller|shrink|reduce|decrease|narrow(?:er)?|chh?ot[aie])\b|छोट"
 TIGHT, LOOSE = r"\b(?:too |very |so )?(?:small|tiny|cramped|narrow|congested)\b", r"\btoo (?:big|large|wide)\b"
 ADD, CUT = r"\b(?:add|put|place|another|extra|one more|give|need|want|insert|lagao|laga|chahiye|ek aur|banao)\b", r"\b(?:remove|delete|drop|one less|without|no more|hata\w*|nikal\w*|close off)\b"
 ALIAS = {"living": r"\b(?:living(?: room| hall| area)?|hall|drawing room|lounge|baithak)\b|हॉल", "kitchen": r"\bkitchen\b", "passage": r"\b(?:passage|corridor|lobby)\b", "study": r"\bstudy\b"}
 SIDE = {"N": r"\b(?:north|top|upper|back)\b", "S": r"\b(?:south|bottom|lower|front)\b", "E": r"\b(?:east|right)\b", "W": r"\b(?:west|left)\b"}
-FURNITURE = {"Double bed": r"\b(?:double )?bed\b|palang", "Single bed": r"\bsingle bed\b", "Wardrobe": r"wardrobe|almirah|cupboard", "Sofa": r"\bsofa\b", "Dining table": r"dining|\btable\b", "TV unit": r"\btv\b", "Desk": r"\bdesk\b", "Kitchen counter": r"counter|platform",
+# Listed first because their names contain the plain ones below, or a room's name.
+SPECIAL = {"Straight stairs": r"straight stair", "L-shaped stairs": r"\bl[ -]?(?:shaped?|type)? ?stair", "Spiral stairs": r"(?:spiral|round|circular) stair", "Dog-legged stairs": r"\bstair\w*|\bs[ie]+dhi\w*|सीढ", "Lift": r"\blift\b|elevator",
+           "King bed": r"\bking(?: size)? bed", "Bunk bed": r"\bbunk", "Bedside table": r"bed ?side|night ?stand", "Dressing table": r"dressing table|dresser", "L-shaped sofa": r"\bl[ -]?(?:shaped?|type)? ?sofa|corner sofa", "Armchair": r"arm ?chair", "Coffee table": r"(?:coffee|centre|center|tea) table",
+           "Dining table, 6 seats": r"(?:6|six)[ -]?seat\w*", "Desk": r"study table|\bdesk\b", "Bookshelf": r"book ?(?:shelf|case|rack)", "Shoe rack": r"shoe ?(?:rack|cabinet)", "Crockery unit": r"crockery", "Pooja unit": r"(?:pooja|puja|mandir) unit",
+           "Kitchen island": r"\bisland\b", "Washing machine": r"washing machine|washer", "Bathtub": r"bath ?tub|\btub\b"}
+FURNITURE = {**SPECIAL, "Double bed": r"\b(?:double )?bed\b|palang", "Single bed": r"\bsingle bed\b", "Wardrobe": r"wardrobe|almirah|cupboard", "Sofa": r"\bsofa\b", "Dining table": r"dining|\btable\b", "TV unit": r"\btv\b", "Kitchen counter": r"counter|platform",
              "Fridge": r"fridge|refrigerator", "WC": r"\bwc\b|commode", "Wash basin": r"basin|\bsink\b", "Shower": r"shower"}
 KINDS = {"pooja": "store", "puja": "store", "mandir": "store", "store": "store", "utility": "utility", "wash": "utility", "study": "study", "office": "study", "dining": "living", "bath": "bathroom", "toilet": "bathroom", "bed": "bedroom", "kitchen": "kitchen", "living": "living", "wardrobe": "store", "dress": "store"}
 ROOM_WORDS = r"(?:pooja|puja|mandir|store|utility|wash area|study|office|dining|dressing|walk-in)(?: ?(?:room|area))?"
 VERB = rf"{BIG}|{SMALL}|{TIGHT}|{ADD}|{CUT}|\b(?:make|open|close|separate|move|shift|slide|join|merge|combine|divide|split|swap|exchange|rename|call|mirror|flip|rotate|turn|attach\w*|karo|change)\b"
 LAYOUT = ("bhk", "baths", "kitchen", "flat_size")
 ACTIONS = ["room_larger", "room_smaller", "add_bathroom", "remove_bathroom", "add_bedroom", "remove_bedroom", "open_kitchen", "separate_kitchen", "attach_bathroom", "add_balcony", "remove_balcony", "add_door", "remove_door", "add_window", "remove_window",
-           "larger_window", "smaller_window", "divide_room", "join_rooms", "swap_rooms", "rename_room", "add_furniture", "remove_furniture", "mirror_plan", "something_else"]
+           "larger_window", "smaller_window", "divide_room", "join_rooms", "swap_rooms", "rename_room", "add_furniture", "remove_furniture", "rotate_furniture", "mirror_plan", "something_else"]
 
 
 class Ask(Exception):
@@ -111,6 +116,8 @@ def read_clause(plan: Plan, t: str, size: tuple[int, int] | None) -> dict | None
 
     if re.search(r"\b(?:mirror|flip)\b", t):
         return {"do": "turn", "how": "top_bottom" if side in ("N", "S") else "left_right"}
+    if re.search(r"\b(?:rotate|turn|spin|ghuma\w*)\b", t) and (what := next((k for k, p in FURNITURE.items() if re.search(p, t)), None)):
+        return {"do": "rotate_furniture", "what": what, "room": one}
     if re.search(r"\b(?:rotate|turn)\b", t) and re.search(r"plan|flat|house|\b90\b|\bit\b|rotate$", t):
         return {"do": "turn", "how": "quarter"}
     if re.search(r"\b(?:height|ceiling|high|taller)\b", t) and mm and not re.search(r"window|door", t):
@@ -150,6 +157,8 @@ def read_clause(plan: Plan, t: str, size: tuple[int, int] | None) -> dict | None
     if m := re.search(r"\b(?:width|wide)\b", t) or re.search(r"\b(?:depth|deep|long|length)\b", t):
         if rooms and mm and not (big or small) and not re.search(r"\bby\b", t):
             return {"do": "size", "room": one, "x": mm if m[0] in ("width", "wide") else None, "y": None if m[0] in ("width", "wide") else mm}
+    if (add or cut) and (what := next((k for k, p in SPECIAL.items() if re.search(p, t)), None)):
+        return {"do": "remove_furniture" if cut else "furniture", "what": what, "room": one}
     if add and (m := re.search(rf"\b({ROOM_WORDS})\b", t)) and not (big or small):
         return {"do": "divide", "room": next((r for r in rooms if r.lower() not in m[1]), None), "name": m[1]}
     if not (big or small):
@@ -234,7 +243,7 @@ def by_ai(plan: Plan, text: str, said) -> list[dict]:
                "add_door": {"do": "add_door", "room": r, "room2": r2}, "remove_door": {"do": "remove_door", "room": r, "room2": r2}, "add_window": {"do": "add_window", "room": r}, "remove_window": {"do": "remove_window", "room": r},
                "larger_window": {"do": "window_size", "room": r, "larger": True}, "smaller_window": {"do": "window_size", "room": r, "larger": False}, "divide_room": {"do": "divide", "room": r, "name": name or None},
                "join_rooms": {"do": "join", "room": r, "room2": r2}, "swap_rooms": {"do": "swap", "room": r, "room2": r2}, "rename_room": {"do": "rename", "room": r, "name": name or None}, "mirror_plan": {"do": "turn", "how": "left_right"},
-               "add_furniture": {"do": "furniture", "room": r, "what": next((k for k, p in FURNITURE.items() if re.search(p, low)), None)}, "remove_furniture": {"do": "remove_furniture", "room": r, "what": next((k for k, p in FURNITURE.items() if re.search(p, low)), None)}}.get(do)
+               "add_furniture": {"do": "furniture", "room": r, "what": next((k for k, p in FURNITURE.items() if re.search(p, low)), None)}, "rotate_furniture": {"do": "rotate_furniture", "room": r, "what": next((k for k, p in FURNITURE.items() if re.search(p, low)), None)}, "remove_furniture": {"do": "remove_furniture", "room": r, "what": next((k for k, p in FURNITURE.items() if re.search(p, low)), None)}}.get(do)
         if act and act not in out:
             out.append(act)
     return out
@@ -394,16 +403,19 @@ def to_ops(plan: Plan, a: dict) -> list[dict]:
             raise EditError(f"{x.props.name} and {y.props.name} are not side by side.")
         m = common[0].interpolate(.5, normalized=True)
         return [{"do": "wall_remove", "x": round(m.x), "y": round(m.y)}]
-    if do in ("furniture", "remove_furniture"):
+    if do in ("furniture", "remove_furniture", "rotate_furniture"):
         if not a.get("what"):
             raise Ask(f"Which furniture? I have {', '.join(change.FURNITURE)}.")
-        if do == "remove_furniture":
+        if do != "furniture":
             r = next((r for r in plan.rooms() if r.props.name == a.get("room")), None)
             got = [f for f in plan.furniture() if re.search(FURNITURE[a["what"]], f.props.name.lower()) and (r is None or change.shape(r).contains(Point(ops.furniture_shape(f).centroid)))]
             if not got:
                 raise EditError(f"I do not see a {a['what'].lower()} there.")
+            if do == "rotate_furniture":
+                return [{"do": "furniture_move", "id": got[0].stable_id, "turn": True}]
             return [{"do": "remove", "id": got[0].stable_id}]
-        home = {"Double bed": "bedroom", "Single bed": "bedroom", "Wardrobe": "bedroom", "Sofa": "living", "Dining table": "living", "TV unit": "living", "Kitchen counter": "kitchen", "Fridge": "kitchen", "WC": "bath", "Wash basin": "bath", "Shower": "bath", "Desk": "bedroom"}[a["what"]]
+        home = {"Double bed": "bedroom", "Single bed": "bedroom", "Wardrobe": "bedroom", "Sofa": "living", "Dining table": "living", "TV unit": "living", "Kitchen counter": "kitchen", "Fridge": "kitchen", "WC": "bath", "Wash basin": "bath", "Shower": "bath", "Desk": "bedroom",
+                "King bed": "bedroom", "Bunk bed": "bedroom", "Bedside table": "bedroom", "Dressing table": "bedroom", "Bathtub": "bath", "Washing machine": "bath", "Kitchen island": "kitchen"}.get(a["what"], "living")
         r = _room(plan, a.get("room") or next((r.props.name for r in plan.rooms() if home in r.props.room_kind), None), "Which room should it go in?")
         x0, y0, x1, y1 = (round(v) for v in change.shape(r).bounds)
         taken = [ops.furniture_shape(f) for f in plan.furniture()]
