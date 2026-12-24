@@ -1,6 +1,24 @@
 import { clientBoq } from "./clientboq.js";
-import { act, api, dialog, field, h, money, num, select, table, toast } from "./ui.js";
+import { act, api, dialog, field, h, money, num, rough, select, table, toast } from "./ui.js";
 import { openSheet } from "./sheet.js";
+import { floorsPanel } from "./floors.js";
+import { TRADE } from "./tower3d.js";
+import { SIMPLE, simpleForm } from "./simple.js";
+
+// Page pictures and what was read on them are kept while the app is open, so an edit never loads the sheet again.
+const pics = new Map(), reads = new Map();
+function picture(url) {
+  if (!pics.has(url)) {
+    const p = fetch(url).then(async (r) => {
+      if (!r.ok) throw new Error();
+      const img = new Image(); img.src = URL.createObjectURL(await r.blob()); await img.decode(); URL.revokeObjectURL(img.src);
+      return { img, real: img.width / Number(r.headers.get("x-page-width")) };
+    });
+    p.catch(() => pics.delete(url)); pics.set(url, p);
+    if (pics.size > 6) pics.delete(pics.keys().next().value);
+  }
+  return pics.get(url);
+}
 
 const UNITS = [["cum", "cum (volume)"], ["sqm", "sqm (area)"], ["m", "m (length)"], ["kg", "kg"], ["nos", "nos (count)"]];
 // Each tool measures one unit only. `draw` is the shape; `fits` narrows sqm work to what that shape can describe.
@@ -15,7 +33,9 @@ const TOOLS = {
 };
 const hit = (a, q) => { const all = `${a.name} ${a.spec} ${a.also} ${a.domain}`.toLowerCase(); return q.toLowerCase().split(/\s+/).every((w) => all.includes(w)); };
 const byDomain = (list, value) => [...new Set(list.map((a) => a.domain))].map((d) => h("optgroup", { label: d }, list.filter((a) => a.domain === d).map((a) => h("option", { value: a.activity_id, selected: a.activity_id === value }, a.name))));
-const keep = { tab: "drawing", page: 0, zoom: 1.2 };
+const keep = { tab: "drawing", page: 0, zoom: 1.2, show: true, more: false };
+export const openAt = (page) => Object.assign(keep, { tab: "drawing", page });
+export const openTab = (tab) => (keep.tab = tab);
 
 const why = (r) => r.status === "error" ? "A size is missing or the sum cannot be done. Edit the item." : r.note.includes("too close") ? "More than one kind of work fits. Choose the right one."
   : r.note.includes("does not state") ? "The text leaves out a detail, such as the grade or mix. Check the choice." : "No confident match. Choose the work yourself.";
@@ -25,6 +45,8 @@ export function boqView(ctx, state) {
   const root = h("div", { class: "grid" });
   const names = Object.fromEntries(catalog.map((a) => [a.activity_id, a.name]));
   const send = async (path, method, body, said) => { state = await api(base + path, method, body); if (said) toast(said); draw(); };
+  const undoLast = act(async () => { const what = state.undo; await send("/undo", "POST", { rev: state.rev }, `Undone: ${what}`); });
+  const undoTitle = () => (state.undo ? `Take back: ${state.undo}` : "Nothing to undo");
   const upload = (path, accept, label) => {
     const input = h("input", { type: "file", accept, hidden: true, onchange: act(async () => {
       if (!input.files[0]) return;
@@ -61,43 +83,92 @@ export function boqView(ctx, state) {
   }
 
   // ---------------------------------------------------------------- drawing
-  function drawing() {
+  function drawing(again) {
     if (!state.drawing) return h("section", { class: "panel" }, h("h2", {}, "Start with a drawing"), h("p", { class: "dim" }, "Upload a PDF plan, or try the sample. You can also skip this and type measurements in."),
       h("div", { class: "row" }, upload("/drawing", ".pdf", "Upload PDF"), h("button", { class: "main", disabled: !edit, onclick: act(() => send("/drawing/sample", "POST")) }, "Use the sample drawing")));
     keep.page = Math.min(keep.page, state.drawing.pages - 1);
     const page = keep.page, z = keep.zoom, scale = state.scales[page], canvas = h("canvas", { "aria-label": "Drawing" }), g = canvas.getContext("2d");
     const hint = h("span", { class: "dim" }), done = h("button", { class: "main", hidden: true, onclick: () => finish() }, "Finish shape");
-    let tool = null, pts = [];
-    const img = new Image();
-    img.onload = () => { canvas.width = img.width; canvas.height = img.height; paint(); };
-    img.onerror = () => toast("The page could not be shown", true);
-    img.src = `/api${base}/page/${page}?zoom=${z}`;
-    // The server may lower the zoom on huge sheets, so the true ratio comes from the header.
-    let real = z;
-    fetch(img.src).then((r) => r.headers.get("x-page-width")).then((w) => { const set = () => { if (w && img.width) { real = img.width / Number(w); paint(); } }; img.complete ? set() : img.addEventListener("load", set); });
+    let tool = null, pts = [], img = null, real = z, seen = null, corners = [], near = null;  // `real` is pixels for one point; the server may lower the zoom on huge sheets
+    canvas.style.minHeight = "50vh";
+    picture(`/api${base}/page/${page}?zoom=${z}&file=${state.drawing.file}`).then((p) => { ({ img, real } = p); canvas.style.minHeight = ""; canvas.width = img.width; canvas.height = img.height; paint(); look(); }).catch(() => toast("The page could not be shown", true));
+    // Corners read from the drawing make clicks exact: a click close to one lands on it.
+    const readKey = `${state.drawing.file}/${page}/${state.scales[page]}`;
+    const readNow = reads.get(readKey) || api(`/projects/${pid}/sheets/${page}`).then((r) => { if (r.read) reads.set(readKey, Promise.resolve(r)); return r; });
+    const exact = h("span", { class: "row" });
+    readNow.then((r) => {
+      if (!r.read) return; seen = r;
+      const k = r.scale?.mm_per_point / 1000, off = scale ? 100 * (scale / k - 1) : null;
+      if (k && (off == null || Math.abs(off) >= 0.3)) exact.append(h("span", { class: "dim" }, off == null ? "" : `This scale is ${num(Math.abs(off))}% ${off > 0 ? "too long" : "too short"}.`), h("button", { class: "small main", disabled: !edit, title: "Worked out from the grid distances and column sizes on this sheet", onclick: act(async () => { if (marks && scale && !confirm("Shapes you drew on this page will be measured again, so their quantities will change. Go on?")) return; await send("/scale", "POST", { page, ratio_scale: k }, "Exact scale set"); }) }, "Use the exact scale")); corners = [...(r.columns || []).flatMap((c) => [...c.poly, [c.poly.reduce((a, q) => a + q[0], 0) / c.poly.length, c.poly.reduce((a, q) => a + q[1], 0) / c.poly.length]]), ...(r.walls || []).flatMap((w) => w.points), ...(r.openings || []).flatMap((o) => o.points), ...(r.rooms || []).flatMap((o) => o.poly)]; paint(); look(); }).catch(() => {});
+    // Open on the plan itself, and stay where the person was after each edit.
+    const sheetBox = h("div", { class: "sheet", onscroll: () => { if (img && canvas.isConnected) keep.at = { page, x: (sheetBox.scrollLeft + sheetBox.clientWidth / 2) / real, y: (sheetBox.scrollTop + sheetBox.clientHeight / 2) / real }; } }, canvas);
+    let looked = false;
+    function look() {
+      const ring = seen?.plate?.poly; if (!img || looked) return;
+      const at = keep.at?.page === page ? keep.at : ring && { x: ring.reduce((a, q) => a + q[0], 0) / ring.length, y: ring.reduce((a, q) => a + q[1], 0) / ring.length };
+      if (at) { looked = true; const { x, y } = at; sheetBox.scrollTo(x * real - sheetBox.clientWidth / 2, y * real - sheetBox.clientHeight / 2); }
+    }
+    const snap = (q) => { let best = null, far = 9 / real; for (const c of corners) { const d = Math.hypot(c[0] - q[0], c[1] - q[1]); if (d < far) [best, far] = [c, d]; } return best; };
     const path = (points, close) => { g.beginPath(); points.forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x * real, y * real)); if (close) g.closePath(); };
     function shape(kind, points, colour, label) {
       g.strokeStyle = g.fillStyle = colour; g.lineWidth = 2;
       if (kind === "count" || points.length === 1) points.forEach(([x, y]) => { g.beginPath(); g.arc(x * real, y * real, 6, 0, 7); g.fill(); });
       else { path(points, kind === "area"); if (kind === "area") { g.globalAlpha = 0.15; g.fill(); g.globalAlpha = 1; } g.stroke(); }
-      if (label) { g.font = "600 12px system-ui"; const [x, y] = points[0], w = g.measureText(label).width; g.fillStyle = "#050914d9"; g.fillRect(x * real, y * real - 17, w + 8, 16); g.fillStyle = "#e4f1ff"; g.fillText(label, x * real + 4, y * real - 5); }
+      if (label) tagAt(label, points[0]);
+    }
+    function group(a, colour) {  // one item drawn in many places, such as every 230 mm wall of a floor
+      g.strokeStyle = g.fillStyle = colour; g.lineWidth = a.kind === "lines" ? Math.max(2, 1.6 * real) : 1.5;
+      g.beginPath();
+      for (const p of a.parts) { if (a.kind === "points") { g.moveTo(p[0][0] * real + 6, p[0][1] * real); g.arc(p[0][0] * real, p[0][1] * real, 6, 0, 7); } else { p.forEach(([x, y], i) => g[i ? "lineTo" : "moveTo"](x * real, y * real)); if (a.kind === "areas") g.closePath(); } }
+      if (a.kind !== "lines") { g.globalAlpha = a.kind === "points" ? 0.8 : a.group === "Frame" && a.parts.length > 1 ? 0.7 : 0.1; g.fill(); }
+      g.globalAlpha = 0.75; if (a.kind !== "points") g.stroke(); g.globalAlpha = 1;
+    }
+    function tagAt(label, at) { { g.font = "600 12px system-ui"; const [x, y] = at, w = g.measureText(label).width; g.fillStyle = "#050914d9"; g.fillRect(x * real, y * real - 17, w + 8, 16); g.fillStyle = "#e4f1ff"; g.fillText(label, x * real + 4, y * real - 5); }
     }
     function paint() {
+      if (!img) return;
       g.drawImage(img, 0, 0);
+      if (seen && keep.show && !state.sheets.added[page]) {  // what the reader found, not in the BOQ yet
+        const put = (kind, parts, colour, name) => group({ kind, parts, group: name }, colour);
+        put("areas", (seen.rooms || []).map((r) => r.poly), TRADE.Finishes); put("lines", (seen.walls || []).map((w) => w.points), TRADE.Walls); put("lines", (seen.openings || []).map((o) => o.points), TRADE["Doors and windows"]); put("areas", (seen.columns || []).filter((c) => !c.minor).map((c) => c.poly), TRADE.Frame, "Frame"); put("lines", (seen.beams || []).map((b) => b.points), TRADE.Frame);
+      }
       const s = state.scale_refs[page]; if (s) shape("line", s.points, "#b84dff", s.label);
       const review = new Set(state.preview.review.map((r) => r.item_id));
-      (state.annotations[page] || []).forEach((a) => shape(a.kind, a.points, review.has(a.id) ? "#e08a00" : "#0088b3", a.label));
-      if (pts.length) shape(!TOOLS[tool] || (pts.length < 3 && TOOLS[tool].draw === "area") ? "line" : TOOLS[tool].draw, pts, "#e0209f");
+      (state.annotations[page] || []).forEach((a) => (a.parts ? group(a, TRADE[a.group] || "#0088b3") : shape(a.kind, a.points, review.has(a.id) ? "#e08a00" : "#0088b3", a.label)));
+      if (near && tool) { g.strokeStyle = "#e0209f"; g.lineWidth = 2; g.strokeRect(near[0] * real - 6, near[1] * real - 6, 12, 12); }
+      undoBtn.disabled = !edit || !(pts.length || state.undo); undoBtn.title = pts.length ? "Take back the last point" : undoTitle();
+      const T = TOOLS[tool] || SIMPLE[tool]; if (pts.length) shape(!T || (pts.length < 3 && T.draw === "area") ? "line" : T.draw, pts, "#e0209f");
     }
+    const marks = (state.annotations[page] || []).length;
+    const toolButton = ([t, o]) => { const wait = !scale && o.draw && t !== "count"; return (tools[t] = h("button", { disabled: !edit || wait, title: wait ? "Set the scale first" : o.help || "", onclick: () => pick(t) }, o.label, o.tag && h("small", { class: "unit" }, o.tag))); };
+    if (again && edit && scale) setTimeout(() => canvas.isConnected && !tool && pick(again));  // keep the same tool in hand for the next one
+    // While a shape is being drawn, Undo takes back the last point. Otherwise it takes back the last saved step.
+    const undoBtn = h("button", { onclick: (e) => back(e) }, "Undo"), back = (e) => { if (pts.length) { pts.pop(); paint(); } else return undoLast(e); };
+    const onKey = (e) => {
+      if (!canvas.isConnected) return document.removeEventListener("keydown", onKey);
+      if (document.querySelector("dialog[open]") || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === "z") { e.preventDefault(); if (!undoBtn.disabled && !e.repeat) undoBtn.click(); }
+      if (e.key === "Escape" && tool) pick(tool);
+    };
+    if (edit) setTimeout(() => document.addEventListener("keydown", onKey));
     const tools = {};
-    const pick = (t) => { tool = tool === t ? null : t; pts = []; for (const k in tools) tools[k].classList.toggle("on", k === tool); hint.textContent = tool ? TOOLS[tool]?.help || "Click two points whose real distance you know" : ""; done.hidden = !tool || tool === "scale"; paint(); };
-    canvas.onclick = (e) => { if (!tool) return; const r = canvas.getBoundingClientRect(); pts.push([(e.clientX - r.left) / real, (e.clientY - r.top) / real]); paint(); if (tool === "scale" && pts.length === 2) askScale(); };
+    const pick = (t) => { tool = tool === t ? null : t; pts = []; for (const k in tools) tools[k].classList.toggle("on", k === tool); near = null; hint.textContent = tool ? (TOOLS[tool] || SIMPLE[tool])?.help || "Click two points whose real distance you know. The longer the distance, the better" : ""; done.hidden = !tool || tool === "scale" || tool === "opening"; paint(); };
+    const spot = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / real, (e.clientY - r.top) / real]; };
+    canvas.onmousemove = (e) => { if (!tool || !corners.length) return; const n = tool === "opening" ? null : snap(spot(e)); if (n !== near) { near = n; paint(); } };
+    canvas.onclick = (e) => { if (!tool) return; const at = spot(e); pts.push((tool !== "opening" && snap(at)) || at); paint(); if (tool === "opening") finish(); else if (tool === "scale" && pts.length === 2) askScale(); };
     function askScale() {
       const points = pts; pick(tool);
       const d = dialog("Set the scale", h("form", { onsubmit: act(async (e) => { await send("/scale", "POST", { page, points, metres: Number(new FormData(e.target).get("m")) }, "Scale set"); d.close(); }) },
-        field("Real distance between the two points (metres)", { name: "m", type: "number", step: "any", min: 0.001, required: true, autofocus: true }), h("button", { class: "main" }, "Set scale")));
+        field("Real distance between the two points (metres)", { name: "m", type: "number", step: "any", min: 0.001, required: true, autofocus: true }),
+        scale && (state.annotations[page] || []).length > 0 && h("p", { class: "note" }, "Shapes already drawn on this page will be measured again at the new scale, so their quantities and cost will change. Counts and sizes you typed stay the same."),
+        h("button", { class: "main" }, "Set scale")));
     }
     function finish() {
+      if (SIMPLE[tool]) {
+        const S = SIMPLE[tool], points = pts;
+        if (points.length < S.least) return toast(`Click at least ${S.least} point(s) first`, true);
+        return simpleForm({ kind: tool, points, page, scale, catalog, openings: seen?.openings, cancel: () => { if (tool === "opening") { pts = []; paint(); } }, save: async (body) => { state = await api(`/projects/${pid}/sheets/simple`, "POST", body); toast("Added"); const t = tool; draw(t); } });
+      }
       const T = TOOLS[tool], need = { line: 2, area: 3, count: 1 }[T.draw];
       if (pts.length < need) return toast(`Click at least ${need} point(s) first`, true);
       const points = pts, run = points.slice(1).reduce((n, q, i) => n + Math.hypot(q[0] - points[i][0], q[1] - points[i][1]), 0) * (scale || 0);
@@ -134,13 +205,15 @@ export function boqView(ctx, state) {
           s.match_status === "auto" ? names[s.suggested_activity_id] : h("span", { class: "warn" }, "Needs review")]), "No readable measurements were found. Scanned images have no text to read; mark them by hand."),
         r.suggestions.length > 0 && h("button", { class: "main", onclick: act(async () => { const items = r.suggestions.filter((_, i) => boxes[i].checked); if (!items.length) throw new Error("Tick at least one item"); await send("/scan-accept", "POST", { page, items }, `${items.length} items added`); d.close(); }) }, "Add ticked items"));
     });
-    const go = (n) => () => { keep.page = page + n; draw(); }, zoom = (k) => () => { keep.zoom = Math.min(4, Math.max(0.4, z * k)); draw(); };
-    return h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, state.drawing.name), h("span", { class: "tag " + (scale ? "ok" : "warn") }, scale ? `1 cm on paper = ${num(scale * 28.3465)} m` : "Scale not set"), h("span", { class: "sp" }), upload("/drawing", ".pdf", "Replace PDF")),
-      h("div", { class: "row" }, h("button", { class: "main", disabled: !edit, onclick: scan }, "Scan page for items"),
-        [["scale", { label: "Set scale" }], ...Object.entries(TOOLS)].map(([t, o]) => { const wait = !scale && o.draw && o.draw !== "count"; return (tools[t] = h("button", { disabled: !edit || wait, title: wait ? "Set the scale first" : o.help || "", onclick: () => pick(t) }, o.label, o.tag && h("small", { class: "unit" }, o.tag))); }), done, hint,
+    const go = (n) => () => { keep.page = page + n; draw(); }, zoom = (k) => () => { keep.zoom = Math.min(4, Math.max(0.3, z * k)); draw(); };
+    return h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, state.drawing.name), h("span", { class: "tag " + (scale ? "ok" : "warn") }, scale ? `1 cm on paper = ${num(scale * 28.3465)} m` : "Scale not set"), exact, h("span", { class: "sp" }), upload("/drawing", ".pdf", "Replace PDF")),
+      h("div", { class: "row" }, h("button", { class: "main", onclick: () => { keep.tab = "floors"; draw(); } }, "Read all floors"),
+        [["scale", { label: "Set scale" }], ...Object.entries(SIMPLE), ["count", { ...TOOLS.count, label: "Count points" }]].map(toolButton), done, hint,
         h("span", { class: "sp" }), h("button", { disabled: page === 0, onclick: go(-1), "aria-label": "Previous page" }, "‹"), `Page ${page + 1} of ${state.drawing.pages}`, h("button", { disabled: page + 1 >= state.drawing.pages, onclick: go(1), "aria-label": "Next page" }, "›"),
-        h("button", { onclick: zoom(1 / 1.25), "aria-label": "Zoom out" }, "−"), h("button", { onclick: zoom(1.25), "aria-label": "Zoom in" }, "+")),
-      h("div", { class: "sheet" }, canvas));
+        h("button", { onclick: zoom(1 / 1.25), "aria-label": "Zoom out" }, "−"), h("button", { onclick: zoom(1.25), "aria-label": "Zoom in" }, "+"), h("button", { onclick: () => { if (img) { keep.zoom = Math.max(0.3, ((sheetBox.clientWidth - 4) * real) / img.width); draw(); } } }, "Fit")),
+      h("details", { class: "fold", open: keep.more, ontoggle: (e) => (keep.more = e.target.open) }, h("summary", {}, "More tools"), h("div", { class: "row" }, h("button", { disabled: !edit, onclick: scan }, "Scan page text for sizes"), Object.entries(TOOLS).filter(([t]) => t !== "count").map(toolButton))),
+      h("div", { class: "row" }, undoBtn, h("label", { class: "check" }, h("input", { type: "checkbox", checked: keep.show, onchange: (e) => { keep.show = e.target.checked; paint(); } }), "Show what was read"), h("button", { class: "bad", disabled: !edit || !marks, title: marks ? "" : "No marks on this page", onclick: act(async () => { if (confirm(`Remove all ${marks} mark(s) on page ${page + 1}, with their measurements? You can undo this.`)) await send(`/marks/${page}`, "DELETE", undefined, `${marks} mark(s) removed`); }) }, "Remove all on this page")),
+      sheetBox);
   }
 
   // ---------------------------------------------------------------- sheet
@@ -162,7 +235,7 @@ export function boqView(ctx, state) {
           h("div", { class: "row" }, r.status !== "error" && [s, h("button", { class: "main", disabled: !edit, onclick: act(() => send(`/items/${encodeURIComponent(r.item_id)}/link`, "POST", { activity_id: s.value }, "Decision saved")) }, "Use this")],
             h("button", { disabled: !edit, onclick: () => itemDialog(m) }, "Edit item")));
       })),
-      h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Measurement sheet"), h("span", { class: "sp" }), h("button", { class: "main", disabled: !edit, onclick: () => itemDialog() }, "Add item"), upload("/import-csv", ".csv", "Import CSV"),
+      h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Measurement sheet"), h("span", { class: "sp" }), h("button", { class: "main", disabled: !edit, onclick: () => itemDialog() }, "Add item"), h("button", { disabled: !edit || !state.undo, title: undoTitle(), onclick: undoLast }, "Undo"), upload("/import-csv", ".csv", "Import CSV"),
         !state.measurements.length && h("button", { disabled: !edit, onclick: act(() => send("/sample-items", "POST", undefined, "Sample loaded")) }, "Load sample items")),
         bulk,
         table(["", "Item", "Description", "#Nos", "#L", "#B", "#H", "#Quantity", "Work", ""], state.measurements.map((m) => { const r = p.items[m.item_id]; return [h("input", { type: "checkbox", "aria-label": `Select ${m.item_id}`, checked: picked.has(m.item_id), onchange: (e) => { e.target.checked ? picked.add(m.item_id) : picked.delete(m.item_id); pick(); } }), m.item_id, [m.description, m.deduct && h("span", { class: "tag warn" }, "deduct")], num(m.nos), num(m.length), num(m.breadth), num(m.height),
@@ -186,9 +259,9 @@ export function boqView(ctx, state) {
   function bill() {
     const p = state.preview, samples = p.boq.filter((x) => x.is_sample).length;
     return h("div", { class: "grid" }, h("section", { class: "panel" }, h("div", { class: "row" }, h("h2", {}, "Bill of quantities"), h("span", { class: "sp" }), h("a", { href: `/api${base}/export.xlsx` }, h("button", { tabIndex: -1 }, "Excel")), state.drawing && h("a", { href: `/api${base}/report.pdf` }, h("button", { tabIndex: -1 }, "PDF report"))),
-      h("div", { class: "big" }, money(p.total)), samples > 0 && h("p", { class: "note" }, `${samples} of ${p.boq.length} lines use placeholder rates, so this total is not a real estimate yet. Set each rate below.`), p.warnings.length > 0 && h("div", { class: "note" }, h("strong", {}, "Possibly missing work"), p.warnings.map((w) => h("div", {}, w.replace(/ACT-\d+ \(([^)]+)\)/g, "$1")))),
-      p.boq.some((x) => x.is_sample) && h("div", {}, h("button", { disabled: !can("rate.accept"), onclick: act(async () => { if (confirm("Use the state PWD book's rate, with the addition for this place, on every line that has a checked match? Rates you already accepted stay.")) await send("/rates-official", "POST", undefined, "Official rates accepted"); }) }, "Use official rates where they match")),
-      table(["Work", "Unit", "#Quantity", "#Rate", "#Amount", "Rate source", ""], p.boq.map((x) => [x.name, x.unit, num(x.quantity), money(x.rate), money(x.amount), x.is_sample ? h("span", { class: "tag warn" }, "placeholder") : x.rate_source, h("div", { class: "row" }, h("button", { class: "small", onclick: sheetOf(x.activity_id) }, "Sheet"), h("button", { class: "small", disabled: !can("rate.accept"), onclick: rateDialog(x) }, "Set rate"))]))),
+      h("div", { class: "big", title: money(p.total) }, samples ? rough(p.total) : money(p.total)), samples > 0 && h("p", { class: "note" }, `Draft. ${samples} of ${p.boq.length} lines use placeholder rates, so this total is not a real estimate yet. Set each rate below. The lines add up to ${money(p.total)}.`), p.warnings.length > 0 && h("div", { class: "note" }, h("strong", {}, "Possibly missing work"), p.warnings.map((w) => h("div", {}, w.replace(/ACT-\d+ \(([^)]+)\)/g, "$1")))),
+      p.boq.some((x) => x.is_sample) && h("div", {}, h("button", { disabled: !can("rate.accept"), onclick: act(async () => { if (confirm("Use the state PWD book's rate (July 2022 prices, without GST), with the addition for this place, on every line that has a checked match? Rates you already accepted stay.")) await send("/rates-official", "POST", undefined, "Official rates accepted"); }) }, "Use official rates where they match")),
+      table(["Work", "Unit", "#Quantity", "#Rate", "#Amount", "Rate source", ""], p.boq.map((x) => [x.name, x.unit, num(x.quantity), money(x.rate), money(x.amount), x.is_sample ? h("span", { class: "tag warn" }, "placeholder") : x.rate_source, h("div", { class: "row" }, h("button", { class: "small", onclick: sheetOf(x.activity_id) }, "Sheet"), x.product ? h("span", { class: "dim" }, "Change it in Interior") : h("button", { class: "small", disabled: !can("rate.accept"), onclick: rateDialog(x) }, "Set rate"))]))),
       h("section", { class: "panel" }, h("h2", {}, "Bill of materials"), h("p", { class: "dim" }, "Material amounts per unit are sample figures. Check them before ordering."), table(["Material", "Unit", "#Quantity"], p.bom.map((b) => [b.material.replaceAll("_", " "), b.unit, num(b.quantity)]))));
   }
 
@@ -214,10 +287,13 @@ export function boqView(ctx, state) {
     return h("section", { class: "panel" }, h("h2", {}, "Activity sheets"), h("p", { class: "dim" }, "Cost, duration and materials for each kind of work. Work used in this project comes first."), h("div", { class: "row" }, text, unit), list);
   }
 
-  const tabs = { drawing: ["Drawing", drawing], sheet: ["Measurements", sheet], client: ["Client's BOQ", () => clientBoq({ pid, catalog, can, names, works, openSheet: sheetOf, changed: act(async () => { state = await api(base); }) })], bill: ["BOQ & rates", bill], activities: ["Activity sheets", activities], signoff: ["Checks & sign-off", signoff] };
-  function draw() {
-    root.replaceChildren(h("div", { class: "row", role: "tablist" }, Object.entries(tabs).map(([k, [t]]) => h("button", { role: "tab", "aria-selected": String(keep.tab === k), class: keep.tab === k ? "on" : "", onclick: () => { keep.tab = k; draw(); } },
-      t + (k === "sheet" && state.preview.review.length ? ` (${state.preview.review.length} to review)` : ""))), h("span", { class: "sp" }), h("strong", {}, money(state.preview.total))), tabs[keep.tab][1]());
+  const tabs = { floors: ["Floors", () => floorsPanel({ pid, catalog, can, openPage: (p) => { keep.page = p; keep.tab = "drawing"; draw(); }, changed: (s) => { state = s; count(); } })], drawing: ["Drawing", drawing], sheet: ["Measurements", sheet], client: ["Client's BOQ", () => clientBoq({ pid, catalog, can, names, works, openSheet: sheetOf, changed: act(async () => { state = await api(base); }) })], bill: ["BOQ & rates", bill], activities: ["Activity sheets", activities], signoff: ["Checks & sign-off", signoff] };
+  const total = h("strong", {}), count = () => (total.textContent = state.preview.boq.some((x) => x.is_sample) ? `${rough(state.preview.total)}, draft` : money(state.preview.total));
+  function draw(again) {
+    if (!state.drawing && keep.tab === "floors") keep.tab = "drawing";
+    count();
+    root.replaceChildren(h("div", { class: "row", role: "tablist" }, Object.entries(tabs).filter(([k]) => k !== "floors" || state.drawing).map(([k, [t]]) => h("button", { role: "tab", "aria-selected": String(keep.tab === k), class: keep.tab === k ? "on" : "", onclick: () => { keep.tab = k; draw(); } },
+      t + (k === "sheet" && state.preview.review.length ? ` (${state.preview.review.length} to review)` : ""))), h("span", { class: "sp" }), total), tabs[keep.tab][1](again));
   }
   draw();
   return root;

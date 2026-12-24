@@ -4,14 +4,17 @@ import { field, h, select } from "./ui.js";
 
 const STEP = 50, m = (mm) => `${(mm / 1000).toFixed(2)} m`, feet = (mm) => { const i = Math.round(mm / 25.4); return `${Math.floor(i / 12)}'${i % 12}"`; }, both = (mm) => `${m(mm)} (${feet(mm)})`, snap = (v) => Math.round(v / STEP) * STEP;
 const KINDS = [["living", "Living"], ["living_kitchen", "Living and kitchen"], ["bedroom", "Bedroom"], ["kitchen", "Kitchen"], ["bathroom", "Bathroom"], ["wc", "WC only"], ["passage", "Passage"], ["study", "Study"], ["store", "Store or pooja"], ["utility", "Utility"]];
-export const FURNITURE = ["Double bed", "Single bed", "Wardrobe", "Sofa", "Dining table", "TV unit", "Desk", "Kitchen counter", "Fridge", "WC", "Wash basin", "Shower"];
-const HELP = { pick: "Drag walls, corners, doors, windows or furniture. Click anything to change it below.", wall: "Press where the wall starts and drag to where it ends. Reach both sides of a room to divide it.", door: "Click the wall where the door should go.", window: "Click an outside wall where the window should go.", corner: "Drag a dot anywhere, even at an angle. This makes slanted walls." };
+const GROUPS = { Bedroom: ["Double bed", "King bed", "Single bed", "Bunk bed", "Bedside table", "Wardrobe", "Dressing table", "Desk"], Living: ["Sofa", "L-shaped sofa", "Armchair", "Coffee table", "TV unit", "Dining table", "Dining table, 6 seats", "Bookshelf", "Crockery unit", "Shoe rack", "Pooja unit"], Kitchen: ["Kitchen counter", "Kitchen island", "Fridge", "Washing machine"], Bathroom: ["WC", "Wash basin", "Shower", "Bathtub"] };
+const STAIRS = ["Dog-legged stairs", "Straight stairs", "L-shaped stairs", "Spiral stairs", "Lift"];
+export const FURNITURE = Object.values(GROUPS).flat();
+const HELP = { pick: "Drag walls, corners, doors, windows or furniture. Click anything to change it below. Use the round arrow on a selected item to rotate it.", wall: "Press where the wall starts and drag to where it ends. Reach both sides of a room to divide it.", door: "Click the wall where the door should go.", window: "Click an outside wall where the window should go.", corner: "Drag a dot anywhere, even at an angle. This makes slanted walls." };
 let focus = null; // what the keyboard was moving, so focus returns after a redraw
 
 export function toolbar(keep, draw) {
   const set = (t) => () => { keep.tool = t; keep.pick = null; draw(); }, on = (t) => ({ class: "small" + (keep.tool === t ? " on" : ""), "aria-pressed": String(keep.tool === t), onclick: set(t) });
   return h("div", { class: "tools" }, h("div", { class: "row" }, h("button", on("pick"), "Move & select"), h("button", on("wall"), "Add wall"), h("button", on("door"), "Add door"), h("button", on("window"), "Add window"),
-    h("select", { "aria-label": "Add furniture", class: FURNITURE.includes(keep.tool) ? "on" : "", onchange: (e) => set(e.target.value || "pick")() }, h("option", { value: "" }, "Add furniture…"), FURNITURE.map((f) => h("option", { value: f, selected: keep.tool === f }, f))), h("button", on("corner"), "Slant a corner")), h("p", { class: "dim" }, HELP[keep.tool] || `Click in a room to place: ${keep.tool.toLowerCase()}.`));
+    h("select", { "aria-label": "Add furniture", class: FURNITURE.includes(keep.tool) ? "on" : "", onchange: (e) => set(e.target.value || "pick")() }, h("option", { value: "" }, "Add furniture…"), Object.entries(GROUPS).map(([g, list]) => h("optgroup", { label: g }, list.map((f) => h("option", { value: f, selected: keep.tool === f }, f))))),
+    h("select", { "aria-label": "Add stairs or a lift", class: STAIRS.includes(keep.tool) ? "on" : "", onchange: (e) => set(e.target.value || "pick")() }, h("option", { value: "" }, "Add stairs or lift…"), STAIRS.map((f) => h("option", { value: f, selected: keep.tool === f }, f))), h("button", on("corner"), "Slant a corner")), h("p", { class: "dim" }, HELP[keep.tool] || (STAIRS.includes(keep.tool) && keep.tool !== "Lift" ? `Click in a room to place: ${keep.tool.toLowerCase()}. The steps are worked out from your wall height.` : 0) || `Click in a room to place: ${keep.tool.toLowerCase()}.`));
 }
 
 export function editLayer(plan, { X, Y, size, backX, backY }, { keep, run, redraw }) {
@@ -60,8 +63,11 @@ export function editLayer(plan, { X, Y, size, backX, backY }, { keep, run, redra
 
   const things = H.furniture.map((f) => {
     const [a, b, c, d] = f.rect, el = svg("rect", { x: X(a), y: Y(d), width: c - a, height: d - b, class: "thing" + (picked(f.id) ? " on" : ""), tabindex: 0, role: "button", "aria-label": f.name, onchoose: () => pick({ type: "furniture", id: f.id }), onpointerdown: (e) => { let v = [0, 0]; follow(e, (dx, dy) => { v = [snap(dx), snap(dy)]; ghost.replaceChildren(svg("rect", { x: X(a + v[0]), y: Y(d + v[1]), width: c - a, height: d - b, class: "box" }), label(X((a + c) / 2 + v[0]), Y(d + v[1]) - 90, f.name)); }, (moved) => (moved && (v[0] || v[1]) ? run([{ do: "furniture_move", id: f.id, dx: v[0], dy: v[1] }]) : pick({ type: "furniture", id: f.id }))); } });
+    el.addEventListener("keydown", (e) => { if (e.key.toLowerCase() === "r" && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); focus = f.id; run([{ do: "furniture_move", id: f.id, turn: true }]); } });
     return keys(el, f.id, (dx, dy) => ({ do: "furniture_move", id: f.id, dx: dx * STEP, dy: dy * STEP }));
   });
+  // The round arrow on the selected item.
+  const spinner = (f) => { const wide = f.rect[2] - f.rect[0], small = Math.min(wide, f.rect[3] - f.rect[1]) < 800, x = X((f.rect[0] + f.rect[2]) / 2) + (small ? wide / 2 + 260 : 0), y = Y((f.rect[1] + f.rect[3]) / 2), go = (e) => { e.preventDefault(); e.stopPropagation(); run([{ do: "furniture_move", id: f.id, turn: true }]); }; return svg("g", { class: "spin", tabindex: 0, role: "button", "aria-label": `Rotate ${f.name}`, onpointerdown: (e) => e.stopPropagation(), onclick: go, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") go(e); } }, svg("circle", { cx: x, cy: y, r: 190 }), svg("text", { x, y: y + 85, "font-size": 270, "text-anchor": "middle" }, "⟲")); };
   const bars = H.lines.map((l) => {
     const [x1, y1] = across(l, l.at, l.a), [x2, y2] = across(l, l.at, l.b), names = [...new Set(l.rooms.map((r) => r.name))].join(", ");
     const bar = svg("line", { x1, y1, x2, y2, class: `grab ${l.axis === 0 ? "ew" : "ns"}`, tabindex: 0, role: "button", "aria-label": `${l.axis === 0 ? "Upright" : "Level"} wall beside ${names}`, onpointerdown: (e) => wallDrag(e, [l]), onfocus: () => { if (bar.matches(":focus-visible")) show([[l, 0]]); }, onblur: () => ghost.replaceChildren(), onchoose: () => { const mid = l.axis === 0 ? [l.at, l.rooms[0].mid] : [l.rooms[0].mid, l.at]; pick({ type: "wall", id: nearWall(...mid).id, at: mid }); } });
@@ -78,7 +84,7 @@ export function editLayer(plan, { X, Y, size, backX, backY }, { keep, run, redra
   });
   const dots = H.dots.map((d) => svg("circle", { cx: X(d.x), cy: Y(d.y), r: 120, class: "corner", onpointerdown: (e) => wallDrag(e, [of(d.v), of(d.h)]) }));
   const w = keep.pick?.type === "wall" && H.walls.find((x) => picked(x.id));
-  root.append(...rooms, ...(w ? [line(w.p1, w.p2, "chosen")] : []), ...things, ...bars, ...loose, ...holes, ...dots, ghost);
+  root.append(...rooms, ...(w ? [line(w.p1, w.p2, "chosen")] : []), ...things, ...bars, ...loose, ...holes, ...dots, ...H.furniture.filter((f) => picked(f.id)).map(spinner), ghost);
   return root;
 
   // ---------------------------------------------------------------- tools that add
@@ -130,7 +136,9 @@ export function inspector(plan, keep, run, draw) {
   }
   if (p?.type === "furniture") {
     const f = H.furniture.find((x) => x.id === p.id); if (!f) return null;
-    return h("div", { class: "inspect" }, h("div", { class: "row" }, h("h3", {}, f.name), h("span", { class: "dim" }, `${m(f.rect[2] - f.rect[0])} x ${m(f.rect[3] - f.rect[1])}`), h("span", { class: "sp" }), b("Turn", { do: "furniture_move", id: f.id, turn: true }), b("Remove", { do: "remove", id: f.id }, "bad"), h("button", { class: "small", onclick: () => { keep.pick = null; draw(); } }, "Close")));
+    const [w, d] = [f.rect[2] - f.rect[0], f.rect[3] - f.rect[1]], s = f.stairs;
+    return form(f.name, [num("Width, left to right", "w", w), num("Depth, top to bottom", "d", d), unit, s && h("p", { class: (s.warn.length ? "warn" : "dim") + " wide" }, `${s.risers} risers of ${s.riser} mm, treads ${s.tread} mm, ${s.width} mm wide.` + (s.warn.length ? ` Check: ${s.warn.join("; ")}.` : ""))], (v) => (changed(v, "w", w) || changed(v, "d", d) ? [{ do: "furniture_size", id: f.id, w: changed(v, "w", w) ? mmOf(v.get("w")) : w, d: changed(v, "d", d) ? mmOf(v.get("d")) : d }] : []),
+      b("⟲ Rotate", { do: "furniture_move", id: f.id, turn: true }), (s || f.name === "L-shaped sofa") && b(s ? "Start on the other side" : "Mirror", { do: "furniture_flip", id: f.id }), b("Remove", { do: "remove", id: f.id }, "bad"));
   }
   return h("details", { class: "inspect" }, h("summary", {}, "Whole plan: mirror, turn, wall height"), h("div", { class: "row" }, b("Mirror left to right", { do: "turn", how: "left_right" }), b("Mirror top to bottom", { do: "turn", how: "top_bottom" }), b("Quarter turn", { do: "turn", how: "quarter" })), h("form", { class: "row", onsubmit: (e) => { e.preventDefault(); run([{ do: "height", mm: mmOf(new FormData(e.target).get("t")) }]); } }, num("Wall height", "t", H.height), unit, h("button", { class: "small" }, "Set height")));
 }

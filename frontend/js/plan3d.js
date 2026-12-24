@@ -1,6 +1,8 @@
 // A designed plan in 3D. Sizes come from the server; this file only draws them.
 import * as THREE from "/vendor/three/three.module.js";
 import { OrbitControls } from "/vendor/three/OrbitControls.js";
+import { addStairs } from "./stairs3d.js";
+import { parts } from "./items.js";
 
 export function plan3d(box, plan) {
   let r;
@@ -15,7 +17,7 @@ export function plan3d(box, plan) {
   };
   block(x1 - x0, 60, y1 - y0, cx, cy, -40, 0, 0x0e2344, 1);
   for (const w of plan.derived.walls) for (const b of w.boxes) block(b.length, b.z1 - b.z0, b.thickness, b.cx, b.cy, (b.z0 + b.z1) / 2, b.angle_deg * Math.PI / 180, w.wall_type === "exterior" ? 0x3f6ea8 : 0x9a4fb0, 0.8);
-  for (const f of plan.furniture) block(f.rect[2] - f.rect[0], 450, f.rect[3] - f.rect[1], (f.rect[0] + f.rect[2]) / 2, (f.rect[1] + f.rect[3]) / 2, 225, 0, 0x4dffa6, 0.5);
+  for (const f of plan.furniture) if (f.stairs) addStairs(scene, f.stairs, (x, y, z) => new THREE.Vector3((x - cx) * m, z * m, -(y - cy) * m), { steps: "#ffc46b", body: "#6b7fa3", rail: "#35e0ff" }); else for (const q of parts(f)) block(q.rect[2] - q.rect[0], q.z1 - q.z0, q.rect[3] - q.rect[1], (q.rect[0] + q.rect[2]) / 2, (q.rect[1] + q.rect[3]) / 2, (q.z0 + q.z1) / 2, 0, 0x4dffa6, 0.5);
   cam.position.set(big * 0.55, big * 1.05, big * 0.95);
   const c = new OrbitControls(cam, r.domElement); c.maxPolarAngle = Math.PI / 2; box.replaceChildren(r.domElement);
   const paint = () => r.render(scene, cam), fit = () => { const w = box.clientWidth, h = box.clientHeight; if (w && h) { r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); paint(); } };
