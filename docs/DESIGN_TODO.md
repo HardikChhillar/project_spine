@@ -18,11 +18,13 @@ The AI never writes coordinates, areas, rates or structural sizes, because it ge
 
 ## To do next
 - [ ] Test on 5 to 10 real hand sketches and improve the reader.
-- [ ] Layouts that start with attached bathrooms or an L shape. Curved walls. Stairs and more floors.
+- [ ] Layouts that start with attached bathrooms or an L shape. Curved walls. More floors.
+- [x] Stairs (dog-legged, straight, L-shaped, spiral) and a lift. Stairs go to the BOQ without their steel; the lift and the spiral stair itself need a quote.
 - [ ] Greater Mumbai's DCPR 2034. Then Lonavala, MIDC and NAINA.
 - [ ] Market rates: dated supplier quotes per city, shown beside the official rate.
 - [ ] Finishes table per room, so tile and paint choices change the BOQ.
-- [ ] Whole floor and building: several flats, stairs, lift, parking, and FSI used.
+- [ ] Building concept (many floors, penthouse, pool, basements): removed for now, code kept in `_legacy/building_concept/`.
+- [ ] Whole-building BOQ, a drawn penthouse plan, and more than 2 flats a floor.
 - [ ] Column grid suggestion. An engineer designs and signs the structure.
 - [ ] Vastu as optional advice, kept apart from legal rules.
 - [ ] Second state: rules, place file and rate book.
@@ -40,3 +42,9 @@ The AI never writes coordinates, areas, rates or structural sizes, because it ge
 1. Trace 5 flats by hand and photograph them, or share old sketches with their final plans.
 2. An architect to check the Maharashtra rules, and a quantity surveyor to check the rate links.
 3. Recent supplier quotes with date and city.
+
+## Interior
+- [x] Choose tiles, paint, WC, basin, tap, sink, fan and lights for each room, from a starter list, a product link or by typing.
+- [x] Each choice gets its own BOQ line: description, quantity, built-up rate, source and date. 3D view of a room or the whole flat.
+- [ ] Doors, windows, wardrobes, modular kitchen, false ceiling, curtains and switches.
+- [ ] Dealer quotes next to the MRP, and a warning when a price is old.
