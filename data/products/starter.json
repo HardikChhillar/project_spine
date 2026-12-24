@@ -1,0 +1,931 @@
+{
+ "note": "Prices as published by the brand, a shop or a price guide on the date shown. They change; check before ordering. Unverified.",
+ "products": [
+  {
+   "id": "s01",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "PGVT Istan Ivory",
+   "price": 107,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/pgvt-istan-ivory-025506656850355361m",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    600
+   ],
+   "finish": "polished",
+   "color": "#ecd9b6",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/p/g/pgvt_istan_ivory_1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s02",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "DGVT Vitara Ivory",
+   "price": 104,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/dgvt-vitara-ivory-025606656730355361m",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    600
+   ],
+   "finish": "matt",
+   "color": "#f2dfb6",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/d/g/dgvt_vitara_ivory.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s03",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "DGVT Cementum Crema",
+   "price": 104,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/cementum-crema",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    600
+   ],
+   "finish": "matt",
+   "color": "#e5dcd8",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/d/g/dgvt_cementum_crema_1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s04",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "DR Natural Rotowood Brown",
+   "price": 126,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/dr-natural-rotowood-brown",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    1200
+   ],
+   "finish": "wood look",
+   "color": "#8a6a50",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/d/r/dr_natural_rottowood_brown_f1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s05",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "DR Natural Rotowood Beige",
+   "price": 126,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/dr-natural-rotowood-beige",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    1200
+   ],
+   "finish": "wood look",
+   "color": "#c4aa88",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/d/r/dr_natural_rottowood_beige_f1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s06",
+   "slot": "floor",
+   "brand": "Orientbell",
+   "name": "PGVT Calacatta Natura",
+   "price": 145,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/pgvt-calacatta-natura",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    1200
+   ],
+   "finish": "polished",
+   "color": "#eeeeee",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/p/g/pgvt_calacatta_natura_f1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s07",
+   "slot": "walltile",
+   "brand": "Orientbell",
+   "name": "ODG Statuario Bianco",
+   "price": 84,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/odg-statuario-bianco-015005744491032011m",
+   "seen": "2026-12-23",
+   "size": [
+    600,
+    300
+   ],
+   "finish": "glazed",
+   "color": "#f3f3f3",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/o/d/odg_statuario_bianco_face1.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s08",
+   "slot": "walltile",
+   "brand": "Orientbell",
+   "name": "ODG Travertine Brown LT",
+   "price": 70,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/odg-travertine-brown-lt-015005655471034011m",
+   "seen": "2026-12-23",
+   "size": [
+    300,
+    450
+   ],
+   "finish": "glazed",
+   "color": "#dcc3b0",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/o/d/odg-travertine-brown-lt-f.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s09",
+   "slot": "walltile",
+   "brand": "Orientbell",
+   "name": "GFT SPB Ocean Lt",
+   "price": 72,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/gft-spb-ocean-lt",
+   "seen": "2026-12-23",
+   "size": [
+    300,
+    450
+   ],
+   "finish": "glazed",
+   "color": "#cfe3e6",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/g/f/gft_spb_ocean_lt_f1_2.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s10",
+   "slot": "walltile",
+   "brand": "Orientbell",
+   "name": "GFT SPB Sand Crema",
+   "price": 72,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/gft-spb-sand-crema",
+   "seen": "2026-12-23",
+   "size": [
+    300,
+    450
+   ],
+   "finish": "glazed",
+   "color": "#eee3cd",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/g/f/gft_spb_sand_crema.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s11",
+   "slot": "walltile",
+   "brand": "Orientbell",
+   "name": "GFT Lina Star White",
+   "price": 86,
+   "per": "sqft",
+   "url": "https://www.orientbell.com/gft-lina-star-white-015305742641364011m",
+   "seen": "2026-12-23",
+   "size": [
+    300,
+    600
+   ],
+   "finish": "glazed",
+   "color": "#f4f4f2",
+   "images": [
+    "https://images.orientbell.com/media/catalog/product/g/f/gft_lina_starwhite.jpg"
+   ],
+   "source": "Orientbell website, MRP"
+  },
+  {
+   "id": "s12",
+   "slot": "paint",
+   "brand": "Asian Paints",
+   "name": "Royale Luxury Emulsion",
+   "price": 17900,
+   "per": "pack",
+   "url": "https://www.asianpaints.com/paint-products/interior-wall-paints/plain-finishes/royale-luxury-emulsion.html",
+   "seen": "2026-12-23",
+   "pack_l": 20,
+   "coverage": 140,
+   "finish": "soft sheen",
+   "source": "Asian Paints website, MRP for 20 L; two coats cover 140-160 sq ft per litre"
+  },
+  {
+   "id": "s13",
+   "slot": "paint",
+   "brand": "Asian Paints",
+   "name": "Tractor Emulsion",
+   "price": 4700,
+   "per": "pack",
+   "url": "https://www.asianpaints.com/paint-products/interior-wall-paints/plain-finishes/tractor-emulsion.html",
+   "seen": "2026-12-23",
+   "pack_l": 20,
+   "coverage": 130,
+   "finish": "matt",
+   "source": "Asian Paints website, MRP for 20 L; two coats cover 130-150 sq ft per litre"
+  },
+  {
+   "id": "s14",
+   "slot": "wc",
+   "brand": "CERA",
+   "name": "Celeb floor mounted WC, S1053121",
+   "price": 4500,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#ffffff",
+   "mount": "floor",
+   "keep": [
+    "flush_cistern"
+   ],
+   "finish": "snow white, slim seat cover, S trap",
+   "note": "The cistern is separate, so the BOQ keeps the CPWD cistern price."
+  },
+  {
+   "id": "s15",
+   "slot": "wc",
+   "brand": "CERA",
+   "name": "Carnival rimless wall hung WC, S1044144MW",
+   "price": 15630,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#ffffff",
+   "mount": "wall",
+   "finish": "white, soft close seat",
+   "note": "Needs a concealed cistern, which is not in this price."
+  },
+  {
+   "id": "s16",
+   "slot": "wc",
+   "brand": "CERA",
+   "name": "Carnival rimless wall hung WC, S1044144MB",
+   "price": 15630,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#222326",
+   "mount": "wall",
+   "finish": "black, soft close seat",
+   "note": "Needs a concealed cistern, which is not in this price."
+  },
+  {
+   "id": "s17",
+   "slot": "basin",
+   "brand": "Hindware",
+   "name": "Compact wall hung basin, 1000411SW",
+   "price": 1890,
+   "per": "nos",
+   "url": "https://hindware.com/product/compact-wall-hung-wash-basin/",
+   "seen": "2026-12-23",
+   "color": "#ffffff",
+   "size": [
+    450,
+    300
+   ],
+   "finish": "white",
+   "images": [
+    "https://hindwarestg.blob.core.windows.net/container1/products/1000411SW.jpg"
+   ],
+   "source": "Hindware website, MRP"
+  },
+  {
+   "id": "s18",
+   "slot": "basin",
+   "brand": "CERA",
+   "name": "Campa table top basin, S2020101MB",
+   "price": 7190,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#222326",
+   "size": [
+    450,
+    400
+   ],
+   "finish": "black",
+   "note": "Needs a counter, which is not in this price."
+  },
+  {
+   "id": "s19",
+   "slot": "tap",
+   "brand": "CERA",
+   "name": "Pillar cock with aerator, F1005101BA",
+   "price": 4350,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#8b6b4a",
+   "finish": "quarter turn"
+  },
+  {
+   "id": "s20",
+   "slot": "sink",
+   "brand": "CERA",
+   "name": "Single bowl sink, B4711521SF",
+   "price": 9500,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#b9c0c6",
+   "size": [
+    460,
+    405
+   ],
+   "finish": "304 steel, 1.0 mm, undermount",
+   "note": "Needs a counter, which is not in this price."
+  },
+  {
+   "id": "s21",
+   "slot": "sink",
+   "brand": "CERA",
+   "name": "Single bowl sink, B4711519SF",
+   "price": 12450,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#b9c0c6",
+   "size": [
+    610,
+    460
+   ],
+   "finish": "304 steel, 1.0 mm, undermount",
+   "note": "Needs a counter, which is not in this price."
+  },
+  {
+   "id": "s22",
+   "slot": "sink",
+   "brand": "CERA",
+   "name": "Sink with drain board, B4711518SF",
+   "price": 17250,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-05-04",
+   "source": "CERA all-India MRP list no. 62",
+   "color": "#b9c0c6",
+   "size": [
+    915,
+    460
+   ],
+   "finish": "304 steel, 1.0 mm, undermount",
+   "note": "Needs a counter, which is not in this price."
+  },
+  {
+   "id": "s23",
+   "slot": "fan",
+   "brand": "Atomberg",
+   "name": "Erica Viso ceiling fan",
+   "price": 3299.0,
+   "per": "nos",
+   "url": "https://atomberg.com/products/erica-viso-ceiling-fan",
+   "seen": "2026-12-23",
+   "color": "#f0f0f0",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0712/5159/1221/files/ericaviso_gb_2606_6.jpg?v=1783437071"
+   ],
+   "source": "Atomberg website, selling price"
+  },
+  {
+   "id": "s24",
+   "slot": "fan",
+   "brand": "Atomberg",
+   "name": "Renesa Epoque ceiling fan",
+   "price": 3599.0,
+   "per": "nos",
+   "url": "https://atomberg.com/products/atomberg-renesa-epoque-ceiling-fan",
+   "seen": "2026-12-23",
+   "color": "#5a4636",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0712/5159/1221/files/1_12.png?v=1783437209"
+   ],
+   "source": "Atomberg website, selling price"
+  },
+  {
+   "id": "s25",
+   "slot": "fan",
+   "brand": "Crompton",
+   "name": "Energion Riviera SC 1200 mm ceiling fan",
+   "price": 5149.0,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-energion-riviera-sc-1200mm-ceiling-fan",
+   "seen": "2026-12-23",
+   "color": "#efe6d2",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/RIVIERAIVORYFAN_PL_1-Photoroom.png?v=1797943310"
+   ],
+   "source": "Crompton website, selling price"
+  },
+  {
+   "id": "s26",
+   "slot": "light",
+   "brand": "Crompton",
+   "name": "Star Lord 15 W square LED panel, 3-in-1",
+   "price": 1099.0,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/15w-star-lord-3-in-1-square-led-recess-panel",
+   "seen": "2026-12-23",
+   "color": "#fff4dc",
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0715/1704/5040/files/SL3in1-SQ_Pkof1-removebg-preview_a93e860d-198f-41de-8bb2-cf7bf1f91690.png?v=1693908446"
+   ],
+   "source": "Crompton website, selling price"
+  },
+  {
+   "id": "s27",
+   "slot": "door",
+   "brand": "Greenply",
+   "name": "laminated flush door",
+   "price": 255,
+   "per": "sqft",
+   "url": "https://www.greenply.com/blogs/greenply-doors-price-list-types-and-what-makes-them-worth-the-investment",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "walnut laminate",
+   "color": "#8a5f3c",
+   "images": [],
+   "source": "Greenply blog, middle of ₹160 to 350 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s28",
+   "slot": "door",
+   "brand": "Greenply",
+   "name": "laminated flush door, light",
+   "price": 255,
+   "per": "sqft",
+   "url": "https://www.greenply.com/blogs/greenply-doors-price-list-types-and-what-makes-them-worth-the-investment",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "oak laminate",
+   "color": "#d8c3a0",
+   "images": [],
+   "source": "Greenply blog, middle of ₹160 to 350 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s29",
+   "slot": "window",
+   "brand": "uPVC",
+   "name": "2-track sliding window, standard",
+   "price": 725,
+   "per": "sqft",
+   "url": "https://www.comaron.com/blog/upvc-doors-windows-price-india-2026",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "white",
+   "color": "#f4f4f2",
+   "images": [],
+   "source": "Comaron price guide 2026, middle of ₹650 to 800 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s30",
+   "slot": "window",
+   "brand": "Fenesta",
+   "name": "uPVC sliding window",
+   "price": 1150,
+   "per": "sqft",
+   "url": "https://www.comaron.com/blog/upvc-doors-windows-price-india-2026",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "woodgrain brown",
+   "color": "#5b4636",
+   "images": [],
+   "source": "Comaron price guide 2026, middle of ₹700 to 1,600 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s31",
+   "slot": "wardrobe",
+   "brand": "Local carpenter",
+   "name": "laminate wardrobe",
+   "price": 1500,
+   "per": "sqft",
+   "url": "https://www.woodenstreet.com/blog/almirah-prices",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "light wood laminate",
+   "color": "#b89672",
+   "images": [],
+   "source": "WoodenStreet guide, middle of ₹1,200 to 1,800 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s32",
+   "slot": "wardrobe",
+   "brand": "Modular",
+   "name": "sliding wardrobe",
+   "price": 3000,
+   "per": "sqft",
+   "url": "https://housiey.com/blogs/?p=8016",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "glossy white",
+   "color": "#e7e4de",
+   "images": [],
+   "source": "Housiey guide 2026, middle of ₹2,500 to 3,500 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s33",
+   "slot": "cabinet",
+   "brand": "Modular",
+   "name": "laminate kitchen",
+   "price": 1850,
+   "per": "sqft",
+   "url": "https://www.coohom.com/in/article/cost-of-modular-kitchen-in-india-2026-price-guide",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "sage laminate",
+   "color": "#8fa39a",
+   "images": [],
+   "source": "Coohom guide 2026, middle of ₹1,200 to 2,500 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s34",
+   "slot": "cabinet",
+   "brand": "HomeLane",
+   "name": "mid-range modular kitchen",
+   "price": 3300,
+   "per": "sqft",
+   "url": "https://www.homelane.com/design-ideas/modular-kitchen-design/modular-kitchen-cost-in-bhubaneswar/",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "glossy red",
+   "color": "#a63d40",
+   "images": [],
+   "source": "HomeLane page, middle of ₹2,800 to 3,800 per sq ft (Bhubaneswar)",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s35",
+   "slot": "hob",
+   "brand": "Crompton",
+   "name": "SuperSlim Gas Hob, 3 burner",
+   "price": 17490,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-superslim-gas-hob-60cm-3burner",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "600 mm",
+   "color": "#16181c",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/60-3br.png?v=1729850114&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s36",
+   "slot": "hob",
+   "brand": "Crompton",
+   "name": "SensoSafe Gas Hob, 4 burner",
+   "price": 29990,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-sensosafe-gas-hob-78cm-4burner",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "780 mm",
+   "color": "#16181c",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/dc-78-4br.png?v=1729756124&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s37",
+   "slot": "chimney",
+   "brand": "Crompton",
+   "name": "IntelliMotion Curved Filterless Chimney",
+   "price": 25499,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-intellimotion-curved-60-cm-filterless-chimney",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "600 mm",
+   "color": "#1d2025",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/CHD-IMC60FLE-MBL_CK_HOOD_IntelliMotion_Curv60_Fltless_MBlk_01.png?v=1727788225&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s38",
+   "slot": "chimney",
+   "brand": "Crompton",
+   "name": "IntelliMotion Inclined Filterless Chimney",
+   "price": 34899,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-intellimotion-inclined-90cm-filterless-chimney",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "900 mm",
+   "color": "#1d2025",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/intl_incl_90_fltrls.png?v=1727883635&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s39",
+   "slot": "geyser",
+   "brand": "Crompton",
+   "name": "HydraJet Instant Water Heater, 3 litre",
+   "price": 4800,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-hydrajet-3-litre-3000w-instant-water-heater",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "3000 W",
+   "color": "#f2f3f5",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/PLHydrajet_0.png?v=1728034623&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s40",
+   "slot": "geyser",
+   "brand": "Crompton",
+   "name": "Versa Storage Water Heater",
+   "price": 9500,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-versa-storage-water-heater",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "",
+   "color": "#f2f3f5",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/PLheaterVersa0.png?v=1727695641&width=1920"
+   ],
+   "source": "Crompton website",
+   "note": "Price of the first size on the page. Check the litres you need."
+  },
+  {
+   "id": "s41",
+   "slot": "exhaust",
+   "brand": "Crompton",
+   "name": "Axial Air Exhaust Fan",
+   "price": 1499,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-axial-air-exhaust-fan",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "ivory",
+   "color": "#efe9d8",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/ivory100.png?v=1703483061&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s42",
+   "slot": "exhaust",
+   "brand": "Crompton",
+   "name": "Ventilus Exhaust Fan",
+   "price": 1999,
+   "per": "nos",
+   "url": "https://www.crompton.co.in/products/crompton-ventilus-exhaust-fan",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "white",
+   "color": "#ffffff",
+   "images": [
+    "https://www.crompton.co.in/cdn/shop/files/Ventilus200mm_White__1angle_aa526c9c-f06d-426d-97f7-8bb74f7f4648.png?v=1701931642&width=1920"
+   ],
+   "source": "Crompton website"
+  },
+  {
+   "id": "s43",
+   "slot": "ac",
+   "brand": "Blue Star",
+   "name": "IA518DXU split AC, 1.5 ton, 5 star",
+   "price": 45001,
+   "per": "nos",
+   "url": "https://www.smartprix.com/air_conditioners/1-5-ton-5-star-split-ac-list",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "inverter",
+   "color": "#fbfbfb",
+   "images": [],
+   "source": "Smartprix listing of May 2026",
+   "note": "Seen in search results, not on the brand's page. Check today's price."
+  },
+  {
+   "id": "s44",
+   "slot": "ac",
+   "brand": "LG",
+   "name": "AS-Q19YWZE1 split AC, 1.5 ton, 5 star",
+   "price": 50690,
+   "per": "nos",
+   "url": "https://www.smartprix.com/air_conditioners/1-5-ton-5-star-split-ac-list",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "inverter",
+   "color": "#fbfbfb",
+   "images": [],
+   "source": "Smartprix listing of June 2026",
+   "note": "Seen in search results, not on the brand's page. Check today's price."
+  },
+  {
+   "id": "s45",
+   "slot": "curtain",
+   "brand": "IKEA",
+   "name": "MERETE room darkening curtains, 1 pair",
+   "price": 2490,
+   "per": "nos",
+   "url": "https://www.ikea.com/in/en/p/merete-room-darkening-curtains-1-pair-white-with-eyelets-70172205/",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "145 x 250 cm each, white",
+   "color": "#ece8e0",
+   "images": [],
+   "source": "IKEA India website"
+  },
+  {
+   "id": "s46",
+   "slot": "curtain",
+   "brand": "IKEA",
+   "name": "BERGNEJLIKA net curtains, 1 pair",
+   "price": 1490,
+   "per": "nos",
+   "url": "https://www.ikea.com/in/en/p/bergnejlika-net-curtains-1-pair-white-with-heading-tape-40620022/",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "145 x 250 cm each, sheer white",
+   "color": "#f8f8f6",
+   "images": [],
+   "source": "IKEA India website"
+  },
+  {
+   "id": "s47",
+   "slot": "mirror",
+   "brand": "IKEA",
+   "name": "BLÅSER mirror",
+   "price": 699,
+   "per": "nos",
+   "url": "https://www.ikea.com/in/en/p/blaser-mirror-50534340/",
+   "seen": "2026-12-24",
+   "size": [
+    380,
+    380
+   ],
+   "finish": "round, 38 cm",
+   "color": "#c9d3da",
+   "images": [],
+   "source": "IKEA India website"
+  },
+  {
+   "id": "s48",
+   "slot": "mirror",
+   "brand": "IKEA",
+   "name": "FAXÄLVEN mirror with light",
+   "price": 13980,
+   "per": "nos",
+   "url": "https://www.ikea.com/in/en/p/faxaelven-mirror-with-built-in-lighting-s09525640/",
+   "seen": "2026-12-24",
+   "size": [
+    600,
+    950
+   ],
+   "finish": "600 x 950 mm",
+   "color": "#e8eef2",
+   "images": [],
+   "source": "IKEA India website"
+  },
+  {
+   "id": "s49",
+   "slot": "shower",
+   "brand": "CERA",
+   "name": "Overhead rain shower F7010116SS",
+   "price": 2400,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-12-24",
+   "size": [
+    150,
+    150
+   ],
+   "finish": "150 x 150 mm, steel",
+   "color": "#c9ced3",
+   "images": [],
+   "source": "CERA MRP list no. 62, May 2026",
+   "note": "With a 230 mm arm. The mixer or diverter is not included."
+  },
+  {
+   "id": "s50",
+   "slot": "shower",
+   "brand": "CERA",
+   "name": "Overhead rain shower F7020112SS",
+   "price": 5620,
+   "per": "nos",
+   "url": "https://www.cera-india.com/sites/default/files/2026-05/CERA%20Look%20Book%20May%202026.pdf",
+   "seen": "2026-12-24",
+   "size": [
+    250,
+    250
+   ],
+   "finish": "250 x 250 mm, steel",
+   "color": "#c9ced3",
+   "images": [],
+   "source": "CERA MRP list no. 62, May 2026",
+   "note": "With a 450 mm arm. The mixer or diverter is not included."
+  },
+  {
+   "id": "s51",
+   "slot": "steps",
+   "brand": "Granite",
+   "name": "Tan Brown",
+   "price": 105,
+   "per": "sqft",
+   "url": "https://bhumicalculator.com/states/granite-cost-per-square-foot",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "polished, 18 to 20 mm",
+   "color": "#5a3a30",
+   "images": [],
+   "source": "Price guide, middle of ₹70 to 140 per sq ft",
+   "note": "Range from a price guide, not a quote. Ask a local supplier."
+  },
+  {
+   "id": "s52",
+   "slot": "steps",
+   "brand": "Granite",
+   "name": "Black Galaxy",
+   "price": 150,
+   "per": "sqft",
+   "url": "https://m.indiamart.com/stonegroveindia/granite-steps.html",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "polished steps",
+   "color": "#17181c",
+   "images": [],
+   "source": "Stone Grove India on IndiaMART",
+   "note": "One seller's price. Compare two or three."
+  },
+  {
+   "id": "s53",
+   "slot": "rail",
+   "brand": "Local fabricator",
+   "name": "SS 304 railing",
+   "price": 800,
+   "per": "rft",
+   "url": "https://m.indiamart.com/impcat/stair-railings.html",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "brushed steel",
+   "color": "#c9ced3",
+   "images": [],
+   "source": "IndiaMART seller price",
+   "note": "Sellers ask ₹600 to 1,450 per running foot."
+  },
+  {
+   "id": "s54",
+   "slot": "rail",
+   "brand": "Local fabricator",
+   "name": "toughened glass railing",
+   "price": 2300,
+   "per": "rft",
+   "url": "https://m.indiamart.com/impcat/railing-glass.html",
+   "seen": "2026-12-24",
+   "size": null,
+   "finish": "glass with steel posts",
+   "color": "#bfe3ea",
+   "images": [],
+   "source": "IndiaMART seller price, Hyderabad",
+   "note": "Guides give ₹1,500 to 3,000 per running foot."
+  }
+ ]
+}

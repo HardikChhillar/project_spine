@@ -9,7 +9,8 @@ import ezdxf
 from ezdxf import units
 from ezdxf.document import Drawing
 
-from spine_geometry import ops
+from spine_geometry import ops, stairs
+from spine_geometry.change import front
 from spine_geometry.derived import compute_derived
 from spine_geometry.schema import Plan
 
@@ -54,8 +55,16 @@ def build_dxf(plan: Plan, title: str = "Project Spine plan") -> Drawing:
 
     for f in plan.furniture():
         x0, y0, x1, y1 = f.geometry.rect
+        if stairs.is_stairs(f.props.name):
+            for s in stairs.of(f, max(w.props.height for w in plan.walls()))["steps"]:
+                msp.add_lwpolyline([tuple(q) for q in s["poly"]], close=True, dxfattribs={"layer": "FURNITURE"})
+            continue
         msp.add_lwpolyline([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True,
                            dxfattribs={"layer": "FURNITURE"})
+        # A small arrow points to the front. Lines beside the edge would read as a wall when the file is imported again.
+        nx, ny = {0: (0, 1), 90: (-1, 0), 180: (0, -1), 270: (1, 0)}[front(plan, f)]
+        cx, cy, k = (x0 + x1) / 2, (y0 + y1) / 2, min(x1 - x0, y1 - y0) / 6
+        msp.add_lwpolyline([(cx - ny * k - nx * k, cy + nx * k - ny * k), (cx + nx * k, cy + ny * k), (cx + ny * k - nx * k, cy - nx * k - ny * k)], dxfattribs={"layer": "FURNITURE"})
 
     for room in plan.rooms():
         area_m2 = ops.room_clear_area_mm2(room, deduction) / 1_000_000

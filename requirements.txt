@@ -12,6 +12,8 @@ ifcopenshell>=0.8
 pypdf>=5.1
 numpy>=2
 pillow>=11
+# phone link (QR code)
+segno>=1.6,<2
 # tests
 reportlab>=4
 hypothesis>=6

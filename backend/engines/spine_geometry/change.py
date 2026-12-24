@@ -6,6 +6,7 @@ Lengths are millimetres. Operations replay in order, so a draft can be undone st
 from __future__ import annotations
 
 import math
+import re
 import uuid
 from typing import Annotated, Literal
 
@@ -15,16 +16,19 @@ from shapely.geometry import Point as Pt
 from shapely.ops import split, unary_union
 
 from spine_geometry import move as mv
-from spine_geometry import ops
+from spine_geometry import ops, stairs
 from spine_geometry.edit import EditError
 from spine_geometry.schema import (Door, DoorGeometry, DoorProps, Furniture, FurnitureGeometry, FurnitureProps, Plan, Room, RoomGeometry, RoomKind, RoomProps, Wall,
                                    WallGeometry, WallProps, Window, WindowGeometry, WindowProps, wall_length)
 
 NEAR, CLEAR = 3, 100  # touching; space kept between an opening and a corner
 HABITABLE = {"living", "living_kitchen", "bedroom", "study"}
-FURNITURE = {"Double bed": (1800, 2000, 500), "Single bed": (900, 2000, 500), "Wardrobe": (1500, 600, 2100), "Sofa": (2000, 900, 800), "Dining table": (1200, 800, 750), "TV unit": (1500, 400, 500),
-             "Desk": (1200, 600, 750), "Kitchen counter": (1800, 600, 850), "Fridge": (700, 700, 1700), "WC": (400, 700, 750), "Wash basin": (500, 400, 850), "Shower": (900, 900, 50)}
-FIXTURES = {"WC", "Wash basin", "Shower", "Kitchen counter"}
+FURNITURE = {"Double bed": (1800, 2000, 500), "King bed": (2000, 2100, 500), "Single bed": (900, 2000, 500), "Bunk bed": (1000, 2000, 1700), "Bedside table": (450, 400, 500), "Wardrobe": (1500, 600, 2100), "Dressing table": (1000, 450, 1400),
+             "Sofa": (2000, 900, 800), "L-shaped sofa": (2600, 1800, 800), "Armchair": (850, 850, 800), "Coffee table": (1100, 600, 400), "TV unit": (1500, 400, 500), "Dining table": (1200, 800, 750), "Dining table, 6 seats": (1800, 900, 750),
+             "Desk": (1200, 600, 750), "Bookshelf": (900, 350, 1800), "Shoe rack": (900, 350, 900), "Crockery unit": (1200, 450, 1800), "Pooja unit": (750, 450, 1500),
+             "Kitchen counter": (1800, 600, 850), "Kitchen island": (1500, 800, 850), "Fridge": (700, 700, 1700), "Washing machine": (600, 600, 850), "WC": (400, 700, 750), "Wash basin": (500, 400, 850), "Shower": (900, 900, 50), "Bathtub": (1700, 750, 550),
+             "Lift": (1900, 1900, 2400), **{k: (0, 0, 1) for k in stairs.KINDS}}  # stairs are sized from the wall height
+FIXTURES = {"WC", "Wash basin", "Shower", "Bathtub", "Kitchen counter", "Kitchen island", "Lift", *stairs.KINDS}
 
 
 class Op(BaseModel):
@@ -140,6 +144,18 @@ class FurnitureAdd(Op):
     y: Mm
 
 
+class FurnitureSize(Op):
+    do: Literal["furniture_size"]
+    id: uuid.UUID
+    w: int = Field(ge=200, le=8000)  # across the plan
+    d: int = Field(ge=200, le=8000)  # up the plan
+
+
+class FurnitureFlip(Op):
+    do: Literal["furniture_flip"]
+    id: uuid.UUID
+
+
 class FurnitureMove(Op):
     do: Literal["furniture_move"]
     id: uuid.UUID
@@ -164,7 +180,7 @@ class Swap(Op):
     b: uuid.UUID
 
 
-AnyOp = Annotated[Move | Corner | RoomSize | Grow | RoomSet | WallAdd | WallRemove | WallThick | Slide | OpeningSet | OpeningAdd | DoorBetween | Remove | Balcony | FurnitureAdd | FurnitureMove | Height | Turn | Swap, Field(discriminator="do")]
+AnyOp = Annotated[Move | Corner | RoomSize | Grow | RoomSet | WallAdd | WallRemove | WallThick | Slide | OpeningSet | OpeningAdd | DoorBetween | Remove | Balcony | FurnitureAdd | FurnitureMove | FurnitureSize | FurnitureFlip | Height | Turn | Swap, Field(discriminator="do")]
 
 
 # ---------------------------------------------------------------- helpers
@@ -790,6 +806,10 @@ def _do_furniture_add(p: Plan, o: FurnitureAdd):
     if o.what not in FURNITURE:
         raise EditError("That furniture is not in the list.")
     w, h, tall = FURNITURE[o.what]
+    climbs = stairs.is_stairs(o.what)
+    if climbs:
+        tall = max(t.props.height for t in p.walls())
+        w, h = stairs.usual_size(o.what, tall)
     r = ops.room_at(p, o.x, o.y)
     f = Furniture(stable_id=uuid.uuid5(r.stable_id if r else uuid.NAMESPACE_OID, f"{o.what} {o.x} {o.y} {len(p.elements)}"), geometry=FurnitureGeometry(rect=(o.x - w // 2, o.y - h // 2, o.x - w // 2 + w, o.y - h // 2 + h)),
                   props=FurnitureProps(name=o.what, furniture_kind="fixture" if o.what in FIXTURES else "furniture", height=tall))
@@ -797,9 +817,26 @@ def _do_furniture_add(p: Plan, o: FurnitureAdd):
         _inside(p, f, o.x, o.y)
     except EditError:
         f.geometry.rect = (o.x - h // 2, o.y - w // 2, o.x - h // 2 + h, o.y - w // 2 + w)  # try it turned
+        if climbs:
+            f.props.facing = 90
         _inside(p, f, o.x, o.y)
     p.elements.append(f)
     return p, f"Added {o.what}."
+
+
+def front(p: Plan, f: Furniture) -> int:
+    """Where a piece faces. Until someone rotates it, its back is to the nearest wall along its depth."""
+    if f.props.facing is not None or stairs.is_stairs(f.props.name):
+        return f.props.facing or 0
+    a, b, c, d = f.geometry.rect
+    w, h, _ = FURNITURE.get("Double bed" if re.match(r"Bed\b", f.props.name) else f.props.name, (c - a, d - b, 0))
+    upright, sideways = abs(c - a - w) + abs(d - b - h), abs(c - a - h) + abs(d - b - w)
+    ways = [0, 180] if upright < sideways else [90, 270] if sideways < upright else [0, 180, 90, 270]
+    r = ops.room_at(p, (a + c) // 2, (b + d) // 2)
+    if r is None:
+        return ways[0]
+    x0, y0, x1, y1 = ops.room_shape(r).bounds
+    return min(ways, key={0: b - y0, 180: y1 - d, 90: x1 - c, 270: a - x0}.get)
 
 
 def _do_furniture_move(p: Plan, o: FurnitureMove):
@@ -808,9 +845,35 @@ def _do_furniture_move(p: Plan, o: FurnitureMove):
     if o.turn:
         cx, cy, w, h = (a + c) // 2, (b + d) // 2, d - b, c - a
         a, b, c, d = cx - w // 2, cy - h // 2, cx - w // 2 + w, cy - h // 2 + h
+        f.props.facing = (front(p, f) + 90) % 360
+        if not (o.dx or o.dy):  # beside a wall it may need a nudge to fit after turning
+            k = abs(w - h) // 2 + 1
+            for dx, dy in ((0, 0), (k, 0), (-k, 0), (0, k), (0, -k), (k, k), (k, -k), (-k, k), (-k, -k)):
+                f.geometry.rect = (a + dx, b + dy, c + dx, d + dy)
+                try:
+                    _inside(p, f, (a + c) / 2 + dx, (b + d) / 2 + dy)
+                    return p, f"Rotated {f.props.name}."
+                except EditError:
+                    continue
+            raise EditError(f"There is no room to rotate {f.props.name} here. Move it away from the wall first.")
     f.geometry.rect = (a + o.dx, b + o.dy, c + o.dx, d + o.dy)
     _inside(p, f, (a + c) / 2 + o.dx, (b + d) / 2 + o.dy)
-    return p, f"{'Turned' if o.turn else 'Moved'} {f.props.name}."
+    return p, f"{'Rotated' if o.turn else 'Moved'} {f.props.name}."
+
+
+def _do_furniture_size(p: Plan, o: FurnitureSize):
+    f = _get(p, o.id, Furniture)
+    a, b, c, d = f.geometry.rect
+    x, y = (a + c) // 2, (b + d) // 2
+    f.geometry.rect = (x - o.w // 2, y - o.d // 2, x - o.w // 2 + o.w, y - o.d // 2 + o.d)
+    _inside(p, f, x, y)
+    return p, f"{f.props.name} is now {o.w / 1000:.2f} x {o.d / 1000:.2f} m."
+
+
+def _do_furniture_flip(p: Plan, o: FurnitureFlip):
+    f = _get(p, o.id, Furniture)
+    f.props.flip = not f.props.flip
+    return p, f"Mirrored {f.props.name}."
 
 
 def _do_height(p: Plan, o: Height):
@@ -834,6 +897,13 @@ def _do_turn(p: Plan, o: Turn):
         _set_shape(r, [f(q) for q in mv.corners(r)])
     for e in [*p.furniture(), *p.slabs()]:
         e.geometry.rect = bx(e.geometry.rect)
+    for q in p.furniture():
+        if q.props.facing is None and not stairs.is_stairs(q.props.name):
+            q.props.flip = q.props.flip != (o.how != "quarter")
+            continue
+        q.props.facing = q.props.facing or 0
+        q.props.facing = {"left_right": -q.props.facing, "top_bottom": 180 - q.props.facing, "quarter": q.props.facing + 90}[o.how] % 360
+        q.props.flip = q.props.flip != (o.how != "quarter")
     if o.how != "quarter":
         for d in p.doors():
             d.geometry.swing = -d.geometry.swing
@@ -855,6 +925,9 @@ def handles(plan: Plan) -> dict:
                         "free": free(plan, walls[o.geometry.wall_stable_id], o.stable_id)} for o in _openings(plan)]
     out["walls"] = [{"id": str(w.stable_id), "p1": w.geometry.p1, "p2": w.geometry.p2, "thickness": w.geometry.thickness, "outside": w.props.wall_type == "exterior", "low": w.props.height < 2000, "length": round(wall_length(w))} for w in walls.values()]
     out["shapes"] = [{"id": str(r.stable_id), "name": r.props.name, "kind": r.props.room_kind, "points": mv.corners(r), "box": r.geometry.rect is not None} for r in plan.rooms()]
-    out["furniture"] = [{"id": str(f.stable_id), "name": f.props.name, "rect": f.geometry.rect} for f in plan.furniture()]
+    out["furniture"] = [{"id": str(f.stable_id), "name": f.props.name, "rect": f.geometry.rect, "front": front(plan, f), "flip": f.props.flip} for f in plan.furniture()]
     out["height"] = max((w.props.height for w in walls.values()), default=0)
+    for f, q in zip(plan.furniture(), out["furniture"]):
+        if stairs.is_stairs(f.props.name):
+            q["stairs"] = {k: v for k, v in stairs.of(f, out["height"]).items() if k in ("risers", "riser", "tread", "width", "warn")}
     return out

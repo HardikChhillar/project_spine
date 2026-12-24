@@ -1,0 +1,36 @@
+{
+ "source": "IFC, India Construction Materials Database of Embodied Energy and Global Warming Potential, Methodology Report, November 2017, Annex A and F. (c) International Finance Corporation 2017.",
+ "url": "https://edgebuildings.com/ifc-india-construction-materials-database-methodology-report/",
+ "status": "Unverified",
+ "note": "Energy (MJ) and carbon (kg CO2e) for 1 kg, from raw material to factory gate. Transport to site is not included. Carbon stored in timber is not credited. Weights of one brick, tile or sheet are worked out by Spine from usual sizes.",
+ "per_kg": {
+  "opc": [6.4, 0.91], "ppc": [4.6, 0.64], "psc": [4.9, 0.69],
+  "rmc_opc": [0.87, 0.11], "rmc_ppc": [0.67, 0.084], "rmc_psc": [0.70, 0.089],
+  "rebar": [30, 2.6], "rebar_eaf": [9.9, 0.83], "steel": [30, 2.5],
+  "aggregate": [0.11, 0.009], "brick": [4.4, 0.39], "falg": [0.83, 0.20], "aac": [3.7, 0.50], "block": [2.7, 0.29],
+  "tile_glue": [5.0, 0.47], "vitrified": [8.2, 0.68], "ceramic": [7.8, 0.67], "stone_polished": [3.7, 0.31], "stone": [0.44, 0.056], "terrazzo": [4.6, 0.51],
+  "aluminium": [330, 33], "glass": [17, 1.2], "upvc": [61, 3.9], "timber": [4.1, 0], "plywood": [18, 0],
+  "cement_plaster": [4.8, 0.44], "gypsum_plaster": [1.3, 0.099], "pop": [1.7, 0.13], "lime": [4.5, 1.3], "plasterboard": [6.8, 0.43], "gypsum_panel": [3.3, 0.26], "terracotta": [7.5, 0.69]
+ },
+ "use": {
+  "cement|kg": ["Cement", "opc", 1], "white_cement|kg": ["Cement", "opc", 1], "cement_paint|kg": ["Cement", "opc", 1],
+  "sand|cum": ["Sand and stone", "aggregate", 1600], "coarse_aggregate|cum": ["Sand and stone", "aggregate", 1500], "gravel|cum": ["Sand and stone", "aggregate", 1500], "murum|cum": ["Sand and stone", "aggregate", 1600], "filter_media|cum": ["Sand and stone", "aggregate", 1500],
+  "stone|cum": ["Sand and stone", "aggregate", 1600], "stone_boulder|cum": ["Sand and stone", "aggregate", 1600], "marble_chips|kg": ["Sand and stone", "aggregate", 1],
+  "steel_fe500|kg": ["Steel", "rebar", 1], "mild_steel_bar|kg": ["Steel", "rebar", 1], "binding_wire|kg": ["Steel", "rebar", 1], "structural_steel|kg": ["Steel", "steel", 1], "steel|kg": ["Steel", "steel", 1], "steel_tube|kg": ["Steel", "steel", 1], "steel_plate|kg": ["Steel", "steel", 1], "steel_sheet|kg": ["Steel", "steel", 1],
+  "bricks|nos": ["Walls", "brick", 2.71], "fly_ash_bricks|nos": ["Walls", "falg", 2.71], "aac_block|nos": ["Walls", "aac", 12], "aac_block_150|nos": ["Walls", "aac", 9], "aac_block_230|nos": ["Walls", "aac", 13.8], "hollow_block|nos": ["Walls", "block", 17.6], "block_adhesive|kg": ["Walls", "tile_glue", 1],
+  "brick_bats|cum": ["Walls", "brick", 1200], "brick_aggregate|cum": ["Walls", "brick", 1200],
+  "vitrified_tile|sqm": ["Tiles and floors", "vitrified", 24], "ceramic_tile|sqm": ["Tiles and floors", "ceramic", 18], "ceramic_floor_tile|sqm": ["Tiles and floors", "ceramic", 18], "tile_grout|kg": ["Tiles and floors", "opc", 1], "granite|sqm": ["Tiles and floors", "stone_polished", 49], "marble_tile|sqm": ["Tiles and floors", "stone_polished", 49], "kota_stone|sqm": ["Tiles and floors", "stone", 65], "red_sandstone_slab|sqm": ["Tiles and floors", "stone", 90], "terrazzo_tile|sqm": ["Tiles and floors", "terrazzo", 50],
+  "aluminium_section|kg": ["Doors and windows", "aluminium", 1], "glass|sqm": ["Doors and windows", "glass", 12.5], "glass_4mm|sqm": ["Doors and windows", "glass", 10], "toughened_glass|sqm": ["Doors and windows", "glass", 25], "upvc_section|kg": ["Doors and windows", "upvc", 1], "flush_door_shutter|sqm": ["Doors and windows", "plywood", 21], "teak_wood|cum": ["Doors and windows", "timber", 655], "sal_wood|cum": ["Doors and windows", "timber", 655],
+  "plywood_shuttering|sqm": ["Formwork", "plywood", 7.2],
+  "wall_putty|kg": ["Plaster and finishes", "cement_plaster", 1], "gypsum_plaster|kg": ["Plaster and finishes", "gypsum_plaster", 1], "plaster_of_paris|kg": ["Plaster and finishes", "pop", 1], "lime|kg": ["Plaster and finishes", "lime", 1], "gypsum_board|sqm": ["Plaster and finishes", "plasterboard", 8.8], "gypsum_panel|sqm": ["Plaster and finishes", "gypsum_panel", 35]
+ },
+ "in_activity": {"ACT-043": {"bricks|nos": ["Walls", "falg", 2.71]}, "ACT-042": {"aac_block|nos": ["Walls", "aac", 6]}},
+ "usual": {"ppc": "opc", "psc": "opc", "rmc_ppc": "rmc_opc", "rmc_psc": "rmc_opc", "rebar_eaf": "rebar", "falg": ["brick", 1], "aac": ["brick", 3.52], "block": ["brick", 1.6]},
+ "compare": [
+  ["Concrete (1:1.5:3)", "m³", 8275, 1914, "0.87 MJ/kg x 2,200 kg"],
+  ["Reinforcement", "kg", 35.1, 30, ""],
+  ["Brickwork", "m³", 1200, 5960, "500 bricks of 2.71 kg at 4.4 MJ/kg, without mortar"],
+  ["Cement plaster", "m²", 7450, 20, "7,450 MJ fits 1 m³, not 1 m² of 12 mm plaster"],
+  ["Paint", "m²", 5650, null, "Too high for 1 m². No Indian value found, so paint is not counted"]
+ ]
+}

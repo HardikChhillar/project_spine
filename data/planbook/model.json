@@ -1,0 +1,237 @@
+{
+ "version": 1,
+ "plans": 12837,
+ "rooms": {
+  "bedroom": {
+   "area": [
+    0.6835,
+    0.4484,
+    0.2514
+   ],
+   "long": [
+    0.1948,
+    0.1425
+   ],
+   "light": 0.825,
+   "steps": 1.43,
+   "seen": 30684
+  },
+  "bathroom": {
+   "area": [
+    -1.4611,
+    0.6221,
+    0.3072
+   ],
+   "long": [
+    0.4574,
+    0.2031
+   ],
+   "light": 0.926,
+   "steps": 2.03,
+   "seen": 30356
+  },
+  "living_kitchen": {
+   "area": [
+    -0.2738,
+    0.8858,
+    0.1811
+   ],
+   "long": [
+    0.2658,
+    0.2257
+   ],
+   "light": 0.971,
+   "steps": 0.11,
+   "seen": 9578
+  },
+  "passage": {
+   "area": [
+    0.4738,
+    0.128,
+    0.4489
+   ],
+   "long": [
+    0.5053,
+    0.3896
+   ],
+   "light": 0.125,
+   "steps": 0.95,
+   "seen": 7377
+  },
+  "kitchen": {
+   "area": [
+    -0.6836,
+    0.6253,
+    0.2504
+   ],
+   "long": [
+    0.3125,
+    0.1947
+   ],
+   "light": 0.939,
+   "steps": 1.24,
+   "seen": 3167
+  },
+  "living": {
+   "area": [
+    0.5707,
+    0.595,
+    0.6314
+   ],
+   "long": [
+    0.3304,
+    0.2341
+   ],
+   "light": 0.723,
+   "steps": 0.21,
+   "seen": 3716
+  },
+  "store": {
+   "area": [
+    -0.1757,
+    0.2692,
+    0.6507
+   ],
+   "long": [
+    0.3456,
+    0.2618
+   ],
+   "light": 0.417,
+   "steps": 1.25,
+   "seen": 1232
+  }
+ },
+ "doors": {
+  "bathroom+bedroom": [
+   0.564,
+   30842
+  ],
+  "bathroom+bathroom": [
+   0.002,
+   4935
+  ],
+  "bedroom+living_kitchen": [
+   0.796,
+   18707
+  ],
+  "bathroom+living_kitchen": [
+   0.419,
+   14029
+  ],
+  "bedroom+passage": [
+   0.888,
+   11404
+  ],
+  "bathroom+passage": [
+   0.658,
+   7791
+  ],
+  "living_kitchen+passage": [
+   1.0,
+   5353
+  ],
+  "bedroom+bedroom": [
+   0.001,
+   7571
+  ],
+  "bedroom+kitchen": [
+   0.034,
+   1786
+  ],
+  "bedroom+living": [
+   0.798,
+   6838
+  ],
+  "bathroom+living": [
+   0.386,
+   4518
+  ],
+  "kitchen+living": [
+   0.792,
+   2777
+  ],
+  "living+passage": [
+   0.996,
+   2348
+  ],
+  "kitchen+passage": [
+   0.404,
+   1072
+  ],
+  "bathroom+kitchen": [
+   0.008,
+   1485
+  ],
+  "bathroom+store": [
+   0.008,
+   378
+  ],
+  "passage+store": [
+   0.451,
+   224
+  ],
+  "living+store": [
+   0.432,
+   283
+  ],
+  "kitchen+store": [
+   0.081,
+   134
+  ],
+  "living_kitchen+store": [
+   0.397,
+   892
+  ],
+  "living+living_kitchen": [
+   0.747,
+   184
+  ],
+  "bedroom+store": [
+   0.01,
+   628
+  ],
+  "living+living": [
+   0.037,
+   25
+  ]
+ },
+ "items": {},
+ "sizes": {},
+ "test": {
+  "plans": 1607,
+  "real_beats_mixed_up": 0.999,
+  "tries": 8025,
+  "room_size_error": 0.142,
+  "room_size_error_one_size_for_all": 0.235,
+  "score_of_real_plans": -1.2
+ },
+ "baths": {
+  "1": {
+   "homes": 127,
+   "attached": 0.331,
+   "attached_and_common": 0.0
+  },
+  "2": {
+   "homes": 8993,
+   "attached": 0.868,
+   "attached_and_common": 0.766
+  },
+  "3": {
+   "homes": 2871,
+   "attached": 0.997,
+   "attached_and_common": 0.795
+  },
+  "4": {
+   "homes": 617,
+   "attached": 0.998,
+   "attached_and_common": 0.844
+  },
+  "5": {
+   "homes": 180,
+   "attached": 1.0,
+   "attached_and_common": 0.944
+  }
+ },
+ "source": "ResPlan (Abouagour and Garyfallidis, arXiv 2508.14006), CC BY 4.0",
+ "area_from": "outline and stated area"
+}

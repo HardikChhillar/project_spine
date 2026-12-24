@@ -44,6 +44,31 @@ def _format_dims(m: Dict[str, Any]) -> str:
     return ", ".join(parts) or "–"
 
 
+class _Pen:
+    """Collects everything drawn on one page and writes it once. Writing after each mark reads the whole page again, which never ends on a big drawing."""
+
+    def __init__(self, page: fitz.Page) -> None:
+        self.shape = page.new_shape()
+
+    def draw_rect(self, rect: fitz.Rect, **look: Any) -> None:
+        self.shape.draw_rect(rect)
+        self.shape.finish(**{"closePath": True, **look})
+
+    def draw_polyline(self, points: List[fitz.Point], **look: Any) -> None:
+        self.shape.draw_polyline(points)
+        self.shape.finish(**look)
+
+    def draw_circle(self, centre: fitz.Point, radius: float, **look: Any) -> None:
+        self.shape.draw_circle(centre, radius)
+        self.shape.finish(**look)
+
+    def insert_text(self, at: fitz.Point, text: str, **look: Any) -> None:
+        self.shape.insert_text(at, text, **look)
+
+    def done(self) -> None:
+        self.shape.commit()
+
+
 def build_audit_pdf(
     source_pdf_path: str,
     out_pdf_path: str,
@@ -71,6 +96,7 @@ def build_audit_pdf(
         # 1. Stamp and draw every annotation onto drawing pages
         for page_idx in range(total_drawing_pages):
             page = doc[page_idx]
+            pen = _Pen(page)
             derot = page.derotation_matrix
             rect = page.rect
             scale_val = scales.get(str(page_idx))
@@ -81,8 +107,8 @@ def build_audit_pdf(
                 f"| Rules v{rule_version} | Status: {flow_status.upper()}"
             )
             bar_rect = fitz.Rect(rect.x0 + 12, rect.y0 + 8, rect.x1 - 12, rect.y0 + 26)
-            page.draw_rect(bar_rect, color=(0.18, 0.24, 0.36), fill=(0.95, 0.97, 1.0), fill_opacity=0.88, width=0.8)
-            page.insert_text(
+            pen.draw_rect(bar_rect, color=(0.18, 0.24, 0.36), fill=(0.95, 0.97, 1.0), fill_opacity=0.88, width=0.8)
+            pen.insert_text(
                 fitz.Point(rect.x0 + 18, rect.y0 + 20),
                 _trunc(banner, 130),
                 fontsize=8.5,
@@ -96,20 +122,29 @@ def build_audit_pdf(
                 color = _annot_color(ann, m)
                 pts = [fitz.Point(*p) * derot for p in ann.get("points", [])]
                 kind = ann.get("kind")
-                if kind == "line" and len(pts) >= 2:
-                    page.draw_polyline(pts, color=color, width=2.2, closePath=False)
+                if ann.get("parts") is not None:  # one work item drawn in many places
+                    for part in ann["parts"]:
+                        ps = [fitz.Point(*p) * derot for p in part]
+                        if kind == "areas":
+                            pen.draw_polyline(ps, color=color, fill=color, fill_opacity=0.12, width=1.0, closePath=True)
+                        elif len(ps) >= 2:
+                            pen.draw_polyline(ps, color=color, width=2.0, closePath=False)
+                        else:
+                            pen.draw_circle(ps[0], 5, color=color, fill=color)
+                elif kind == "line" and len(pts) >= 2:
+                    pen.draw_polyline(pts, color=color, width=2.2, closePath=False)
                     for pt in pts:
-                        page.draw_circle(pt, 3.0, color=color, fill=color)
+                        pen.draw_circle(pt, 3.0, color=color, fill=color)
                 elif kind == "area" and len(pts) >= 3:
                     dashes = "[4 3] 0" if (m and m.get("deduct")) else None
-                    page.draw_polyline(
+                    pen.draw_polyline(
                         pts, color=color, fill=color, fill_opacity=0.14,
                         width=1.6, closePath=True, dashes=dashes,
                     )
                 else:
                     for n_idx, pt in enumerate(pts, start=1):
-                        page.draw_circle(pt, 6.5, color=color, fill=color, width=0.6)
-                        page.insert_text(
+                        pen.draw_circle(pt, 6.5, color=color, fill=color, width=0.6)
+                        pen.insert_text(
                             fitz.Point(pt.x - 2.5, pt.y + 3),
                             str(n_idx), fontsize=7.5, color=(1, 1, 1),
                         )
@@ -131,8 +166,9 @@ def build_audit_pdf(
                 bx = max(rect.x0 + 10, min(pos.x - est_w / 2, rect.x1 - est_w - 10))
                 by = max(rect.y0 + 30, min(pos.y - 18, rect.y1 - 24))
                 pill = fitz.Rect(bx, by, bx + est_w, by + 14)
-                page.draw_rect(pill, color=color, fill=(1, 1, 1), fill_opacity=0.90, width=0.9)
-                page.insert_text(fitz.Point(bx + 5, by + 10), badge_text, fontsize=7.5, color=color)
+                pen.draw_rect(pill, color=color, fill=(1, 1, 1), fill_opacity=0.90, width=0.9)
+                pen.insert_text(fitz.Point(bx + 5, by + 10), badge_text, fontsize=7.5, color=color)
+            pen.done()
 
         # 2. Append Audit Summary, Measurement Sheet, BOQ, BOM, and Event Trail pages (A4 Landscape)
         W, H = 842.0, 595.0

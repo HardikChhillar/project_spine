@@ -12,3 +12,8 @@ _legacy/
 .qodo/
 *.db
 data/bin/
+data/product-images/
+data/cache/
+data/models/
+data/training/
+data/trial/

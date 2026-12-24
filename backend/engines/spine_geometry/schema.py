@@ -14,7 +14,7 @@ import hashlib
 import json
 import math
 import uuid
-from typing import Annotated, Any, Literal
+from typing import Annotated, Any, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -132,6 +132,8 @@ class FurnitureProps(Strict):
     furniture_kind: Literal["furniture", "fixture"]
     height: int = Field(gt=0)
     source: str = "Sample size; replace with the real product"
+    facing: Optional[Literal[0, 90, 180, 270]] = None  # where the front points (stairs: the way up), turned anticlockwise from the top of the plan. None: away from the nearest wall
+    flip: bool = False
 
 
 class SlabGeometry(Strict):
