@@ -11,7 +11,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
-from . import audit, db
+from . import audit, db, hosting
 
 COOKIE, HOURS = "build_session", 12
 ROLES = ("owner", "engineer", "estimator", "procurement", "site_engineer", "accountant", "viewer")
@@ -79,6 +79,10 @@ class NewUser(BaseModel):
     role: str = "viewer"
 
 
+class Owner(NewUser):
+    code: str = Field(default="", max_length=200)
+
+
 def _add_user(con, data: NewUser, role: str) -> dict:
     if role not in ROLES:
         raise HTTPException(400, f"Role must be one of: {', '.join(ROLES)}")
@@ -95,7 +99,7 @@ def _open_session(con, response: Response, user_id: int) -> None:
     con.execute("delete from sessions where expires_at<?", (db.now(),))
     expires = (datetime.now(timezone.utc) + timedelta(hours=HOURS)).isoformat(timespec="seconds")
     con.execute("insert into sessions values(?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), user_id, expires))
-    response.set_cookie(COOKIE, token, httponly=True, samesite="strict", max_age=HOURS * 3600)
+    response.set_cookie(COOKIE, token, httponly=True, samesite="strict", secure=bool(hosting.names()), max_age=HOURS * 3600)
 
 
 router = APIRouter(prefix="/api/auth")
@@ -109,12 +113,17 @@ def status(request: Request):
         user = current_user(request)
     except HTTPException:
         user = None
-    return {"needs_setup": empty, "user": user, "can": sorted(p for p, r in CAN.items() if user and user["role"] in r)}
+    return {"needs_setup": empty, "needs_code": empty and bool(hosting.names()), "user": user, "can": sorted(p for p, r in CAN.items() if user and user["role"] in r)}
 
 
 @router.post("/setup")
-def setup(data: NewUser, response: Response):
-    """The first person to open the app becomes its owner. Works once."""
+def setup(data: Owner, response: Response):
+    """The first person to open the app becomes its owner. Works once. On a web host it also needs the setup code."""
+    if hosting.names():
+        if not hosting.setup_code():
+            raise HTTPException(503, "Set SPINE_SETUP_CODE on the web host first, then create the owner account.")
+        if not hmac.compare_digest(data.code.strip().encode(), hosting.setup_code().encode()):
+            raise HTTPException(403, "Wrong setup code")
     with db.tx() as con:
         if con.execute("select 1 from users limit 1").fetchone():
             raise HTTPException(409, "The app is already set up. Sign in instead.")

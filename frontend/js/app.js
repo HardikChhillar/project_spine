@@ -20,17 +20,18 @@ const VIEWS = [["mission", "Mission Control"], ["budget", "Budget"], ["design", 
 
 async function start() {
   const s = await api("/auth/status");
-  if (!s.user) return gate(s.needs_setup);
+  if (!s.user) return gate(s.needs_setup, s.needs_code);
   me = s.user; allowed = s.can;
   [projects, catalog] = await Promise.all([api("/projects"), api("/catalog")]);
   if (!projects.some((p) => p.id === pid)) pid = projects[0]?.id ?? null;
   await render();
 }
 
-function gate(first) {
+function gate(first, code) {
   const f = first ? [field("Your name", { name: "name", required: true, autocomplete: "name" })] : [];
+  if (code) f.push(field("Setup code (SPINE_SETUP_CODE on the web host)", { name: "code", type: "password", required: true, autocomplete: "off" }));
   app.replaceChildren(h("div", { class: "login" }, h("section", { class: "panel" }, h("div", { class: "brand" }, "SPINE"), h("h1", {}, first ? "Create the owner account" : "Sign in"),
-    first && h("p", { class: "dim" }, "Accounts are stored only on this Mac. There is no password reset, so keep it safe."),
+    first && h("p", { class: "dim" }, `Accounts are stored only ${code ? "on this server" : "on this Mac"}. There is no password reset, so keep it safe.`),
     h("form", { onsubmit: act(async (e) => { const v = Object.fromEntries(new FormData(e.target)); await api(first ? "/auth/setup" : "/auth/login", "POST", v); await start(); }) }, f,
       field("Username", { name: "username", required: true, minLength: first ? 3 : 1, autocomplete: "username" }), field(first ? "Password (8 characters or more)" : "Password", { name: "password", type: "password", required: true, minLength: first ? 8 : 1, autocomplete: first ? "new-password" : "current-password" }),
       h("button", { class: "main" }, first ? "Create and open" : "Sign in")))));

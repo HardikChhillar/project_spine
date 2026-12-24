@@ -1,4 +1,4 @@
-"""The app: API plus the dashboard's static files. Local use only."""
+"""The app: API plus the dashboard's static files. Local by default; see backend/core/hosting.py for a web host."""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from backend import ROOT
-from backend.core import approvals, auth, db
+from backend.core import approvals, auth, db, hosting
 from backend.modules import assistant, bills, boq, budget, clientboq, colab, design, handover, interior, location, papers, phone, plan, procure, projects, ratings, schedule, sheets, site, tower
 
 
@@ -22,7 +22,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Spine", lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver", *hosting.names()])
 
 
 @app.middleware("http")
