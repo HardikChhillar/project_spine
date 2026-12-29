@@ -2,6 +2,12 @@
 
 One local app for a construction project. Python (FastAPI + SQLite) behind a browser dashboard. Nothing leaves this Mac.
 
+It solves a planning problem: drawings, quantities, rates, schedule and site records usually live in separate files that drift apart.
+
+![Mission Control on a new account](docs/screenshots/mission-control.png)
+
+The AI features need [Ollama](https://ollama.com) with `ollama pull qwen3:4b`; the rest of the app works without it.
+
     .venv/bin/python run.py          # then open http://127.0.0.1:8100
     .venv/bin/python -m pytest -q    # tests
 
